@@ -234,6 +234,21 @@ Folga de 15 s. Se estiver atrasado, **corte no slide 5** (métodos) e no **slide
 "Menos eletrodos → equipamento mais barato e rápido de vestir, **mas** sinal mais pobre → tende a exigir calibração mais longa. Por isso estudamos os dois juntos."
 Se quiser citar valores de equipamentos, confira preços atuais antes; o roteiro fala só em termos relativos.
 
+**Slide 4 (Objetivos)** — texto reformulado, mesma estrutura (geral + 3 específicos):
+
+- **Título:** Objetivos: três perguntas, uma puxando a outra
+- **Objetivo geral:** Descobrir se dá para baratear uma BCI (menos eletrodos e menos tempo de calibração) sem perder desempenho, reanalisando gravações públicas de 72 pessoas.
+- **Pergunta 01 · Aprender com os outros encurta a calibração?** *(moeda: tempo)*
+  Replicar, com os nossos testes, um efeito já descrito na literatura: usar dados de outras pessoas (alinhamento euclidiano) com só 20, 40 e 80 tentativas.
+  Selo: 📚 → 🔬 **Replicação**
+- **Pergunta 02 · Dá para tirar eletrodos sem perder desempenho?** *(moeda: dinheiro)*
+  Comparar 20, 8 e 3 eletrodos (C3, Cz, C4), já com a ajuda dos dados de outros usuários.
+  Selo: 🔬 **Esta pesquisa**
+- **Pergunta 03 · O sistema sabe sozinho a hora de parar?** *(moeda: tempo, no limite)*
+  Testar 3 regras automáticas de parada, pessoa a pessoa, contra um tempo fixo de 40 tentativas (~7 min).
+  Selo: 🔬 **Esta pesquisa · lacuna**
+- **Rodapé:** Menos eletrodos → sinal mais pobre → mais calibração. Por isso as perguntas 02 e 03 dependem da resposta da 01.
+
 **Slides 6–9** — usar os mesmos selos 📚/🔬 nos títulos ou cantos. Os slides 8 e 9 já marcam "pós-submissão", o que é ótimo.
 
 **Ordem** — trocar slides 3 e 4.
