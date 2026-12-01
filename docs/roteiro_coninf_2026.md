@@ -58,11 +58,13 @@ Sobram ~5 min: isso vira folga para nervosismo e perguntas.
 > *(Cartão laranja)* **Pergunta dois: dá para tirar eletrodos sem perder acerto?** Com dados dos outros e 7 minutos: **20 eletrodos, 67%; 8 eletrodos, 66%**, praticamente igual. Com **3 eletrodos, 63,5%**: perde um pouco, e ainda não dá para garantir. **Resposta: 8 sim; 3 ainda incerto.**
 
 ### Pergunta 3 · Tempo: quando parar? (2:00) — *desacelere*
-> **Pergunta três:** não. **Nenhuma regra automática foi melhor do que parar em 40 tentativas**, e o ponto em que elas paravam não tinha relação com o melhor ponto de cada pessoa.
+> **Pergunta três: o sistema sabe sozinho a hora de parar a calibração?**
 >
-> O porquê: a melhora real a cada 4 tentativas era de **0,2 ponto**, mas a estimativa que as regras usam balançava de **3 a 8 pontos**. O ruído era **25 vezes maior** que o sinal. **É como pesar um grão de arroz numa balança de caminhão.**
+> *(Cartão verde)* Testei **3 regras automáticas**, que param quando o sistema parece ter parado de melhorar, contra um **tempo fixo**: parar sempre em 40 tentativas, uns 7 minutos. **Nenhuma regra venceu o tempo fixo**, em nenhuma das 3 bases.
 >
-> Conclusão: com poucos dados da pessoa, não dá para decidir quando parar. Um tempo fixo curto é mais seguro.
+> *(Cartão laranja)* Por quê? A cada 4 tentativas, o acerto real melhora só **0,2 ponto**. Mas a medição que as regras usam para decidir balança de **3 a 8 pontos**. O ruído é **25 vezes maior** que o sinal. **É como pesar um grão de arroz numa balança de caminhão.**
+>
+> *(Faixa escura)* **Resposta: não.** Com poucos dados da pessoa, não dá para saber a hora certa de parar. Melhor um tempo fixo e curto.
 
 ### Depois do resumo: o preço que falta (1:00)
 > Depois do resumo, analisei mais. Com 8 eletrodos, **sem calibrar nada deu 66,4%; com sete minutos, 65,9%**. Calibrar não ajudou.

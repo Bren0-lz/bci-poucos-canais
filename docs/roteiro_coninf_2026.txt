@@ -84,17 +84,19 @@ praticamente igual. Com 3 ELETRODOS, 63,5%: perde um pouco, e ainda não dá
 para garantir. RESPOSTA: 8 SIM; 3 AINDA INCERTO.
 
 --- PERGUNTA 3 - TEMPO: QUANDO PARAR? (2:00) -- DESACELERE ---
-PERGUNTA TRÊS: não. NENHUMA REGRA AUTOMÁTICA FOI MELHOR DO QUE PARAR EM 40
-TENTATIVAS, e o ponto em que elas paravam não tinha relação com o melhor
-ponto de cada pessoa.
+PERGUNTA TRÊS: o sistema sabe sozinho a hora de parar a calibração?
 
-O porquê: a melhora real a cada 4 tentativas era de 0,2 PONTO, mas a
-estimativa que as regras usam balançava de 3 A 8 PONTOS. O ruído era
-25 VEZES MAIOR que o sinal.
+(Cartão verde) Testei 3 REGRAS AUTOMÁTICAS, que param quando o sistema parece
+ter parado de melhorar, contra um TEMPO FIXO: parar sempre em 40 tentativas,
+uns 7 minutos. NENHUMA REGRA VENCEU O TEMPO FIXO, em nenhuma das 3 bases.
+
+(Cartão laranja) Por quê? A cada 4 tentativas, o acerto real melhora só
+0,2 PONTO. Mas a medição que as regras usam para decidir balança de
+3 A 8 PONTOS. O ruído é 25 VEZES MAIOR que o sinal.
 É COMO PESAR UM GRÃO DE ARROZ NUMA BALANÇA DE CAMINHÃO.
 
-Conclusão: com poucos dados da pessoa, não dá para decidir quando parar.
-Um tempo fixo curto é mais seguro.
+(Faixa escura) RESPOSTA: NÃO. Com poucos dados da pessoa, não dá para saber
+a hora certa de parar. Melhor um tempo fixo e curto.
 
 --- DEPOIS DO RESUMO: O PREÇO QUE FALTA (1:00) ---
 Depois do resumo, analisei mais. Com 8 eletrodos, SEM CALIBRAR NADA DEU
