@@ -1,0 +1,141 @@
+ROTEIRO CURTO - CONINF 2026 (~10 minutos)
+Trabalho #3371 - Calibração curta em BCIs de imagética motora
+
+Deck: Apresentacao_CONINF_2026_BCI (objetivos revisados)
+O slide "Atualização Pós-Submissão: Curvas" está OCULTO (não aparece ao apresentar). Restam 11 slides.
+Os tópicos de cada slide também estão nas anotações do apresentador
+(Apresentar > Visualização do apresentador; só você vê).
+
+
+==================================================
+SÓ 3 COISAS PARA DECORAR
+==================================================
+
+1. Abertura: "Quanto custa ouvir um cérebro?"
+2. Slide "Pergunta 3": "É como pesar um grão de arroz numa balança de caminhão."
+3. Fechamento: "Menos do que eu pensava em eletrodos e em minutos.
+   A conta em aberto é fazer ele ser ouvido por todo mundo."
+
+O resto é falar em cima do que está escrito no slide.
+Regra de ouro: VERDE = literatura, AZUL = nosso.
+
+
+==================================================
+TEMPO
+==================================================
+
+Título ....................................... 0:30  (0:30)
+Introdução ................................... 1:15  (1:45)
+Objetivos .................................... 0:30  (2:15)
+Como fizemos ................................. 1:00  (3:15)
+Perguntas 1 e 2 - Tempo e Dinheiro ........... 1:30  (4:45)
+Pergunta 3 - Tempo: quando parar? ............ 2:00  (6:45)
+Depois do resumo: o preço que falta .......... 1:00  (7:45)
+Conclusões ................................... 1:00  (8:45)
+Próximos Passos .............................. 0:30  (9:15)
+Referências > Obrigado ....................... 0:15  (9:30)
+
+Sobram ~5 min: folga para nervosismo e perguntas.
+
+
+==================================================
+FALA
+==================================================
+
+--- TÍTULO (0:30) ---
+Boa tarde, sou o Breno, do IFF Bom Jesus. Quero começar com uma pergunta:
+QUANTO CUSTA OUVIR UM CÉREBRO? Ou seja: quanto custa transformar o que uma
+pessoa pensa em comando para o computador.
+
+--- INTRODUÇÃO (1:15) ---
+Isso é uma interface cérebro-computador, uma BCI. A pessoa IMAGINA mexer a
+mão esquerda ou a direita, e eletrodos na cabeça captam a mudança no EEG.
+É estudada para pessoas com ELA ou AVC.
+
+O preço se paga em DUAS MOEDAS. DINHEIRO: cada eletrodo encarece o
+equipamento. TEMPO: cada usuário novo precisa calibrar por vários minutos.
+E elas brigam: tirar eletrodos deixa o sistema mais "surdo", e aí ele
+precisa de mais calibração. Por isso estudei as duas juntas.
+
+A área já sabia usar dados de OUTRAS PESSOAS para encurtar a calibração.
+O que faltava era testar se o sistema sabe SOZINHO A HORA DE PARAR.
+
+--- OBJETIVOS (0:30) ---
+Três perguntas: UM, dados de outras pessoas encurtam a calibração?
+DOIS, dá para tirar eletrodos? TRÊS, o sistema sabe a hora de parar?
+
+--- COMO FIZEMOS (1:00) ---
+Importante: EU NÃO COLETEI EEG. Os blocos verdes são da literatura:
+gravações públicas de 72 pessoas, em dois dias cada, e um classificador
+clássico. O bloco azul é meu: um SIMULADOR que reencena a chegada de cada
+pessoa - o dia 1 calibra, o dia 2 testa - e descarta eletrodos para simular
+equipamentos mais baratos: 20, 8 e 3.
+
+--- PERGUNTAS 1 E 2 - TEMPO E DINHEIRO (1:30) ---
+PERGUNTA UM: sim. Na base grande, de 54 pessoas, aprender com os outros deu
+4 PONTOS A MAIS com só 20 tentativas. E com 40 TENTATIVAS, UNS SETE MINUTOS,
+foi equivalente à calibração completa.
+
+PERGUNTA DOIS: com essa ajuda, 8 ELETRODOS FORAM EQUIVALENTES AOS 20.
+Com 3, o resultado foi INCONCLUSIVO. E nas bases pequenas, de 9 pessoas,
+nada se confirmou.
+
+--- PERGUNTA 3 - TEMPO: QUANDO PARAR? (2:00) -- DESACELERE ---
+PERGUNTA TRÊS: não. NENHUMA REGRA AUTOMÁTICA FOI MELHOR DO QUE PARAR EM 40
+TENTATIVAS, e o ponto em que elas paravam não tinha relação com o melhor
+ponto de cada pessoa.
+
+O porquê: a melhora real a cada 4 tentativas era de 0,2 PONTO, mas a
+estimativa que as regras usam balançava de 3 A 8 PONTOS. O ruído era
+25 VEZES MAIOR que o sinal.
+É COMO PESAR UM GRÃO DE ARROZ NUMA BALANÇA DE CAMINHÃO.
+
+Conclusão: com poucos dados da pessoa, não dá para decidir quando parar.
+Um tempo fixo curto é mais seguro.
+
+--- DEPOIS DO RESUMO: O PREÇO QUE FALTA (1:00) ---
+Depois do resumo, analisei mais. Com 8 eletrodos, SEM CALIBRAR NADA DEU
+66,4%; COM SETE MINUTOS, 65,9%. Calibrar não ajudou.
+
+Mas o problema maior é outro: a média ficou em 64 A 67%, e a área considera
+70% o mínimo para comunicação. E CERCA DE 4 EM CADA 10 PESSOAS ficaram perto
+do chute.
+
+--- CONCLUSÕES (1:00) ---
+Então, quanto custa ouvir um cérebro? DINHEIRO: dá para usar 8 eletrodos em
+vez de 20. TEMPO: sete minutos bastaram, e regras automáticas de parada não
+funcionam com tão poucos dados. Mas O PREÇO QUE FALTA é fazer a BCI
+FUNCIONAR PARA TODO MUNDO.
+
+--- PRÓXIMOS PASSOS (0:30) ---
+O próximo passo mira nisso: classificadores mais robustos, identificar cedo
+quem não responde e testar em equipamento real de 8 eletrodos.
+
+--- REFERÊNCIAS > OBRIGADO (0:15) ---
+(Passe direto pelas referências.)
+Obrigado ao IFF e aos grupos que publicaram os dados. Quanto custa ouvir um
+cérebro? MENOS DO QUE EU PENSAVA EM ELETRODOS E EM MINUTOS. A CONTA EM
+ABERTO É FAZER ELE SER OUVIDO POR TODO MUNDO. Obrigado!
+
+
+==================================================
+COLA PARA PERGUNTAS
+==================================================
+
+- "Vocês coletaram os dados?"
+  Não, são três bases públicas. É uma reanálise no computador.
+
+- "O que é equivalente?"
+  Definimos antes a perda máxima aceitável, 5 pontos, e testamos se a
+  diferença cabe nela (teste TOST).
+
+- "Zero tentativas igual a 40 quer dizer que não precisa calibrar?"
+  Na base grande, com esse classificador, sim. Na base 2a, calibrar ajudou.
+  Não é regra geral.
+
+- "Os números diferem do resumo."
+  No slide recalculei contra uma referência única e mais exigente. Por isso
+  3 canais passou de equivalente para inconclusivo.
+
+- Qualquer outra coisa:
+  "Boa pergunta. Não testei isso, mas está entre os próximos passos."
