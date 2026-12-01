@@ -53,9 +53,9 @@ Sobram ~5 min: isso vira folga para nervosismo e perguntas.
 > Importante: **eu não coletei EEG.** Os blocos verdes são da literatura: gravações públicas de 72 pessoas, em dois dias cada, e um classificador clássico. O bloco azul é meu: um **simulador** que reencena a chegada de cada pessoa — o dia 1 calibra, o dia 2 testa — e descarta eletrodos para simular equipamentos mais baratos: 20, 8 e 3.
 
 ### Perguntas 1 e 2 · Tempo e Dinheiro (1:30)
-> **Pergunta um:** sim. Na base grande, de 54 pessoas, aprender com os outros deu **4 pontos a mais** com só 20 tentativas. E com **40 tentativas, uns sete minutos**, foi equivalente à calibração completa.
+> *(Cartão verde)* **Pergunta um: aprender com outras pessoas encurta a calibração?** Com 3 minutos de calibração, o sistema que só conhecia a pessoa acertava **62%**. Aprendendo também com os outros, **66%**, no mesmo tempo. E com **7 minutos**, chegou a **67%**: o mesmo acerto da calibração completa, que leva **17 minutos**. **Resposta: sim**, menos da metade do tempo.
 >
-> **Pergunta dois:** com essa ajuda, **8 eletrodos foram equivalentes aos 20**. Com **3**, o resultado foi **inconclusivo**. E nas bases pequenas, de 9 pessoas, nada se confirmou.
+> *(Cartão laranja)* **Pergunta dois: dá para tirar eletrodos sem perder acerto?** Com dados dos outros e 7 minutos: **20 eletrodos, 67%; 8 eletrodos, 66%**, praticamente igual. Com **3 eletrodos, 63,5%**: perde um pouco, e ainda não dá para garantir. **Resposta: 8 sim; 3 ainda incerto.**
 
 ### Pergunta 3 · Tempo: quando parar? (2:00) — *desacelere*
 > **Pergunta três:** não. **Nenhuma regra automática foi melhor do que parar em 40 tentativas**, e o ponto em que elas paravam não tinha relação com o melhor ponto de cada pessoa.
@@ -86,4 +86,5 @@ Sobram ~5 min: isso vira folga para nervosismo e perguntas.
 - **"O que é equivalente?"** — Definimos antes a perda máxima aceitável, 5 pontos, e testamos se a diferença cabe nela (teste TOST).
 - **"Zero tentativas igual a 40 quer dizer que não precisa calibrar?"** — Na base grande, com esse classificador, sim. Na base 2a, calibrar ajudou. Não é regra geral.
 - **"Os números diferem do resumo."** — No slide recalculei contra uma referência única e mais exigente. Por isso 3 canais passou de equivalente para inconclusivo.
+- **"O que é calibração completa?"** — O primeiro dia inteiro da pessoa: 100 tentativas, uns 17 minutos. A média dá 66,5%, mas varia de 37% a 99% entre as pessoas.
 - **Qualquer outra coisa:** "Boa pergunta. Não testei isso, mas está entre os próximos passos."

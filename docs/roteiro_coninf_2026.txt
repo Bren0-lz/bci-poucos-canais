@@ -72,13 +72,16 @@ pessoa - o dia 1 calibra, o dia 2 testa - e descarta eletrodos para simular
 equipamentos mais baratos: 20, 8 e 3.
 
 --- PERGUNTAS 1 E 2 - TEMPO E DINHEIRO (1:30) ---
-PERGUNTA UM: sim. Na base grande, de 54 pessoas, aprender com os outros deu
-4 PONTOS A MAIS com só 20 tentativas. E com 40 TENTATIVAS, UNS SETE MINUTOS,
-foi equivalente à calibração completa.
+(Cartão verde) PERGUNTA UM: aprender com outras pessoas encurta a
+calibração? Com 3 minutos de calibração, o sistema que só conhecia a pessoa
+acertava 62%. Aprendendo também com os outros, 66%, no mesmo tempo. E com
+7 MINUTOS, chegou a 67%: o mesmo acerto da calibração completa, que leva
+17 MINUTOS. RESPOSTA: SIM, menos da metade do tempo.
 
-PERGUNTA DOIS: com essa ajuda, 8 ELETRODOS FORAM EQUIVALENTES AOS 20.
-Com 3, o resultado foi INCONCLUSIVO. E nas bases pequenas, de 9 pessoas,
-nada se confirmou.
+(Cartão laranja) PERGUNTA DOIS: dá para tirar eletrodos sem perder acerto?
+Com dados dos outros e 7 minutos: 20 ELETRODOS, 67%; 8 ELETRODOS, 66%,
+praticamente igual. Com 3 ELETRODOS, 63,5%: perde um pouco, e ainda não dá
+para garantir. RESPOSTA: 8 SIM; 3 AINDA INCERTO.
 
 --- PERGUNTA 3 - TEMPO: QUANDO PARAR? (2:00) -- DESACELERE ---
 PERGUNTA TRÊS: não. NENHUMA REGRA AUTOMÁTICA FOI MELHOR DO QUE PARAR EM 40
@@ -136,6 +139,10 @@ COLA PARA PERGUNTAS
 - "Os números diferem do resumo."
   No slide recalculei contra uma referência única e mais exigente. Por isso
   3 canais passou de equivalente para inconclusivo.
+
+- "O que é calibração completa?"
+  O primeiro dia inteiro da pessoa: 100 tentativas, uns 17 minutos. A média
+  dá 66,5%, mas varia de 37% a 99% entre as pessoas.
 
 - Qualquer outra coisa:
   "Boa pergunta. Não testei isso, mas está entre os próximos passos."
