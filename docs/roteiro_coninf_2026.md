@@ -4,11 +4,13 @@
 Deck: `Apresentacao_CONINF_2026_BCI (objetivos revisados)`. O slide "Atualização Pós-Submissão: Curvas" está **oculto** (não aparece ao apresentar). Restam 11 slides.
 
 > Versão enxuta para pouco tempo de preparo. A versão completa (15 min, com banca e alertas detalhados) está no histórico do git deste arquivo.
+>
+> **Os tópicos de cada slide também estão nas anotações do apresentador.** Abra o deck em *Apresentar → Visualização do apresentador*: as anotações aparecem só na sua tela, não no telão.
 
 ## Antes de ensaiar: só 3 coisas para decorar
 
 1. **Abertura:** "Quanto custa ouvir um cérebro?"
-2. **Slide de Critérios de Parada:** "É como pesar um grão de arroz numa balança de caminhão."
+2. **Slide "Pergunta 3":** "É como pesar um grão de arroz numa balança de caminhão."
 3. **Fechamento:** "Menos do que eu pensava em eletrodos e em minutos. A conta em aberto é fazer ele ser ouvido por todo mundo."
 
 O resto é falar em cima do que está escrito no slide. Regra de ouro: **verde = literatura, azul/🔬 = nosso.**
@@ -21,9 +23,9 @@ O resto é falar em cima do que está escrito no slide. Regra de ouro: **verde =
 | Introdução | 1:15 | 1:45 |
 | Objetivos | 0:30 | 2:15 |
 | Como fizemos | 1:00 | 3:15 |
-| Resultados: Calibração e Canais | 1:30 | 4:45 |
-| Resultados: Critérios de Parada | 2:00 | 6:45 |
-| Pós-Submissão: Achados | 1:00 | 7:45 |
+| Perguntas 1 e 2 · Tempo e Dinheiro | 1:30 | 4:45 |
+| Pergunta 3 · Tempo: quando parar? | 2:00 | 6:45 |
+| Depois do resumo: o preço que falta | 1:00 | 7:45 |
 | Conclusões | 1:00 | 8:45 |
 | Próximos Passos | 0:30 | 9:15 |
 | Referências → Obrigado | 0:15 | 9:30 |
@@ -50,19 +52,19 @@ Sobram ~5 min: isso vira folga para nervosismo e perguntas.
 ### Como fizemos (1:00)
 > Importante: **eu não coletei EEG.** Os blocos verdes são da literatura: gravações públicas de 72 pessoas, em dois dias cada, e um classificador clássico. O bloco azul é meu: um **simulador** que reencena a chegada de cada pessoa — o dia 1 calibra, o dia 2 testa — e descarta eletrodos para simular equipamentos mais baratos: 20, 8 e 3.
 
-### Resultados: Calibração e Canais (1:30)
+### Perguntas 1 e 2 · Tempo e Dinheiro (1:30)
 > **Pergunta um:** sim. Na base grande, de 54 pessoas, aprender com os outros deu **4 pontos a mais** com só 20 tentativas. E com **40 tentativas, uns sete minutos**, foi equivalente à calibração completa.
 >
 > **Pergunta dois:** com essa ajuda, **8 eletrodos foram equivalentes aos 20**. Com **3**, o resultado foi **inconclusivo**. E nas bases pequenas, de 9 pessoas, nada se confirmou.
 
-### Resultados: Critérios de Parada (2:00) — *desacelere*
+### Pergunta 3 · Tempo: quando parar? (2:00) — *desacelere*
 > **Pergunta três:** não. **Nenhuma regra automática foi melhor do que parar em 40 tentativas**, e o ponto em que elas paravam não tinha relação com o melhor ponto de cada pessoa.
 >
 > O porquê: a melhora real a cada 4 tentativas era de **0,2 ponto**, mas a estimativa que as regras usam balançava de **3 a 8 pontos**. O ruído era **25 vezes maior** que o sinal. **É como pesar um grão de arroz numa balança de caminhão.**
 >
 > Conclusão: com poucos dados da pessoa, não dá para decidir quando parar. Um tempo fixo curto é mais seguro.
 
-### Pós-Submissão: Achados (1:00)
+### Depois do resumo: o preço que falta (1:00)
 > Depois do resumo, analisei mais. Com 8 eletrodos, **sem calibrar nada deu 66,4%; com sete minutos, 65,9%**. Calibrar não ajudou.
 >
 > Mas o problema maior é outro: a média ficou em **64 a 67%**, e a área considera **70%** o mínimo para comunicação. E **cerca de 4 em cada 10 pessoas** ficaram perto do chute.
