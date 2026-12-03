@@ -333,6 +333,27 @@ def rodar(covs, pasta_progresso=None):
     return pd.concat(partes, ignore_index=True)
 
 
+def rodar_zero(covs):
+    """Zero tentativas do usuário novo: o modelo é treinado só com os demais sujeitos (cada sessão
+    alinhada pela própria média, como na transferência) e a referência de alinhamento da sessão de
+    teste é a média das covariâncias dos demais sujeitos — nenhum dado do usuário novo é usado."""
+    linhas = []
+    for cfg in CONFIGS:
+        D = covs[cfg]
+        sujeitos = sorted(D)
+        alinhadas = {s: {ses: alinhar(D[s][ses][0], D[s][ses][0].mean(0)) for ses in "TE"} for s in sujeitos}
+        for alvo in sujeitos:
+            fontes = [s for s in sujeitos if s != alvo]
+            Cs = np.concatenate([alinhadas[s][ses] for s in fontes for ses in "TE"])
+            ys = np.concatenate([D[s][ses][1] for s in fontes for ses in "TE"])
+            R = np.concatenate([D[s][ses][0] for s in fontes for ses in "TE"]).mean(0)
+            CE, yE = D[alvo]["E"]
+            acc = (prever(treinar(Cs, ys), alinhar(CE, R)) == yE).mean()
+            linhas.append(dict(config=cfg, sujeito=alvo, cond="transf", n=0, acc_E=acc))
+        print(f"[{DATASET} | {cfg}] zero tentativas: média {np.mean([l['acc_E'] for l in linhas if l['config'] == cfg]):.3f}")
+    return pd.DataFrame(linhas)
+
+
 def adicionar_adapt(traj):
     """H2: em cada checkpoint, usa o modelo (intra ou transf) com maior validação cruzada na calibração."""
     chaves = ["config", "sujeito", "perm", "n"]
@@ -555,6 +576,10 @@ def main(dados=None, nomes=None, covs=None):
             if dados is None:
                 dados, nomes = carregar()
             covs = preparar(dados, nomes)
+    if "--zero" in sys.argv:              # só o ponto de zero tentativas (rápido; não refaz as trajetórias)
+        rodar_zero(covs).to_csv(f"{PREFIXO}_zero.csv", index=False)
+        print(f"Pronto: {PREFIXO}_zero.csv")
+        return
     traj = adicionar_adapt(rodar(covs))
     traj.to_csv(f"{PREFIXO}_trajetorias.csv", index=False)
     par = aplicar_criterios(traj)
