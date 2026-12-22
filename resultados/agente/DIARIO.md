@@ -1,0 +1,17 @@
+# Diário do agente de experimentos
+
+## 2026-12-22 | Fase 0 | reprodução da linha de base
+- Commit do protocolo / commit do código: `39cc160` / `c151202`
+- Comando: `python experimentos/fase0_linha_de_base.py rodar <CACHE> <PASTA_NOVA>` e depois `relatar`; testes em `experimentos/testes/teste_fase0.py`
+- Dados: Lee2019 (covariâncias em cache), 54 pessoas, 20/8/3 canais, zero a 100 tentativas
+- Reprodução: 65,89% com 8 canais, `transf`, 40 tentativas (alvo 65,9 ± 0,5): **passa**. 1.296 valores comparados com o publicado, nenhum diferente
+- Resultado: `transf` 40 65,9% x zero 66,7%; diferença −0,83 [−2,55; +0,88]; p 0,30; p de Holm 0,30 (m = 1); 19 melhoram, 28 pioram, 7 iguais
+- Rótulo: sem ganho relevante
+- Problemas e desvios do protocolo:
+  - Nenhum desvio na execução. Os testes de sanidade passaram antes da execução completa.
+  - **Critério não atendido:** zero tentativas deu 66,72%, que não arredonda para os 66,4% informados. Conferência acrescentada depois
+    de ver o resultado: a função original de `cf3f092`, sem alteração, dá valores idênticos aos da cópia. Causa não determinada.
+  - **Possível erro no resumo do CONINF** (contagem de pessoas que não superam o acaso: 17 a 21 no texto, 19 a 24 pelo limiar
+    declarado). Análise acrescentada depois, descrita em `fase0/resumo.md`. Nada foi corrigido.
+  - Não verificado: ordem cronológica do dia 2 e geração do cache a partir do bruto.
+- Próximo passo: auditoria da Fase 0. A Fase 1 não foi iniciada. Perguntas ao Breno: de onde vieram os 66,4%, e o que fazer com a contagem do resumo.

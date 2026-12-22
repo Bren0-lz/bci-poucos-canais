@@ -1,0 +1,68 @@
+Fase 0 | 162 arquivos de progresso | pessoas por montagem: {'20 canais': 54, '3 canais': 54, '8 canais': 54}
+
+1-2. Comparação com cron_lee_compacto.csv: 1296 valores | maior diferença absoluta 0.000000 pontos | valores que diferem: 0 | pessoas que diferem em algum valor: 0
+  montagem   cond   orçamento  média nova  publicada  maior dif  pessoas que diferem
+  20 canais  intra  20            61.963     61.963     0.0000    0/54
+  20 canais  intra  40            63.593     63.593     0.0000    0/54
+  20 canais  intra  80            65.630     65.630     0.0000    0/54
+  20 canais  intra  completa      66.537     66.537     0.0000    0/54
+  20 canais  transf 20            66.111     66.111     0.0000    0/54
+  20 canais  transf 40            66.796     66.796     0.0000    0/54
+  20 canais  transf 80            67.333     67.333     0.0000    0/54
+  20 canais  transf completa      67.130     67.130     0.0000    0/54
+  8 canais   intra  20            61.519     61.519     0.0000    0/54
+  8 canais   intra  40            64.000     64.000     0.0000    0/54
+  8 canais   intra  80            64.796     64.796     0.0000    0/54
+  8 canais   intra  completa      66.019     66.019     0.0000    0/54
+  8 canais   transf 20            65.352     65.352     0.0000    0/54
+  8 canais   transf 40            65.889     65.889     0.0000    0/54
+  8 canais   transf 80            66.370     66.370     0.0000    0/54
+  8 canais   transf completa      66.315     66.315     0.0000    0/54
+  3 canais   intra  20            61.278     61.278     0.0000    0/54
+  3 canais   intra  40            62.667     62.667     0.0000    0/54
+  3 canais   intra  80            62.907     62.907     0.0000    0/54
+  3 canais   intra  completa      64.444     64.444     0.0000    0/54
+  3 canais   transf 20            63.074     63.074     0.0000    0/54
+  3 canais   transf 40            63.481     63.481     0.0000    0/54
+  3 canais   transf 80            64.241     64.241     0.0000    0/54
+  3 canais   transf completa      64.241     64.241     0.0000    0/54
+  trajetória inteira, acc_E: 7452 linhas | maior diferença 0.000000 pontos | linhas que diferem 0 | pessoas 0
+  trajetória inteira, cv: 7452 linhas | maior diferença 0.000000 pontos | linhas que diferem 0 | pessoas 0
+  trajetória inteira, preq: 7452 linhas | maior diferença 0.000000 pontos | linhas que diferem 0 | pessoas 0
+
+3. Acurácia no dia 2 (%), 54 pessoas
+  montagem   cond   tentativas  média [IC95]          mediana  >=70%  <=58%
+  20 canais  intra  20          61.96 [58.44, 65.49]     57.5     13     30
+  20 canais  intra  40          63.59 [59.48, 67.71]     58.5     14     27
+  20 canais  intra  80          65.63 [61.35, 69.91]     60.0     16     23
+  20 canais  intra  completa    66.54 [62.21, 70.86]     62.5     19     23
+  20 canais  transf 0           68.00 [63.97, 72.03]     66.5     23     16
+  20 canais  transf 20          66.11 [62.32, 69.90]     65.5     19     21
+  20 canais  transf 40          66.80 [62.89, 70.70]     65.0     24     22
+  20 canais  transf 80          67.33 [63.38, 71.29]     65.5     25     22
+  20 canais  transf completa    67.13 [63.11, 71.15]     66.0     23     19
+  8 canais   intra  20          61.52 [58.29, 64.74]     58.5     13     27
+  8 canais   intra  40          64.00 [60.32, 67.68]     62.0     15     20
+  8 canais   intra  80          64.80 [60.78, 68.81]     60.0     20     25
+  8 canais   intra  completa    66.02 [61.97, 70.07]     61.0     20     19
+  8 canais   transf 0           66.72 [63.13, 70.32]     63.0     17     16
+  8 canais   transf 20          65.35 [61.51, 69.19]     59.5     20     23
+  8 canais   transf 40          65.89 [62.05, 69.73]     60.5     19     22
+  8 canais   transf 80          66.37 [62.38, 70.36]     61.5     21     20
+  8 canais   transf completa    66.31 [62.32, 70.31]     61.5     21     22
+  3 canais   intra  20          61.28 [57.70, 64.86]     56.0     14     31
+  3 canais   intra  40          62.67 [59.08, 66.26]     59.5     15     24
+  3 canais   intra  80          62.91 [59.26, 66.56]     60.0     15     26
+  3 canais   intra  completa    64.44 [60.60, 68.29]     62.5     15     24
+  3 canais   transf 0           63.96 [60.38, 67.55]     61.0     16     20
+  3 canais   transf 20          63.07 [59.52, 66.63]     59.0     16     26
+  3 canais   transf 40          63.48 [59.89, 67.07]     61.5     17     24
+  3 canais   transf 80          64.24 [60.59, 67.89]     61.0     17     23
+  3 canais   transf completa    64.24 [60.56, 67.92]     61.0     15     21
+
+4. transf 40 menos zero (pontos)
+  8 canais   -0.83 [-2.55, +0.88] dp 6.28 | p 0.3038 p_Holm(m=1) 0.3038 | melhoram 19 pioram 28 iguais 7 | TOST±5 5.2e-06 TOST±2 0.089 | sem ganho relevante
+  20 canais  -1.20 [-3.69, +1.29] dp 9.12 | p 0.3938 | melhoram 24 pioram 28 iguais 2 | TOST±5 0.0017 TOST±2 0.262 | exploratória
+  3 canais   -0.48 [-2.51, +1.55] dp 7.44 | p 0.9289 | melhoram 25 pioram 26 iguais 3 | TOST±5 2.1e-05 TOST±2 0.070 | exploratória
+
+REGRA DA FASE: 8 canais, transf, 40 tentativas = 65.889% (alvo 65,9 ± 0,5): PASSA

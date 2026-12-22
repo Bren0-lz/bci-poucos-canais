@@ -1,0 +1,9 @@
+[PASSA] pessoa-alvo fora das fontes: 486 conjuntos (54 pessoas, 3 montagens, rodar() e rodar_zero()): 0 com dados do alvo; 486 são exatamente as outras 53 pessoas
+[PASSA] zero tentativas ignora os dados do alvo: trocar o dia 1 e os rótulos do alvo não muda referência, modelo nem previsões; pessoas 1, 27 e 54
+[PASSA] futuro do dia 2 não muda previsões passadas: 54 trocas; 3 pessoas, 3 montagens, intra e transf; o futuro mudou de fato
+[PASSA] futuro da calibração não muda pontos anteriores: 3 pessoas, 3 montagens, intra e transf
+[PASSA] rótulos do dia 2 só entram na pontuação: rótulos invertidos dão 1 - acc_E; 3 pessoas, 3 montagens, intra e transf
+[PASSA] controle positivo: maior diferença do atalho para trajetoria() (pessoas 1-5) e rodar_zero() (54 pessoas): 0.0e+00
+[PASSA] rótulos embaralhados, intra: 49.92% [48.56, 51.28], 54 pessoas x 3 sementes (por semente: 50.20, 51.41, 48.15)
+[PASSA] rótulos embaralhados, transf: 49.91% [48.87, 50.95], 54 pessoas x 3 sementes (por semente: 50.50, 50.39, 48.83)
+[PASSA] rótulos embaralhados, zero: 49.56% [48.57, 50.54], 54 pessoas x 3 sementes (por semente: 51.46, 49.30, 47.91)
