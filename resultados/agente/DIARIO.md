@@ -15,3 +15,9 @@
     declarado). Análise acrescentada depois, descrita em `fase0/resumo.md`. Nada foi corrigido.
   - Não verificado: ordem cronológica do dia 2 e geração do cache a partir do bruto.
 - Próximo passo: auditoria da Fase 0. A Fase 1 não foi iniciada. Perguntas ao Breno: de onde vieram os 66,4%, e o que fazer com a contagem do resumo.
+
+## 2026-12-22 | Fase 1 | autorização e protocolo
+- Autorização, repassada pelo agente coordenador: o Breno respondeu "Iniciar a Fase 1" à pergunta "Posso iniciar a Fase 1, usando 66,7%
+  como referência de zero tentativas?". O coordenador auditou a Fase 0 e informou que confere.
+- A contagem do resumo do CONINF continua pendente com o Breno; resumo e README não foram alterados.
+- 2a e 2b: uma tentativa de download pelo MOABB, recusada pela rede (`lampx.tugraz.at`, HTTP 403). Checagem de direção pendente.
