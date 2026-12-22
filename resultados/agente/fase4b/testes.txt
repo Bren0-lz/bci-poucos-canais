@@ -1,0 +1,11 @@
+[PASSA] alvo e grupo de teste fora de treino, validação e referência: 18 redes, 9/40/5 pessoas, 0 em comum (por número e por dados); alvo posto de propósito acusado em 18 de 18
+[PASSA] reprodutibilidade: mesma semente, pesos idênticos; outra semente, pesos diferentes; normas máximas 0.41 e 0.25
+[PASSA] futuro do dia 2 (sinal bruto) não muda previsões passadas: passado mudou em {'zero': 0, 'sem_ajuste': 0, 'ajuste': 0} e futuro em {'zero': 12, 'sem_ajuste': 12, 'ajuste': 12}, de 12 trocas; pessoas [1, 7, 13], t = 1, 25, 50, 90
+[PASSA] controle positivo: R do dia 2 inteiro: acusado em 10 de 12 trocas
+[PASSA] controle positivo: batch norm em modo de treino: acusado em 10 de 12 trocas
+[PASSA] uma tentativa por vez igual ao lote: maior diferença nas notas 6e-07
+[PASSA] rótulos do dia 2 não mudam previsões: a função de previsão nem os recebe; conferido com eles invertidos
+[PASSA] calibração não usada não muda previsões: dia 1 trocado depois da tentativa 40
+[PASSA] rótulos embaralhados, zero: 50.41% [49.04, 51.78], 54 pessoas, 6 redes de 5 épocas, 1 semente
+[PASSA] rótulos embaralhados, sem_ajuste: 50.43% [48.98, 51.87], 54 pessoas, 6 redes de 5 épocas, 1 semente
+[PASSA] rótulos embaralhados, ajuste: 49.98% [48.76, 51.21], 54 pessoas, 6 redes de 5 épocas, 1 semente
