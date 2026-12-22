@@ -1,0 +1,71 @@
+AUDITORIA DA FASE 5, depois do resultado (diagnóstico)
+
+1. Gravações repetidas
+tentativas: 30591; recortes idênticos em sessões diferentes: 0
+maior correlação entre os perfis de variância de duas sessões diferentes: 0.52
+
+2. Previsões refeitas por código independente, uma tentativa por vez
+  base: 0 de 40312 previsões diferem
+  rede: 0 de 61068 previsões diferem
+
+3. Rótulos embaralhados nesta base (1 semente, 5 épocas)
+  eegnet_0_2: 50.03 [48.97, 51.09], 51 pessoas
+  eegnet_40_2: 49.87 [48.74, 51.01], 50 pessoas
+  eegnet_0_3: 49.35 [48.41, 50.29], 51 pessoas
+  eegnet_40_3: 49.82 [48.84, 50.81], 50 pessoas
+  base_0_2: 49.78 [48.56, 50.99], 51 pessoas
+  base_40_2: 49.33 [47.83, 50.83], 50 pessoas
+  base_0_3: 49.06 [47.74, 50.39], 51 pessoas
+  base_40_3: 49.65 [48.32, 50.97], 50 pessoas
+
+4. EEGNet, 0 tentativas, dia 3, sinal de teste limitado à faixa
+  4-40 Hz: 73.11 [69.24, 76.98], 51 pessoas
+  8-30 Hz: 61.38 [58.54, 64.21], 51 pessoas
+  8-13 Hz: 57.06 [54.40, 59.72], 51 pessoas
+  13-30 Hz: 56.68 [54.84, 58.53], 51 pessoas
+  4-8 Hz: 68.85 [65.32, 72.38], 51 pessoas
+  30-40 Hz: 50.10 [49.92, 50.28], 51 pessoas
+
+5. Dentro do dia 3, só com dados da própria pessoa (treino com cerca de 156 tentativas)
+  CSP+LDA próprio, 8-30 Hz: 60.78 [57.29, 64.26], 51 pessoas
+  CSP+LDA próprio, 4-40 Hz: 59.56 [56.30, 62.81], 51 pessoas
+
+DIAGNÓSTICO de 4-8 Hz, depois do resultado
+
+WBCIC-SHU (vídeo de 0 a 1,5 s; imagética de 1,5 a 5,5 s; janela de 2 a 4 s)
+51 pessoas | diferença direita - esquerda em 4-8 Hz
+  amplitude RMS da média do grupo (uV), janelas de 0,5 s após a pista:
+    canal   0.0   0.5   1.0   1.5   2.0   2.5   3.0   3.5   4.0   4.5   5.0   5.5
+    FC3    0.19  0.07  0.09  0.53  0.51  0.11  0.03  0.02  0.03  0.04  0.03  0.04
+    FC4    0.15  0.05  0.07  0.56  0.49  0.15  0.03  0.02  0.02  0.03  0.03  0.02
+    C3     2.92  1.15  0.17  0.30  0.33  0.08  0.02  0.01  0.01  0.02  0.03  0.03
+    Cz     0.03  0.03  0.07  0.40  0.36  0.10  0.02  0.02  0.02  0.02  0.02  0.02
+    C4     0.13  0.04  0.04  0.30  0.26  0.09  0.03  0.01  0.02  0.03  0.03  0.01
+    CP3    0.13  0.05  0.06  0.15  0.19  0.04  0.02  0.03  0.05  0.05  0.04  0.03
+    CP4    0.10  0.04  0.05  0.24  0.27  0.02  0.01  0.01  0.02  0.02  0.04  0.02
+  correlação entre canais na janela usada: FC3 x FC4 0.97, C3 x C4 0.89, CP3 x CP4 0.82
+  forma de onda parecida entre pessoas: correlação média de cada uma com as demais 0.48; positiva em 48 de 51
+  potência na janela, log(direita/esquerda): FC3 -0.021 (t -1.9), FC4 -0.021 (t -1.9), C3 -0.006 (t -0.6), Cz -0.037 (t -3.8), C4 -0.012 (t -1.2), CP3 -0.005 (t -0.6), CP4 -0.019 (t -2.0)
+
+Lee2019, 7 canais (imagética de 0 a 4 s; janela de 0,5 a 2,5 s)
+54 pessoas | diferença direita - esquerda em 4-8 Hz
+  amplitude RMS da média do grupo (uV), janelas de 0,5 s após a pista:
+    canal  -1.5  -1.0  -0.5   0.0   0.5   1.0   1.5   2.0   2.5   3.0   3.5   4.0
+    FC3    0.12  0.06  0.06  0.22  0.09  0.04  0.08  0.09  0.06  0.09  0.08  0.04
+    FC4    0.05  0.06  0.09  0.19  0.09  0.05  0.09  0.08  0.06  0.06  0.06  0.07
+    C3     0.12  0.06  0.06  0.26  0.07  0.05  0.10  0.11  0.05  0.09  0.06  0.03
+    Cz     0.07  0.08  0.04  0.19  0.09  0.07  0.11  0.09  0.05  0.09  0.08  0.07
+    C4     0.04  0.07  0.08  0.20  0.10  0.05  0.11  0.08  0.05  0.06  0.06  0.07
+    CP3    0.10  0.08  0.08  0.30  0.07  0.06  0.10  0.13  0.04  0.08  0.06  0.04
+    CP4    0.05  0.08  0.07  0.24  0.08  0.06  0.11  0.08  0.05  0.07  0.05  0.05
+  correlação entre canais na janela usada: FC3 x FC4 0.90, C3 x C4 0.81, CP3 x CP4 0.83
+  forma de onda parecida entre pessoas: correlação média de cada uma com as demais 0.02; positiva em 27 de 54
+  potência na janela, log(direita/esquerda): FC3 +0.014 (t +1.1), FC4 +0.031 (t +2.6), C3 +0.008 (t +0.7), Cz +0.010 (t +1.0), C4 +0.027 (t +2.5), CP3 +0.012 (t +1.0), CP4 +0.031 (t +2.9)
+
+DIAGNÓSTICO da janela, depois do resultado: redes sem retreino, CSP+LDA retreinado, 0 tentativas, último dia
+WBCIC-SHU (original: 2 a 4 s; imagética de 1,5 a 5,5 s)
+  janela original: eegnet 73.11 [69.24, 76.98]; base 59.13 [56.21, 62.05]
+  janela 1 s mais tarde: eegnet 54.05 [51.93, 56.17]; base 56.65 [53.52, 59.78]
+Lee2019, 7 canais (original: 0,5 a 2,5 s; imagética de 0 a 4 s)
+  janela original: eegnet 72.09 [68.32, 75.86]; base 69.44 [65.68, 73.21]
+  janela 1 s mais tarde: eegnet 70.10 [66.26, 73.94]; base 67.74 [63.75, 71.73]

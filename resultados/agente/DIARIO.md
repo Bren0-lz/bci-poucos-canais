@@ -166,3 +166,15 @@
 - Qualidade: 1 sessão inválida (dia 1 da pessoa 35, canais parados em 120 de 200 tentativas) e 36 tentativas inválidas no dia 3 da pessoa 3. Teste principal com 50 pessoas.
 - Código congelado, sem alteração; `pontuar` executado uma vez. Números em `fase5/wbcic/numeros.txt`: diferença principal de +13,96 pontos [+10,61; +17,30].
 - **O ganho passa de 8 pontos: pela seção 6 do guia, é tratado como suspeita de vazamento até ser auditado.** Nenhuma conclusão antes disso. Nada do resultado será refeito; a auditoria é acrescentada à parte.
+
+## 2026-12-22 13:11 UTC | Fase 5 | resultado e auditoria
+- Congelamento: `c13aaeb`. Números publicados antes da auditoria: `12cd64f`. Comando: `fase5_rodar.sh`, em duas chamadas (`baixar datas sinais` e `bases treinar pontuar`), para ler `datas.txt` e `qualidade.txt` no meio
+- Dados: WBCIC-SHU, 50 pessoas no teste principal, 7 canais, 40 tentativas da primeira sessão, teste na última
+- Resultado: `eegnet` 73,2% x `base` 59,2%; +13,96 [+10,61; +17,30]; p < 0,0001; 42 melhoram, 8 pioram. **Critério congelado: confirma**
+- Auditoria (ganho acima de 8 pontos): sem vazamento nem erro encontrado. Previsões refeitas por código separado: 0 diferenças; rótulos embaralhados perto de 50%
+- **Ressalva que limita a conclusão:** nesta base, a rede depende de 4–8 Hz (68,9% só com essa faixa; 61,4% com 8–30 Hz) e do trecho logo após o vídeo da pista (54,1% com a janela 1 s mais tarde, contra 56,7% da base). No Lee2019, não.
+  O ganho não deve ser lido como melhor decodificação da imagética motora
+- Secundário, só descritivo: `cumulativo` − `fixo` +3,7 [+2,0; +5,3] na última sessão
+- Problemas e desvios do protocolo: nenhum na rodada. A auditoria e os três diagnósticos foram escritos depois do resultado; nenhum altera arquivo congelado nem refaz a pontuação.
+  A janela escolhida (0,5 a 2,5 s da imagética) pega o fim da resposta ao vídeo, o que não foi previsto no protocolo.
+- Próximo passo: auditoria da Fase 5. A Fase 6 não foi iniciada.
