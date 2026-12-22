@@ -39,3 +39,14 @@ só na covariância usada para alinhar o usuário novo, calculada com as outras 
 
 **O que muda:** nada na conclusão. Nas duas versões não há evidência de que calibrar com 40 tentativas supere não calibrar no Lee2019 com este método.
 Ao citar o número, convém dizer qual referência foi usada.
+
+### Nota 3, de 22/12/2026: duração de 40 tentativas no Lee2019
+
+**O que foi apresentado:** 40 tentativas correspondem a cerca de 6,7 minutos, supondo 10 s por tentativa.
+
+**O que foi medido no sinal bruto:** o intervalo mediano entre pistas é de 11,1 s. Da cruz de fixação da primeira tentativa ao fim da
+quadragésima passam **7,3 minutos** (de 7,3 a 7,4 nas 54 pessoas, dia 1). Não inclui a colocação da touca.
+
+**O que muda:** só a conversão de tentativas em minutos no Lee2019. As acurácias são calculadas por número de tentativas e não mudam. "Cerca de
+7 minutos" continua correto; "menos de 7 minutos" não vale para o ritmo de gravação desta base.
+**Como conferir:** `experimentos/verificar_ordem_lee.py`, que também confirma que o cache preserva a ordem real de gravação nas 108 sessões.
