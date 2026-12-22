@@ -69,6 +69,11 @@ issues ou reescreva histórico já enviado: a ordem dos commits prova que o prot
 Antes de cada commit, veja em `git diff --cached` se não há `.npz`, EEG, credenciais, e-mail ou caminhos pessoais;
 o repositório é público. Nos registros, escreva `<CACHE>` no lugar do caminho real.
 
+## Trabalhos já publicados ou apresentados
+
+Não altere o que já foi publicado ou apresentado, como o resumo do CONINF e os números de `resultados/cron_*`. Se encontrar
+um erro, relate-o ao Breno; com o aval dele, acrescente uma nota datada em `docs/notas_pos_publicacao.md`, mantendo o texto original.
+
 ## Mensagem final
 
 Curta e legível para quem não acompanhou:

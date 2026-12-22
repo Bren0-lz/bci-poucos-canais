@@ -69,6 +69,9 @@ Diferenças de acurácia em pontos percentuais [IC95%]. Transf.: transferência;
 - **Limitação:** no Lee2019, 17 a 21 dos 54 participantes, conforme a configuração, não superaram o
   acaso (limiar de 58% pelo teste binomial, α = 0,05).
 
+  > **Nota (22/12/2026):** essa faixa conta só quem ficou abaixo de 58%. Exatamente 58% também não supera o
+  > acaso; com esses casos, são 19 a 24 dos 54. Detalhes em [`docs/notas_pos_publicacao.md`](docs/notas_pos_publicacao.md).
+
 ![Curvas de aprendizado no Lee2019](resultados/figuras/cron_lee_curvas_aprendizado.png)
 
 A saída completa de cada base está em [`resultados/`](resultados): `cron_<base>_estatistica.txt`
