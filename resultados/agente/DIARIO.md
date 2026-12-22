@@ -48,3 +48,7 @@
 - Segundo o coordenador, o Breno autorizou seguir por todas as fases do plano, com parada para auditoria ao fim de cada uma.
 - Fase 2, antes de qualquer acurácia: o otimizador da rotação (pyRiemann) para no limite de iterações com a perda já estável. O teste da rotação conhecida
   falhou com o limite de 1e-6 que eu havia posto no código (não constava do protocolo); passou a exigir resíduo menor que 1% do contraste entre as classes (medido: 0,71%).
+
+## 2026-12-22 | ordem do dia 2 no cache: verificada
+- O que as Fases 0 e 1 registravam como suposição (o cache do Lee2019 preserva a ordem cronológica) foi confirmado pelo coordenador no sinal bruto: nas 108
+  sessões, os rótulos são idênticos e as 100 tentativas estão na mesma posição (`experimentos/verificar_ordem_lee.py`).
