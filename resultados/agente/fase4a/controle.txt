@@ -1,0 +1,11 @@
+CONTROLE DO PIPELINE: 8-30 Hz refeito do bruto x cache
+  20 canais erro relativo: mediana 0.268%, p99 1.095%, máximo 4.40%
+    calib 40: bruto 70.70 x cache 70.61 | diferem 6 pessoas, maior diferença 2 pontos
+    calib  0: bruto 72.72 x cache 72.74 | diferem 3 pessoas, maior diferença 1 pontos
+  8 canais  erro relativo: mediana 0.255%, p99 1.052%, máximo 4.85%
+    calib 40: bruto 68.24 x cache 68.31 | diferem 8 pessoas, maior diferença 1 pontos
+    calib  0: bruto 69.46 x cache 69.50 | diferem 7 pessoas, maior diferença 2 pontos
+  3 canais  erro relativo: mediana 0.251%, p99 1.042%, máximo 6.54%
+    calib 40: bruto 64.91 x cache 64.96 | diferem 11 pessoas, maior diferença 1 pontos
+    calib  0: bruto 65.83 x cache 65.81 | diferem 7 pessoas, maior diferença 1 pontos
+  RESULTADO: PASSA
