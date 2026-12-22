@@ -35,3 +35,7 @@
   - O crescimento do ganho ao longo do dia 2 não foi demonstrado (o IC95 da tendência inclui zero).
   - Pendente: direção do efeito na 2a e na 2b (rede). Não verificado: ordem cronológica do dia 2.
 - Próximo passo: auditoria da Fase 1. Pela leitura 1, a ordem do guia se mantém: Fase 2, com `cumulativo` dos dois lados. Não iniciada.
+
+## 2026-12-22 | Fase 2 | início e protocolo
+- Base para seguir: a seção 6 do guia autoriza as Fases 0 a 3. O coordenador informou que a Fase 1 passou na auditoria, com uma reimplementação própria.
+- Continuam sem resposta do Breno as perguntas sobre a contagem do CONINF e sobre a rede para a 2a e a 2b. Resumo e README não foram alterados.
