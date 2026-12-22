@@ -184,3 +184,10 @@
 - Código próprio do coordenador, 7 canais, 1 semente nova por grupo de pessoas, sem ajuste fino, teste na última sessão, zero e 40 tentativas. Nos dois métodos a janela é a mesma. O CSP+LDA fica sempre em 8–30 Hz.
 - Condições, todas serão relatadas: WBCIC-SHU com (1) janela 1 s mais tarde e 4–40 Hz, (2) janela 1 s mais tarde e 8–30 Hz, (3) janela original e 8–30 Hz, (4) janela original e 4–40 Hz, para conferir a rodada principal; Lee2019 com (5) janela original e 8–30 Hz.
 - É **exploratório e posterior ao resultado**: não muda a decisão do teste único nem confirma nada.
+
+## 2026-12-22 13:16 UTC | Fase 6 | só proposta de protocolo
+- Entrega: `fase6/proposta.md`. Nada foi executado: nenhum EEG baixado, nenhuma acurácia calculada, nenhum arquivo congelado alterado.
+- Metadados consultados no espelho NEMAR (`nm000237`, `nm000335`, `nm000338`, `nm000339`). Zenodo, figshare, PhysioNet, bbci.de e Crossref estão bloqueados pela rede; o que depende deles está marcado como não verificado.
+- Sugestão: Zhou2020 (20 pessoas, 7 dias, repouso instruído, EOG). Métrica principal sugerida: comandos falsos por minuto de repouso.
+- Ressalva encontrada: na Zhou2020 e na Stieger2021, o espelho traz a mesma data em todas as sessões, então a ordem dos dias não pode ser conferida por ali.
+- Próximo passo: decisão do Breno. O `RELATORIO.md` não foi iniciado.
