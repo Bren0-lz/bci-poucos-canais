@@ -93,3 +93,14 @@
 ## 2026-12-22 | auditoria da Fase 3 e início da Fase 4a
 - O coordenador aprovou a Fase 3. Ele reimplementou `propria` e `transf` nos dois dias e o indicador `sep40`: 0 de 54 pessoas diferem. Os perfis recontados a partir do CSV são iguais. As permutações não foram recalculadas por ele.
 - Fase 4a iniciada; protocolo em `fase4a/protocolo.md`. O artigo do FBCSP não pôde ser aberto pela rede; o protocolo separa o que foi confirmado do que veio de memória.
+
+## 2026-12-22 | Fase 4a | FBCSP a partir do sinal bruto
+- Commit do protocolo / commit do código: `a36c46f` / `02b1134`
+- Comando: `python experimentos/fase4a_fbcsp.py covariancias|controle|rodar|relatar ...` (ordem em `fase4a/resumo.md`)
+- Dados: Lee2019 bruto (20 canais, 250 Hz), 54 pessoas, 20/8/3 canais, 0/20/40/80 tentativas
+- Controle do pipeline: passa. Erro mediano das covariâncias de 0,26%; base refeita 68,24% x 68,31% do cache
+- Resultado H5 (40 tentativas): `fbcsp` 67,0% x base 68,2%; −1,22 [−3,20; +0,76]; p 0,19; p de Holm 0,27; 21 melhoram, 31 pioram. Rótulo: **sem ganho relevante**
+- Resultado H6 (zero): 68,2% x 69,5%; −1,30 [−3,12; +0,53]; p de Holm 0,27; 19 melhoram, 32 pioram. Rótulo: **sem ganho relevante**
+- A base continua CSP+LDA com `cumulativo`. A seleção escolheu 8–12 e 12–16 Hz para as 54 pessoas
+- Problemas e desvios do protocolo: nenhum desvio e nenhuma variante acrescentada. O artigo de referência não pôde ser aberto (rede); os parâmetros vindos de memória estão marcados no protocolo.
+- Próximo passo: auditoria da Fase 4a; depois, Fase 4b (EEGNet + EA). O código da 4b não foi iniciado.
