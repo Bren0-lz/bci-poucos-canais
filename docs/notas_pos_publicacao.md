@@ -24,3 +24,18 @@ exatamente 58%, a faixa é de **19 a 24 dos 54 participantes**.
 A limitação descrita no resumo continua valendo e é um pouco maior do que o texto indica.
 
 **Como conferir:** `resultados/cron_lee_compacto.csv`, linhas com `orcamento = completa`.
+
+### Nota 2, de 22/12/2026: acurácia com zero tentativas (slides do CONINF e resumo do XX EAMC)
+
+**O que foi apresentado:** 66,4% sem calibração, com 8 canais no Lee2019, e diferença de −0,5 ponto [−2,5; +1,5] para 40 tentativas.
+
+**Esclarecimento: não é um erro.** Os arquivos em `resultados/agente/` trazem 66,7% e −0,8 [−2,6; +0,9] para a mesma situação. A diferença está
+só na covariância usada para alinhar o usuário novo, calculada com as outras 53 pessoas:
+
+| Referência de alinhamento | Acurácia | 40 tentativas menos zero [IC95] |
+|---|---|---|
+| só o dia 1 das outras pessoas (valor apresentado) | 66,37% | −0,48 [−2,48; +1,52] |
+| os dois dias das outras pessoas (`rodar_zero()`, usada nas fases do agente) | 66,72% | −0,83 [−2,55; +0,88] |
+
+**O que muda:** nada na conclusão. Nas duas versões não há evidência de que calibrar com 40 tentativas supere não calibrar no Lee2019 com este método.
+Ao citar o número, convém dizer qual referência foi usada.
