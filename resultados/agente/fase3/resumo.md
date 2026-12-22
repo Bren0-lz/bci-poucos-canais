@@ -1,6 +1,6 @@
 # Fase 3: por que parte das gravações fica perto do acaso?
 
-**Não há uma causa única.** Das 22 gravações que ficavam em até 58% com o alinhamento `fixo`, 10 são recuperadas por outro método, quase sempre pela atualização da Fase 1;
+**Não há uma causa única.** Das 22 gravações que ficavam em até 58% com o alinhamento `fixo`, 10 são recuperadas por outro método, 7 delas já só com a atualização da Fase 1;
 3 não têm sinal detectado; e 9 ficam indefinidas. **Nem a "falha entre dias" nem a "ausência de sinal" domina.** Com 100 tentativas por dia, boa parte dessas gravações não pode ser classificada com segurança.
 
 Fase descritiva: nada aqui é "candidato". Os perfis descrevem a gravação e o método, nunca a pessoa. Lee2019, 54 pessoas, 8 canais, 40 tentativas de calibração.
