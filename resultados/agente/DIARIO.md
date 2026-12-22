@@ -70,3 +70,7 @@
 - Dados: 9 pessoas por base; `fixo` reproduz os CSVs publicados (144 valores, diferença 0)
 - Resultado: `cumulativo` − `fixo`, 40 tentativas: +1,2, +2,0 e +1,2 (2a, com 22, 8 e 3 canais) e +0,8 (2b). Zero tentativas: +5,4, +3,7, +1,9 e +3,2
 - Rótulo: nenhum (exploratório, sem teste). A mesma direção do Lee2019 nas quatro montagens
+
+## 2026-12-22 | auditoria da Fase 2 e início da Fase 3
+- O coordenador aprovou a Fase 2 e o adendo. Ele reimplementou `ts_lr` e `mdm` de forma independente, com média de Karcher própria: 0 de 54 pessoas diferem.
+- A base continua CSP+LDA com `cumulativo`. Fase 3 iniciada; protocolo em `fase3/protocolo.md`.
