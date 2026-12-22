@@ -89,3 +89,7 @@
   - Detalhe não previsto, corrigido no código antes da execução completa: na troca ao acaso de 8 x 20 canais, no recorte A, a troca inclui também o `fixo` de cada montagem, porque é ele que faz a seleção.
   - Consulta extra depois dos resultados: quais gravações do A tinham sinal nos dois dias, lida em `por_pessoa.csv`.
 - Próximo passo: auditoria da Fase 3; depois, Fase 4a (sinal bruto).
+
+## 2026-12-22 | auditoria da Fase 3 e início da Fase 4a
+- O coordenador aprovou a Fase 3. Ele reimplementou `propria` e `transf` nos dois dias e o indicador `sep40`: 0 de 54 pessoas diferem. Os perfis recontados a partir do CSV são iguais. As permutações não foram recalculadas por ele.
+- Fase 4a iniciada; protocolo em `fase4a/protocolo.md`. O artigo do FBCSP não pôde ser aberto pela rede; o protocolo separa o que foi confirmado do que veio de memória.
