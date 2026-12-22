@@ -12,6 +12,8 @@ WBCIC  original      8-30 Hz         0     59.13    67.95   +8.82 [+6.09; +11.55
 WBCIC  original      8-30 Hz        40     59.20    67.79   +8.59 [+5.98; +11.20]    3.1e-07  41/7             50
 Lee    original      8-30 Hz         0     69.44    71.80   +2.35 [+0.78; +3.92]     0.0056   31/18            54
 Lee    original      8-30 Hz        40     68.31    70.94   +2.63 [+0.96; +4.30]     0.0046   36/16            54
-WBCIC  original      4-40 Hz        em andamento (4 de 6 grupos treinados); confere a rodada principal
+WBCIC  original      4-40 Hz         0     59.13    73.06   +13.93 [+10.43; +17.42]  1.9e-08  43/7             51
+WBCIC  original      4-40 Hz        40     59.20    73.00   +13.80 [+10.38; +17.23]  3.4e-08  43/5             50
+A última condição confere a rodada principal, que deu 73.16 x 59.20, +13.96 (3 sementes, com ajuste fino).
 
 Execução: a primeira rodada foi interrompida pelo limite de 2 h do ambiente durante a terceira condição, que recomeçou do zero.

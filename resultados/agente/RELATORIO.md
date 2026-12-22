@@ -53,10 +53,11 @@ Um ganho desse tamanho pede desconfiança. A auditoria não achou vazamento nem 
 | Base nova, janela 1 s mais tarde | 58,1% | 57,6% | −0,5 [−1,9; +0,9] |
 | Base nova, janela 1 s mais tarde e sem 4–8 Hz | 58,1% | 58,2% | +0,1 [−1,3; +1,5] |
 | Lee2019, sem 4–8 Hz | 68,3% | 70,9% | +2,6 [+1,0; +4,3] |
-| Base nova, condição original (conferência) | 59,2% | em andamento | em andamento |
+| Base nova, condição original (repetição do teste) | 59,2% | 73,0% | +13,8 [+10,4; +17,2] |
 
 Exploratório e posterior ao resultado **[medido]**: código separado, uma rede por grupo de pessoas, 40 tentativas. Detalhes em [`fase5/wbcic/diagnostico_retreino.txt`](fase5/wbcic/diagnostico_retreino.txt).
 
+- **O resultado do teste se repetiu** com outro código e outro sorteio: +13,8 pontos, contra +14,0.
 - **Na base nova, a vantagem da rede só existe perto da pista.** Com a janela 1 segundo mais tarde, ainda durante a imagética, os dois métodos empatam perto de 58%.
 - **Não é só a faixa lenta, de 4–8 Hz.** Sem ela, a rede ainda ganha 8,6 pontos, em vez de 14. O primeiro diagnóstico, sem retreino, sugeria uma dependência maior.
 - **A causa não foi determinada.** Pode ser resposta ao vídeo, que é diferente para cada mão, movimento dos olhos, preparo do movimento ou o próprio início da imagética.

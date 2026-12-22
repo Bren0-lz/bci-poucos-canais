@@ -198,3 +198,8 @@
 - **Correção de leitura:** a dependência de 4–8 Hz foi superestimada pelo diagnóstico sem retreino.
 - Desvio: o limite de 2 h do ambiente interrompeu a terceira condição, que recomeçou do zero. O script publicado é uma versão reescrita e legível do que rodou; a conferência de que os dois dão o mesmo está em andamento.
 - `RELATORIO.md` escrito.
+
+## 2026-12-22 17:37 UTC | Fase 5 | diagnóstico de retreino concluído
+- Quinta condição (WBCIC-SHU, original): 73,0% x 59,2%, +13,8 [+10,4; +17,2]. O número da rodada principal (+14,0) se repete com outro código e outra semente. Isso mostra que a conta é estável, não que a rede leia melhor a imagética.
+- Script publicado x o que rodou: idênticos pessoa a pessoa nas 54 do Lee2019 em 8–30 Hz, rede e base. As outras condições não foram refeitas com a versão publicada.
+- Fases 0 a 5 concluídas; Fase 6 só proposta, à espera da decisão do Breno.

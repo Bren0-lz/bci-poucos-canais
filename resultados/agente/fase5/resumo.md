@@ -65,6 +65,7 @@ O diagnóstico acima usou redes sem retreino. Retreinadas com código separado (
 
 | Base e condição | `eegnet` − `base` [IC95] |
 |---|---|
+| WBCIC-SHU, janela original, 4–40 Hz (repete a rodada principal) | +13,8 [+10,4; +17,2] |
 | WBCIC-SHU, janela original, 8–30 Hz | +8,6 [+6,0; +11,2] |
 | WBCIC-SHU, 1 s mais tarde, 4–40 Hz | −0,5 [−1,9; +0,9] |
 | WBCIC-SHU, 1 s mais tarde, 8–30 Hz | +0,1 [−1,3; +1,5] |
