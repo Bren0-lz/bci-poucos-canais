@@ -1,0 +1,61 @@
+BASE 2a | `fixo` x cron_2a_compacto.csv: 108 valores, maior diferença 0.000000 pontos
+  fase1 22 canais calib  0 zero_fixo        67.21
+  fase1 22 canais calib  0 zero_cumulativo  72.61 | dif +5.40 (de -5.6 a +16.7) melhoram 8 pioram 1 iguais 0
+  fase1 22 canais calib  0 zero_teto        74.00 | dif +6.79 (de -3.5 a +18.8) melhoram 7 pioram 2 iguais 0  NÃO CAUSAL
+  fase2 22 canais calib  0 csp_lda          72.61
+  fase2 22 canais calib  0 ts_lr            72.53 | dif -0.08 (de -6.2 a +11.1) melhoram 3 pioram 6 iguais 0
+  fase2 22 canais calib  0 mdm              66.82 | dif -5.79 (de -21.5 a +19.4) melhoram 1 pioram 8 iguais 0
+  fase2 22 canais calib  0 rpa_sem_rot      73.53 | dif +0.93 (de -3.5 a +13.2) melhoram 4 pioram 5 iguais 0
+  fase2 22 canais calib  0 rpa_teto         73.77 | dif +1.16 (de -4.9 a +11.8) melhoram 4 pioram 5 iguais 0  NÃO CAUSAL
+  fase1 22 canais calib 40 fixo             73.84
+  fase1 22 canais calib 40 cumulativo       75.08 | dif +1.23 (de -2.1 a +9.0) melhoram 5 pioram 3 iguais 1
+  fase1 22 canais calib 40 cumulativo_n10   75.69 | dif +1.85 (de -2.8 a +11.1) melhoram 6 pioram 3 iguais 0
+  fase1 22 canais calib 40 ewma64           75.23 | dif +1.39 (de -2.8 a +10.4) melhoram 4 pioram 3 iguais 2
+  fase1 22 canais calib 40 riemann          75.62 | dif +1.77 (de -2.1 a +8.3) melhoram 6 pioram 3 iguais 0
+  fase1 22 canais calib 40 teto             76.08 | dif +2.24 (de -5.6 a +10.4) melhoram 7 pioram 2 iguais 0  NÃO CAUSAL
+  fase2 22 canais calib 40 csp_lda          75.08
+  fase2 22 canais calib 40 ts_lr            72.45 | dif -2.62 (de -9.7 a +4.9) melhoram 3 pioram 6 iguais 0
+  fase2 22 canais calib 40 mdm              71.53 | dif -3.55 (de -16.7 a +16.7) melhoram 2 pioram 6 iguais 1
+  fase2 22 canais calib 40 rpa_sem_rot      75.77 | dif +0.69 (de -4.9 a +11.8) melhoram 4 pioram 5 iguais 0
+  fase2 22 canais calib 40 rpa_ts_lr        76.08 | dif +1.00 (de -4.2 a +18.1) melhoram 3 pioram 5 iguais 1
+  fase2 22 canais calib 40 rpa_teto         76.31 | dif +1.23 (de -4.9 a +16.7) melhoram 4 pioram 4 iguais 1  NÃO CAUSAL
+  fase1 8 canais  calib  0 zero_fixo        66.74
+  fase1 8 canais  calib  0 zero_cumulativo  70.45 | dif +3.70 (de -4.2 a +10.4) melhoram 7 pioram 1 iguais 1
+  fase1 8 canais  calib  0 zero_teto        71.68 | dif +4.94 (de -4.9 a +12.5) melhoram 8 pioram 1 iguais 0  NÃO CAUSAL
+  fase2 8 canais  calib  0 csp_lda          70.45
+  fase2 8 canais  calib  0 ts_lr            71.14 | dif +0.69 (de -7.6 a +11.8) melhoram 4 pioram 3 iguais 2
+  fase2 8 canais  calib  0 mdm              66.90 | dif -3.55 (de -20.8 a +18.1) melhoram 1 pioram 8 iguais 0
+  fase2 8 canais  calib  0 rpa_sem_rot      71.30 | dif +0.85 (de -4.2 a +13.2) melhoram 3 pioram 5 iguais 1
+  fase2 8 canais  calib  0 rpa_teto         73.07 | dif +2.62 (de -4.9 a +11.8) melhoram 7 pioram 2 iguais 0  NÃO CAUSAL
+  fase1 8 canais  calib 40 fixo             71.84
+  fase1 8 canais  calib 40 cumulativo       73.84 | dif +2.01 (de -1.4 a +4.2) melhoram 8 pioram 1 iguais 0
+  fase1 8 canais  calib 40 cumulativo_n10   73.61 | dif +1.77 (de -1.4 a +4.2) melhoram 7 pioram 2 iguais 0
+  fase1 8 canais  calib 40 ewma64           73.84 | dif +2.01 (de -1.4 a +3.5) melhoram 7 pioram 1 iguais 1
+  fase1 8 canais  calib 40 riemann          73.69 | dif +1.85 (de -1.4 a +4.9) melhoram 7 pioram 1 iguais 1
+  fase1 8 canais  calib 40 teto             74.46 | dif +2.62 (de -0.7 a +7.6) melhoram 7 pioram 1 iguais 1  NÃO CAUSAL
+  fase2 8 canais  calib 40 csp_lda          73.84
+  fase2 8 canais  calib 40 ts_lr            73.61 | dif -0.23 (de -2.8 a +4.2) melhoram 2 pioram 4 iguais 3
+  fase2 8 canais  calib 40 mdm              72.07 | dif -1.77 (de -13.2 a +13.2) melhoram 3 pioram 5 iguais 1
+  fase2 8 canais  calib 40 rpa_sem_rot      73.92 | dif +0.08 (de -4.9 a +8.3) melhoram 4 pioram 5 iguais 0
+  fase2 8 canais  calib 40 rpa_ts_lr        74.07 | dif +0.23 (de -3.5 a +16.0) melhoram 1 pioram 6 iguais 2
+  fase2 8 canais  calib 40 rpa_teto         74.31 | dif +0.46 (de -6.2 a +16.0) melhoram 3 pioram 5 iguais 1  NÃO CAUSAL
+  fase1 3 canais  calib  0 zero_fixo        65.90
+  fase1 3 canais  calib  0 zero_cumulativo  67.82 | dif +1.93 (de -1.4 a +5.6) melhoram 5 pioram 2 iguais 2
+  fase1 3 canais  calib  0 zero_teto        67.90 | dif +2.01 (de -1.4 a +5.6) melhoram 6 pioram 2 iguais 1  NÃO CAUSAL
+  fase2 3 canais  calib  0 csp_lda          67.82
+  fase2 3 canais  calib  0 ts_lr            65.66 | dif -2.16 (de -7.6 a +6.2) melhoram 2 pioram 6 iguais 1
+  fase2 3 canais  calib  0 mdm              63.43 | dif -4.40 (de -16.0 a +13.9) melhoram 1 pioram 8 iguais 0
+  fase2 3 canais  calib  0 rpa_sem_rot      67.21 | dif -0.62 (de -9.7 a +9.0) melhoram 4 pioram 5 iguais 0
+  fase2 3 canais  calib  0 rpa_teto         69.44 | dif +1.62 (de -4.9 a +11.1) melhoram 6 pioram 3 iguais 0  NÃO CAUSAL
+  fase1 3 canais  calib 40 fixo             66.82
+  fase1 3 canais  calib 40 cumulativo       67.98 | dif +1.16 (de -1.4 a +7.6) melhoram 4 pioram 3 iguais 2
+  fase1 3 canais  calib 40 cumulativo_n10   68.29 | dif +1.47 (de -2.1 a +9.7) melhoram 5 pioram 4 iguais 0
+  fase1 3 canais  calib 40 ewma64           68.44 | dif +1.62 (de -1.4 a +7.6) melhoram 7 pioram 2 iguais 0
+  fase1 3 canais  calib 40 riemann          68.13 | dif +1.31 (de -1.4 a +8.3) melhoram 5 pioram 4 iguais 0
+  fase1 3 canais  calib 40 teto             69.21 | dif +2.39 (de -2.8 a +15.3) melhoram 5 pioram 3 iguais 1  NÃO CAUSAL
+  fase2 3 canais  calib 40 csp_lda          67.98
+  fase2 3 canais  calib 40 ts_lr            68.67 | dif +0.69 (de -4.9 a +12.5) melhoram 3 pioram 5 iguais 1
+  fase2 3 canais  calib 40 mdm              67.52 | dif -0.46 (de -11.8 a +22.9) melhoram 3 pioram 5 iguais 1
+  fase2 3 canais  calib 40 rpa_sem_rot      69.06 | dif +1.08 (de -4.2 a +16.0) melhoram 4 pioram 3 iguais 2
+  fase2 3 canais  calib 40 rpa_ts_lr        68.36 | dif +0.39 (de -6.9 a +17.4) melhoram 4 pioram 5 iguais 0
+  fase2 3 canais  calib 40 rpa_teto         68.52 | dif +0.54 (de -8.3 a +18.1) melhoram 3 pioram 6 iguais 0  NÃO CAUSAL

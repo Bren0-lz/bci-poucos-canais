@@ -1,0 +1,89 @@
+Fase 2 | 54 pessoas
+Conferência de csp_lda com a Fase 1: 648 valores | maior diferença 0.000000 pontos | pessoas que diferem 0
+
+1. FAMÍLIA DE HOLM (8 canais, 40 tentativas, m = 3), contra csp_lda
+     csp_lda      68.31 [64.42, 72.21] med 66.5 >=70 23 <=58 15
+  H3 ts_lr        68.17 [64.49, 71.85] med 66.5 >=70 23 <=58 14
+      -0.15 [-1.07, +0.77] dp  3.38  p 0.8952  melhoram 25 pioram 21 iguais  8  p_Holm 0.8952  TOST±5 6.2e-15 TOST±2 9.01e-05  -> sem ganho relevante
+  S1 mdm          66.67 [63.17, 70.16] med 64.5 >=70 19 <=58 16
+      -1.65 [-3.28, -0.02] dp  5.97  p 0.1052  melhoram 18 pioram 28 iguais  8  p_Holm 0.3155  TOST±5 6.5e-05 TOST±2 0.333  -> prejudica
+  S2 rpa_ts_lr    66.59 [62.46, 70.72] med 63.5 >=70 17 <=58 18
+      -1.72 [-3.75, +0.31] dp  7.44  p 0.1332  melhoram 18 pioram 26 iguais 10  p_Holm 0.3155  TOST±5 0.001 TOST±2 0.392  -> sem ganho relevante
+
+2. PARES DE ATRIBUIÇÃO, 8 canais, 40 tentativas (exploratório)
+  rpa_ts_lr    - ts_lr         -1.57 [-3.72, +0.57] dp  7.86  p 0.2725  melhoram 24 pioram 26 iguais  4
+  rpa_ts_lr    - rpa_sem_rot   -2.70 [-4.66, -0.74] dp  7.18  p 0.0141  melhoram 18 pioram 32 iguais  4
+  rpa_sem_rot  - ts_lr         +1.13 [+0.23, +2.03] dp  3.31  p 0.0192  melhoram 30 pioram 17 iguais  7
+  rpa_teto     - rpa_ts_lr     +1.31 [+0.24, +2.39] dp  3.94  p 0.0178  melhoram 31 pioram 15 iguais  8
+
+3. TUDO, contra csp_lda (exploratório fora da família, p sem correção; rpa_teto = NÃO CAUSAL)
+  20 canais calib  0 csp_lda      72.74 [68.87, 76.61] med 74.5 >=70 31 <=58 10
+  20 canais calib  0 ts_lr        73.57 [69.89, 77.26] med 73.0 >=70 34 <=58  7  |  +0.83 [-0.69, +2.35] dp  5.57  p 0.1948  melhoram 31 pioram 20 iguais  3
+  20 canais calib  0 mdm          67.26 [64.03, 70.49] med 66.0 >=70 18 <=58 13  |  -5.48 [-7.61, -3.35] dp  7.80  p 0.0000  melhoram 13 pioram 39 iguais  2
+  20 canais calib  0 rpa_sem_rot  74.13 [70.46, 77.80] med 74.5 >=70 33 <=58  6  |  +1.39 [+0.07, +2.71] dp  4.84  p 0.0332  melhoram 28 pioram 21 iguais  5
+  20 canais calib  0 rpa_teto     74.94 [71.01, 78.88] med 77.0 >=70 34 <=58  7  |  +2.20 [+0.83, +3.57] dp  5.02  p 0.0021  melhoram 32 pioram 16 iguais  6
+  20 canais calib 20 csp_lda      70.11 [66.32, 73.90] med 70.0 >=70 27 <=58 14
+  20 canais calib 20 ts_lr        70.80 [67.00, 74.60] med 71.0 >=70 28 <=58  9  |  +0.69 [-0.82, +2.19] dp  5.53  p 0.2760  melhoram 28 pioram 22 iguais  4
+  20 canais calib 20 mdm          66.52 [63.13, 69.91] med 66.0 >=70 19 <=58 17  |  -3.59 [-5.66, -1.53] dp  7.56  p 0.0009  melhoram 14 pioram 37 iguais  3
+  20 canais calib 20 rpa_ts_lr    64.46 [60.53, 68.40] med 60.5 >=70 16 <=58 25  |  -5.65 [-7.89, -3.41] dp  8.20  p 0.0000  melhoram 10 pioram 41 iguais  3
+  20 canais calib 20 rpa_sem_rot  71.19 [67.32, 75.05] med 71.0 >=70 29 <=58 11  |  +1.07 [-0.37, +2.52] dp  5.30  p 0.1265  melhoram 29 pioram 17 iguais  8
+  20 canais calib 20 rpa_teto     65.54 [61.48, 69.59] med 62.0 >=70 17 <=58 23  |  -4.57 [-6.77, -2.38] dp  8.03  p 0.0001  melhoram 15 pioram 34 iguais  5
+  20 canais calib 40 csp_lda      70.61 [66.80, 74.43] med 70.5 >=70 28 <=58 13
+  20 canais calib 40 ts_lr        71.02 [67.25, 74.79] med 71.0 >=70 29 <=58 10  |  +0.41 [-1.07, +1.88] dp  5.40  p 0.6566  melhoram 27 pioram 22 iguais  5
+  20 canais calib 40 mdm          67.59 [64.11, 71.07] med 66.0 >=70 21 <=58 15  |  -3.02 [-5.06, -0.98] dp  7.46  p 0.0067  melhoram 16 pioram 34 iguais  4
+  20 canais calib 40 rpa_ts_lr    66.70 [62.95, 70.46] med 62.5 >=70 19 <=58 18  |  -3.91 [-5.89, -1.93] dp  7.25  p 0.0003  melhoram 13 pioram 38 iguais  3
+  20 canais calib 40 rpa_sem_rot  72.17 [68.40, 75.93] med 72.5 >=70 29 <=58  8  |  +1.56 [+0.13, +2.98] dp  5.23  p 0.0212  melhoram 32 pioram 15 iguais  7
+  20 canais calib 40 rpa_teto     68.30 [64.28, 72.31] med 65.5 >=70 20 <=58 15  |  -2.31 [-4.39, -0.24] dp  7.62  p 0.0284  melhoram 19 pioram 29 iguais  6
+  20 canais calib 80 csp_lda      70.98 [67.15, 74.82] med 71.0 >=70 28 <=58 11
+  20 canais calib 80 ts_lr        71.70 [67.92, 75.49] med 72.0 >=70 30 <=58  9  |  +0.72 [-0.76, +2.20] dp  5.42  p 0.2297  melhoram 28 pioram 17 iguais  9
+  20 canais calib 80 mdm          68.09 [64.60, 71.59] med 67.0 >=70 20 <=58 16  |  -2.89 [-4.79, -0.99] dp  6.97  p 0.0040  melhoram 16 pioram 34 iguais  4
+  20 canais calib 80 rpa_ts_lr    68.30 [64.41, 72.18] med 65.0 >=70 22 <=58 13  |  -2.69 [-4.65, -0.72] dp  7.19  p 0.0137  melhoram 19 pioram 34 iguais  1
+  20 canais calib 80 rpa_sem_rot  72.81 [69.03, 76.60] med 72.5 >=70 29 <=58  8  |  +1.83 [+0.43, +3.24] dp  5.16  p 0.0043  melhoram 34 pioram 14 iguais  6
+  20 canais calib 80 rpa_teto     69.31 [65.21, 73.42] med 68.5 >=70 24 <=58 15  |  -1.67 [-3.44, +0.11] dp  6.50  p 0.0620  melhoram 21 pioram 30 iguais  3
+  8 canais  calib  0 csp_lda      69.50 [65.81, 73.19] med 67.5 >=70 24 <=58 11
+  8 canais  calib  0 ts_lr        69.37 [65.93, 72.81] med 68.0 >=70 26 <=58 10  |  -0.13 [-1.26, +1.00] dp  4.13  p 0.7675  melhoram 26 pioram 24 iguais  4
+  8 canais  calib  0 mdm          68.17 [64.79, 71.55] med 66.0 >=70 24 <=58 14  |  -1.33 [-2.95, +0.28] dp  5.91  p 0.1173  melhoram 20 pioram 30 iguais  4
+  8 canais  calib  0 rpa_sem_rot  70.65 [66.83, 74.47] med 69.5 >=70 27 <=58 13  |  +1.15 [-0.01, +2.30] dp  4.23  p 0.0363  melhoram 33 pioram 17 iguais  4
+  8 canais  calib  0 rpa_teto     71.33 [67.41, 75.25] med 69.0 >=70 26 <=58 14  |  +1.83 [+0.66, +3.01] dp  4.31  p 0.0042  melhoram 33 pioram 15 iguais  6
+  8 canais  calib 20 csp_lda      67.94 [64.02, 71.87] med 67.0 >=70 24 <=58 15
+  8 canais  calib 20 ts_lr        67.65 [64.04, 71.26] med 65.5 >=70 24 <=58 13  |  -0.30 [-1.47, +0.88] dp  4.31  p 0.4371  melhoram 21 pioram 27 iguais  6
+  8 canais  calib 20 mdm          66.13 [62.59, 69.66] med 64.5 >=70 20 <=58 18  |  -1.81 [-3.49, -0.14] dp  6.13  p 0.0977  melhoram 21 pioram 31 iguais  2
+  8 canais  calib 20 rpa_ts_lr    64.98 [61.11, 68.86] med 61.0 >=70 17 <=58 20  |  -2.96 [-4.86, -1.06] dp  6.96  p 0.0032  melhoram 18 pioram 33 iguais  3
+  8 canais  calib 20 rpa_sem_rot  68.93 [65.07, 72.78] med 66.0 >=70 25 <=58 17  |  +0.98 [-0.35, +2.32] dp  4.89  p 0.1066  melhoram 29 pioram 19 iguais  6
+  8 canais  calib 20 rpa_teto     65.76 [61.76, 69.76] med 64.0 >=70 17 <=58 20  |  -2.19 [-4.13, -0.24] dp  7.12  p 0.0292  melhoram 19 pioram 31 iguais  4
+  8 canais  calib 40 csp_lda      68.31 [64.42, 72.21] med 66.5 >=70 23 <=58 15
+  8 canais  calib 40 ts_lr        68.17 [64.49, 71.85] med 66.5 >=70 23 <=58 14  |  -0.15 [-1.07, +0.77] dp  3.38  p 0.8952  melhoram 25 pioram 21 iguais  8
+  8 canais  calib 40 mdm          66.67 [63.17, 70.16] med 64.5 >=70 19 <=58 16  |  -1.65 [-3.28, -0.02] dp  5.97  p 0.1052  melhoram 18 pioram 28 iguais  8
+  8 canais  calib 40 rpa_ts_lr    66.59 [62.46, 70.72] med 63.5 >=70 17 <=58 18  |  -1.72 [-3.75, +0.31] dp  7.44  p 0.1332  melhoram 18 pioram 26 iguais 10
+  8 canais  calib 40 rpa_sem_rot  69.30 [65.37, 73.23] med 67.5 >=70 26 <=58 17  |  +0.98 [-0.21, +2.18] dp  4.38  p 0.0661  melhoram 31 pioram 16 iguais  7
+  8 canais  calib 40 rpa_teto     67.91 [63.92, 71.89] med 66.5 >=70 22 <=58 16  |  -0.41 [-2.44, +1.62] dp  7.43  p 0.6738  melhoram 24 pioram 26 iguais  4
+  8 canais  calib 80 csp_lda      68.56 [64.72, 72.39] med 66.0 >=70 25 <=58 15
+  8 canais  calib 80 ts_lr        68.57 [64.98, 72.17] med 66.5 >=70 23 <=58 13  |  +0.02 [-0.93, +0.97] dp  3.48  p 0.8245  melhoram 25 pioram 23 iguais  6
+  8 canais  calib 80 mdm          67.57 [64.01, 71.14] med 65.0 >=70 20 <=58 16  |  -0.98 [-2.62, +0.65] dp  5.99  p 0.4605  melhoram 26 pioram 23 iguais  5
+  8 canais  calib 80 rpa_ts_lr    67.44 [63.68, 71.21] med 63.0 >=70 21 <=58 18  |  -1.11 [-2.87, +0.65] dp  6.46  p 0.3054  melhoram 20 pioram 30 iguais  4
+  8 canais  calib 80 rpa_sem_rot  69.76 [65.87, 73.65] med 67.0 >=70 25 <=58 13  |  +1.20 [+0.09, +2.32] dp  4.07  p 0.0118  melhoram 35 pioram 14 iguais  5
+  8 canais  calib 80 rpa_teto     68.59 [64.82, 72.36] med 65.0 >=70 21 <=58 13  |  +0.04 [-1.69, +1.77] dp  6.34  p 0.9055  melhoram 26 pioram 26 iguais  2
+  3 canais  calib  0 csp_lda      65.81 [62.28, 69.35] med 63.5 >=70 16 <=58 16
+  3 canais  calib  0 ts_lr        65.80 [62.23, 69.36] med 64.5 >=70 20 <=58 17  |  -0.02 [-0.93, +0.89] dp  3.33  p 0.9774  melhoram 22 pioram 23 iguais  9
+  3 canais  calib  0 mdm          65.39 [61.99, 68.79] med 63.0 >=70 18 <=58 16  |  -0.43 [-1.29, +0.44] dp  3.16  p 0.4199  melhoram 22 pioram 28 iguais  4
+  3 canais  calib  0 rpa_sem_rot  66.74 [62.96, 70.52] med 64.0 >=70 19 <=58 17  |  +0.93 [-0.16, +2.01] dp  3.97  p 0.1758  melhoram 25 pioram 17 iguais 12
+  3 canais  calib  0 rpa_teto     66.50 [62.66, 70.34] med 65.0 >=70 21 <=58 16  |  +0.69 [-0.46, +1.83] dp  4.18  p 0.3697  melhoram 25 pioram 23 iguais  6
+  3 canais  calib 20 csp_lda      64.56 [61.03, 68.08] med 61.0 >=70 16 <=58 22
+  3 canais  calib 20 ts_lr        64.87 [61.29, 68.45] med 63.0 >=70 17 <=58 22  |  +0.31 [-0.46, +1.09] dp  2.85  p 0.3944  melhoram 24 pioram 20 iguais 10
+  3 canais  calib 20 mdm          64.50 [61.07, 67.93] med 63.0 >=70 17 <=58 20  |  -0.06 [-1.01, +0.90] dp  3.50  p 0.9227  melhoram 19 pioram 24 iguais 11
+  3 canais  calib 20 rpa_ts_lr    63.46 [59.53, 67.40] med 58.0 >=70 18 <=58 28  |  -1.09 [-3.25, +1.06] dp  7.89  p 0.0877  melhoram 22 pioram 28 iguais  4
+  3 canais  calib 20 rpa_sem_rot  66.19 [62.44, 69.93] med 62.5 >=70 20 <=58 19  |  +1.63 [+0.04, +3.22] dp  5.84  p 0.0312  melhoram 27 pioram 17 iguais 10
+  3 canais  calib 20 rpa_teto     63.43 [59.45, 67.40] med 58.0 >=70 18 <=58 28  |  -1.13 [-3.24, +0.98] dp  7.71  p 0.1713  melhoram 19 pioram 27 iguais  8
+  3 canais  calib 40 csp_lda      64.96 [61.46, 68.46] med 62.0 >=70 18 <=58 21
+  3 canais  calib 40 ts_lr        64.94 [61.32, 68.57] med 61.5 >=70 18 <=58 20  |  -0.02 [-0.74, +0.71] dp  2.66  p 0.8601  melhoram 25 pioram 19 iguais 10
+  3 canais  calib 40 mdm          64.63 [61.24, 68.02] med 63.0 >=70 16 <=58 21  |  -0.33 [-1.26, +0.60] dp  3.41  p 0.6681  melhoram 18 pioram 28 iguais  8
+  3 canais  calib 40 rpa_ts_lr    65.04 [61.17, 68.91] med 60.0 >=70 17 <=58 25  |  +0.07 [-1.70, +1.85] dp  6.49  p 0.9047  melhoram 25 pioram 24 iguais  5
+  3 canais  calib 40 rpa_sem_rot  66.28 [62.56, 70.00] med 62.5 >=70 20 <=58 18  |  +1.31 [-0.01, +2.64] dp  4.86  p 0.0664  melhoram 30 pioram 17 iguais  7
+  3 canais  calib 40 rpa_teto     65.61 [61.79, 69.44] med 61.0 >=70 18 <=58 22  |  +0.65 [-1.15, +2.44] dp  6.57  p 0.5779  melhoram 27 pioram 21 iguais  6
+  3 canais  calib 80 csp_lda      65.09 [61.54, 68.64] med 62.0 >=70 16 <=58 19
+  3 canais  calib 80 ts_lr        65.35 [61.75, 68.95] med 61.5 >=70 18 <=58 21  |  +0.26 [-0.43, +0.95] dp  2.53  p 0.6618  melhoram 22 pioram 24 iguais  8
+  3 canais  calib 80 mdm          65.20 [61.78, 68.63] med 61.5 >=70 19 <=58 19  |  +0.11 [-0.73, +0.95] dp  3.08  p 0.5127  melhoram 26 pioram 19 iguais  9
+  3 canais  calib 80 rpa_ts_lr    65.17 [61.28, 69.05] med 61.0 >=70 17 <=58 22  |  +0.07 [-1.64, +1.79] dp  6.29  p 0.5075  melhoram 22 pioram 23 iguais  9
+  3 canais  calib 80 rpa_sem_rot  66.67 [63.03, 70.30] med 63.0 >=70 20 <=58 17  |  +1.57 [+0.21, +2.94] dp  5.01  p 0.0130  melhoram 27 pioram 15 iguais 12
+  3 canais  calib 80 rpa_teto     65.61 [61.68, 69.54] med 61.0 >=70 18 <=58 21  |  +0.52 [-1.18, +2.22] dp  6.22  p 0.9513  melhoram 25 pioram 26 iguais  3
+  maior ganho médio em qualquer célula: +2.20 pontos (acima de 8 exige auditoria)

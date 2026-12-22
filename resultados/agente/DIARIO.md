@@ -52,3 +52,21 @@
 ## 2026-12-22 | ordem do dia 2 no cache: verificada
 - O que as Fases 0 e 1 registravam como suposição (o cache do Lee2019 preserva a ordem cronológica) foi confirmado pelo coordenador no sinal bruto: nas 108
   sessões, os rótulos são idênticos e as 100 tentativas estão na mesma posição (`experimentos/verificar_ordem_lee.py`).
+
+## 2026-12-22 | Fase 2 | classificadores Riemannianos
+- Commit do protocolo / commit do código: `d6ed648` / `89ceec9`
+- Comando: `python experimentos/fase2_riemann.py rodar <CACHE> <PASTA_NOVA>` e depois `relatar`
+- Dados: Lee2019 (cache), 54 pessoas, 20/8/3 canais, 0/20/40/80 tentativas; alinhamento `cumulativo`; base `csp_lda` 68,3%
+- Resultado H3: `ts_lr` 68,2%; −0,15 [−1,07; +0,77]; p 0,90; p de Holm 0,90; 25 melhoram, 21 pioram. Rótulo: **sem ganho relevante** (equivalente em ±2)
+- Resultado S1: `mdm` 66,7%; −1,65 [−3,28; −0,02]; p de Holm 0,32; 18 melhoram, 28 pioram. Rótulo: **prejudica** (por margem mínima)
+- Resultado S2: `rpa_ts_lr` 66,6%; −1,72 [−3,75; +0,31]; p de Holm 0,32; 18 melhoram, 26 pioram. Rótulo: **sem ganho relevante**
+- A base continua CSP+LDA com `cumulativo`. Nenhuma variante foi acrescentada.
+- Problemas e desvios do protocolo: nenhum desvio no método. O limite do teste extra da rotação foi mudado antes de qualquer acurácia (entrada anterior).
+  O piloto falhou uma vez porque o numpy 2.5 devolve tipo complexo em `np.linalg.eig`; corrigido tomando a parte real, com checagem de que a imaginária é nula.
+- Próximo passo: auditoria da Fase 2; depois, Fase 3.
+
+## 2026-12-22 | Adendo às Fases 1 e 2 | direção na 2a e na 2b
+- Commit do protocolo: `e21b640` (antes dos resultados da Fase 2). Comando: `python experimentos/adendo_2a_2b.py 2a|2b <SAIDA>`
+- Dados: 9 pessoas por base; `fixo` reproduz os CSVs publicados (144 valores, diferença 0)
+- Resultado: `cumulativo` − `fixo`, 40 tentativas: +1,2, +2,0 e +1,2 (2a, com 22, 8 e 3 canais) e +0,8 (2b). Zero tentativas: +5,4, +3,7, +1,9 e +3,2
+- Rótulo: nenhum (exploratório, sem teste). A mesma direção do Lee2019 nas quatro montagens

@@ -1,0 +1,18 @@
+[PASSA] funções próprias x pyRiemann: distância 4e-14, escala 2e-14, MDM e TS+LR iguais: True
+[PASSA] rotação conhecida é desfeita: resíduo máximo de 0.71% do contraste entre classes, 7 pessoas
+[PASSA] pessoa-alvo fora das fontes: 324 conjuntos (54 pessoas, 3 montagens, 0 e 40 tentativas): 0 com dados do alvo, 324 exatamente as outras 53 pessoas; controle positivo acusado em 162 de 162
+[PASSA] futuro do dia 2 não muda previsões passadas: trocas por variante {'csp_lda': 72, 'ts_lr': 72, 'mdm': 72, 'rpa_ts_lr': 36, 'rpa_sem_rot': 72, 'rpa_teto': 72}; passado mudou em {'csp_lda': 0, 'ts_lr': 0, 'mdm': 0, 'rpa_ts_lr': 0, 'rpa_sem_rot': 0}; futuro mudou em {'csp_lda': 70, 'ts_lr': 68, 'mdm': 69, 'rpa_ts_lr': 34, 'rpa_sem_rot': 70, 'rpa_teto': 69}; pessoas (1, 27, 54), 3 montagens, 0 e 40 tentativas
+[PASSA] controle positivo: o teste acusa rpa_teto: passado mudou em 62 de 72 trocas
+[PASSA] rótulos do dia 2 não mudam previsões: invertidos e zerados; todas as variantes; pessoas (1, 27, 54), 3 montagens, 0 e 40 tentativas
+[PASSA] calibração não usada não muda previsões: dia 1 trocado depois da tentativa n; pessoas (1, 27, 54), 3 montagens, 0 e 40 tentativas
+[PASSA] rótulos embaralhados, csp_lda, 0 tentativas: 50.12% [49.30, 50.95], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, ts_lr, 0 tentativas: 50.10% [49.45, 50.75], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, mdm, 0 tentativas: 50.51% [49.64, 51.38], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, rpa_sem_rot, 0 tentativas: 50.13% [49.51, 50.75], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, rpa_teto, 0 tentativas: 50.03% [49.38, 50.69], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, csp_lda, 40 tentativas: 50.33% [49.63, 51.03], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, ts_lr, 40 tentativas: 50.20% [49.64, 50.76], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, mdm, 40 tentativas: 50.55% [49.80, 51.30], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, rpa_sem_rot, 40 tentativas: 50.15% [49.54, 50.77], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, rpa_ts_lr, 40 tentativas: 50.73% [49.82, 51.64], 54 pessoas x 10 sementes
+[PASSA] rótulos embaralhados, rpa_teto, 40 tentativas: 50.82% [49.78, 51.85], 54 pessoas x 10 sementes

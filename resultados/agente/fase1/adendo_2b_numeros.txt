@@ -1,0 +1,21 @@
+BASE 2b | `fixo` x cron_2b_compacto.csv: 36 valores, maior diferença 0.000000 pontos
+  fase1 3 canais  calib  0 zero_fixo        73.12
+  fase1 3 canais  calib  0 zero_cumulativo  76.32 | dif +3.19 (de -0.6 a +10.0) melhoram 7 pioram 1 iguais 1
+  fase1 3 canais  calib  0 zero_teto        76.94 | dif +3.82 (de -3.1 a +12.5) melhoram 7 pioram 2 iguais 0  NÃO CAUSAL
+  fase2 3 canais  calib  0 csp_lda          76.32
+  fase2 3 canais  calib  0 ts_lr            77.22 | dif +0.90 (de -5.0 a +4.4) melhoram 6 pioram 2 iguais 1
+  fase2 3 canais  calib  0 mdm              77.15 | dif +0.83 (de -2.5 a +3.8) melhoram 5 pioram 3 iguais 1
+  fase2 3 canais  calib  0 rpa_sem_rot      77.85 | dif +1.53 (de -3.8 a +5.0) melhoram 7 pioram 1 iguais 1
+  fase2 3 canais  calib  0 rpa_teto         77.43 | dif +1.11 (de -1.2 a +3.1) melhoram 6 pioram 1 iguais 2  NÃO CAUSAL
+  fase1 3 canais  calib 40 fixo             74.24
+  fase1 3 canais  calib 40 cumulativo       75.00 | dif +0.76 (de -1.9 a +5.0) melhoram 3 pioram 2 iguais 4
+  fase1 3 canais  calib 40 cumulativo_n10   76.04 | dif +1.81 (de -2.5 a +11.2) melhoram 5 pioram 3 iguais 1
+  fase1 3 canais  calib 40 ewma64           75.35 | dif +1.11 (de -1.2 a +6.2) melhoram 4 pioram 2 iguais 3
+  fase1 3 canais  calib 40 riemann          75.42 | dif +1.18 (de -1.9 a +6.9) melhoram 4 pioram 4 iguais 1
+  fase1 3 canais  calib 40 teto             76.94 | dif +2.71 (de -2.5 a +15.0) melhoram 4 pioram 4 iguais 1  NÃO CAUSAL
+  fase2 3 canais  calib 40 csp_lda          75.00
+  fase2 3 canais  calib 40 ts_lr            74.93 | dif -0.07 (de -1.9 a +5.0) melhoram 3 pioram 6 iguais 0
+  fase2 3 canais  calib 40 mdm              74.65 | dif -0.35 (de -3.8 a +4.4) melhoram 3 pioram 5 iguais 1
+  fase2 3 canais  calib 40 rpa_sem_rot      76.11 | dif +1.11 (de -1.2 a +4.4) melhoram 5 pioram 2 iguais 2
+  fase2 3 canais  calib 40 rpa_ts_lr        72.85 | dif -2.15 (de -19.4 a +6.2) melhoram 3 pioram 6 iguais 0
+  fase2 3 canais  calib 40 rpa_teto         73.96 | dif -1.04 (de -18.1 a +11.9) melhoram 4 pioram 5 iguais 0  NÃO CAUSAL
