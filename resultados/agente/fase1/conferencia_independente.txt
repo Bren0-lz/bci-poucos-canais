@@ -1,0 +1,7 @@
+[65.88888889 68.31481481 66.72222222 69.5       ]
+fixo pessoas que diferem 0
+cumulativo pessoas que diferem 0
+zero_fixo pessoas que diferem 0
+zero_cumulativo pessoas que diferem 0
+dif 2.4259259259259256 p 0.00048431765999925843
+dif 2.7777777777777777 p 0.0004413446218046666

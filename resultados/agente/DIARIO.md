@@ -21,3 +21,17 @@
   como referência de zero tentativas?". O coordenador auditou a Fase 0 e informou que confere.
 - A contagem do resumo do CONINF continua pendente com o Breno; resumo e README não foram alterados.
 - 2a e 2b: uma tentativa de download pelo MOABB, recusada pela rede (`lampx.tugraz.at`, HTTP 403). Checagem de direção pendente.
+
+## 2026-12-22 | Fase 1 | realinhamento causal no dia 2
+- Commit do protocolo / commit do código: `375866e` / `6c8bbc0`
+- Comando: `python experimentos/fase1_realinhamento.py rodar <CACHE> <PASTA_NOVA>` e depois `relatar`
+- Dados: Lee2019 (cache), 54 pessoas, 20/8/3 canais, 0/20/40/80 tentativas de calibração
+- Resultado H1 (8 canais, 40 tentativas): `cumulativo` 68,3% x `fixo` 65,9%; +2,43 [+1,20; +3,65]; p 0,0005; p de Holm 0,0009; 34 melhoram, 17 pioram
+- Resultado H2 (8 canais, zero): `zero_cumulativo` 69,5% x `zero_fixo` 66,7%; +2,78 [+1,29; +4,26]; p 0,0004; p de Holm 0,0009; 32 melhoram, 15 pioram
+- Rótulo: candidato (H1) e candidato (H2). Leitura 1 do protocolo: `cumulativo` vira a linha de base
+- Bases idênticas às da Fase 0 nas 54 pessoas; testes de causalidade passam e o controle positivo acusa os tetos
+- Problemas e desvios do protocolo:
+  - Nenhum desvio e nenhuma variante acrescentada. Recálculo independente de H1 e H2 acrescentado depois, só como auditoria: valores idênticos.
+  - O crescimento do ganho ao longo do dia 2 não foi demonstrado (o IC95 da tendência inclui zero).
+  - Pendente: direção do efeito na 2a e na 2b (rede). Não verificado: ordem cronológica do dia 2.
+- Próximo passo: auditoria da Fase 1. Pela leitura 1, a ordem do guia se mantém: Fase 2, com `cumulativo` dos dois lados. Não iniciada.
