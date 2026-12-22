@@ -1,0 +1,69 @@
+Fase 4b | 54 pessoas | 8 canais | 18 redes | métrica por pessoa: média de 3 sementes
+
+1. FAMÍLIA DE HOLM (m = 2): eegnet (40 fontes) x base (53 fontes)
+  H4 calib 40 base   68.24 [64.35, 72.13] med 66.5 >=70 23 <=58 15
+              eegnet 70.73 [66.72, 74.75] med 68.2 >=70 23 <=58 11
+      +2.49 [+0.96, +4.03] dp  5.61  p 0.0038  melhoram 33 pioram 21 iguais  0  p_Holm 0.0038  TOST±5 0.00091 TOST±2 0.74  -> candidato
+  H7 calib  0 base   69.46 [65.76, 73.17] med 67.0 >=70 24 <=58 11
+              eegnet 72.28 [68.58, 75.98] med 71.7 >=70 28 <=58  8
+      +2.82 [+1.47, +4.18] dp  4.96  p 0.0005  melhoram 36 pioram 15 iguais  3  p_Holm 0.0010  TOST±5 0.0011 TOST±2 0.885  -> candidato
+
+2. TODAS AS VARIANTES e pares (exploratório, p sem correção)
+  calib 40 base               68.24 [64.35, 72.13] med 66.5 >=70 23 <=58 15
+  calib 40 eegnet             70.73 [66.72, 74.75] med 68.2 >=70 23 <=58 11  |  +2.49 [+0.96, +4.03] dp  5.61  p 0.0038  melhoram 33 pioram 21 iguais  0
+  calib 40 eegnet_sem_ajuste  70.60 [66.68, 74.52] med 68.7 >=70 26 <=58 12  |  +2.36 [+0.86, +3.86] dp  5.49  p 0.0069  melhoram 36 pioram 18 iguais  0
+  calib 40 eegnet_ens         71.33 [67.20, 75.47] med 69.0 >=70 26 <=58 12  |  +3.09 [+1.45, +4.74] dp  6.03  p 0.0005  melhoram 37 pioram 16 iguais  1
+  calib 40 base_40            68.23 [64.36, 72.10] med 66.7 >=70 23 <=58 15  |  -0.01 [-0.44, +0.42] dp  1.58  p 0.6517  melhoram 20 pioram 31 iguais  3
+  calib 40 eegnet - base_40:  +2.51 [+0.95, +4.06] dp  5.70  p 0.0033  melhoram 32 pioram 21 iguais  1
+  calib 40 eegnet_ens - base_40:  +3.10 [+1.43, +4.78] dp  6.14  p 0.0006  melhoram 34 pioram 19 iguais  1
+  calib 40 eegnet_ens - eegnet:  +0.60 [+0.15, +1.05] dp  1.66  p 0.0243  melhoram 32 pioram 16 iguais  6
+  calib 40 eegnet - eegnet_sem_ajuste:  +0.14 [-0.59, +0.86] dp  2.66  p 0.8609  melhoram 20 pioram 22 iguais 12
+  calib  0 base               69.46 [65.76, 73.17] med 67.0 >=70 24 <=58 11
+  calib  0 eegnet             72.28 [68.58, 75.98] med 71.7 >=70 28 <=58  8  |  +2.82 [+1.47, +4.18] dp  4.96  p 0.0005  melhoram 36 pioram 15 iguais  3
+  calib  0 eegnet_ens         72.72 [68.94, 76.50] med 73.0 >=70 29 <=58  8  |  +3.26 [+1.84, +4.68] dp  5.20  p 0.0001  melhoram 37 pioram 13 iguais  4
+  calib  0 base_40            69.28 [65.54, 73.03] med 66.7 >=70 24 <=58 11  |  -0.18 [-0.54, +0.18] dp  1.31  p 0.5066  melhoram 23 pioram 24 iguais  7
+  calib  0 eegnet - base_40:  +3.00 [+1.68, +4.32] dp  4.82  p 0.0001  melhoram 37 pioram 16 iguais  1
+  calib  0 eegnet_ens - base_40:  +3.44 [+2.06, +4.82] dp  5.07  p 0.0000  melhoram 40 pioram 12 iguais  2
+  calib  0 eegnet_ens - eegnet:  +0.44 [+0.03, +0.85] dp  1.49  p 0.0366  melhoram 30 pioram 19 iguais  5
+
+3. CADA SEMENTE, contra a base (exploratório)
+  calib 40 eegnet             semente 0: 70.20 |  +1.96 [+0.30, +3.63] dp  6.10  p 0.0312  melhoram 34 pioram 19 iguais  1
+  calib 40 eegnet             semente 1: 70.87 |  +2.63 [+1.00, +4.26] dp  5.97  p 0.0030  melhoram 34 pioram 19 iguais  1
+  calib 40 eegnet             semente 2: 71.13 |  +2.89 [+1.08, +4.70] dp  6.63  p 0.0051  melhoram 35 pioram 14 iguais  5
+  calib 40 base_40            semente 0: 68.15 |  -0.09 [-0.68, +0.50] dp  2.17  p 0.6390  melhoram 20 pioram 22 iguais 12
+  calib 40 base_40            semente 1: 67.93 |  -0.31 [-0.82, +0.19] dp  1.85  p 0.2133  melhoram 19 pioram 23 iguais 12
+  calib 40 base_40            semente 2: 68.61 |  +0.37 [-0.18, +0.92] dp  2.00  p 0.2056  melhoram 24 pioram 18 iguais 12
+  calib 40 eegnet_sem_ajuste  semente 0: 70.33 |  +2.09 [+0.42, +3.77] dp  6.13  p 0.0067  melhoram 36 pioram 16 iguais  2
+  calib 40 eegnet_sem_ajuste  semente 1: 70.72 |  +2.48 [+0.83, +4.13] dp  6.04  p 0.0084  melhoram 33 pioram 20 iguais  1
+  calib 40 eegnet_sem_ajuste  semente 2: 70.74 |  +2.50 [+0.89, +4.11] dp  5.89  p 0.0072  melhoram 32 pioram 18 iguais  4
+  calib 40 eegnet: desvio-padrão entre sementes, por pessoa, em média 2.71 pontos
+  calib  0 eegnet             semente 0: 71.98 |  +2.52 [+0.85, +4.19] dp  6.12  p 0.0054  melhoram 34 pioram 18 iguais  2
+  calib  0 eegnet             semente 1: 72.80 |  +3.33 [+1.95, +4.72] dp  5.08  p 0.0001  melhoram 36 pioram 13 iguais  5
+  calib  0 eegnet             semente 2: 72.07 |  +2.61 [+1.15, +4.07] dp  5.36  p 0.0018  melhoram 31 pioram 17 iguais  6
+  calib  0 base_40            semente 0: 69.35 |  -0.11 [-0.53, +0.31] dp  1.54  p 0.6669  melhoram 20 pioram 20 iguais 14
+  calib  0 base_40            semente 1: 68.89 |  -0.57 [-0.97, -0.18] dp  1.45  p 0.0100  melhoram 11 pioram 27 iguais 16
+  calib  0 base_40            semente 2: 69.61 |  +0.15 [-0.35, +0.64] dp  1.82  p 0.3336  melhoram 25 pioram 19 iguais 10
+  calib  0 eegnet: desvio-padrão entre sementes, por pessoa, em média 2.59 pontos
+
+4. EM ATÉ 58% com 40 tentativas (descritivo)
+  base 15, eegnet 11 | saem [22, 25, 26, 30, 38, 42] | entram [15, 54]
+
+5. REDES: épocas (melhor/total) e épocas de ajuste escolhidas na validação
+  grupo 0 semente 0: 109/139, perda de validação 0.521, ajuste 40 | perda por épocas de ajuste 0.573 0.559 0.554 0.548 0.536
+  grupo 0 semente 1: 72/102, perda de validação 0.609, ajuste 0 | perda por épocas de ajuste 0.618 0.621 0.624 0.627 0.630
+  grupo 0 semente 2: 141/171, perda de validação 0.547, ajuste 40 | perda por épocas de ajuste 0.521 0.503 0.496 0.490 0.485
+  grupo 1 semente 0: 16/46, perda de validação 0.668, ajuste 20 | perda por épocas de ajuste 0.664 0.652 0.650 0.647 0.648
+  grupo 1 semente 1: 89/119, perda de validação 0.483, ajuste 40 | perda por épocas de ajuste 0.470 0.467 0.463 0.460 0.456
+  grupo 1 semente 2: 69/99, perda de validação 0.521, ajuste 40 | perda por épocas de ajuste 0.519 0.505 0.500 0.496 0.495
+  grupo 2 semente 0: 64/94, perda de validação 0.634, ajuste 0 | perda por épocas de ajuste 0.686 0.688 0.691 0.695 0.696
+  grupo 2 semente 1: 51/81, perda de validação 0.543, ajuste 5 | perda por épocas de ajuste 0.575 0.568 0.570 0.576 0.583
+  grupo 2 semente 2: 130/160, perda de validação 0.374, ajuste 40 | perda por épocas de ajuste 0.461 0.457 0.457 0.454 0.449
+  grupo 3 semente 0: 57/87, perda de validação 0.537, ajuste 0 | perda por épocas de ajuste 0.553 0.560 0.563 0.565 0.568
+  grupo 3 semente 1: 145/175, perda de validação 0.460, ajuste 0 | perda por épocas de ajuste 0.508 0.514 0.519 0.522 0.518
+  grupo 3 semente 2: 148/178, perda de validação 0.556, ajuste 0 | perda por épocas de ajuste 0.527 0.530 0.536 0.535 0.535
+  grupo 4 semente 0: 5/35, perda de validação 0.549, ajuste 40 | perda por épocas de ajuste 0.602 0.595 0.594 0.592 0.591
+  grupo 4 semente 1: 21/51, perda de validação 0.553, ajuste 5 | perda por épocas de ajuste 0.548 0.548 0.554 0.559 0.562
+  grupo 4 semente 2: 35/65, perda de validação 0.459, ajuste 20 | perda por épocas de ajuste 0.442 0.419 0.415 0.413 0.415
+  grupo 5 semente 0: 2/32, perda de validação 0.667, ajuste 0 | perda por épocas de ajuste 0.675 0.676 0.676 0.678 0.682
+  grupo 5 semente 1: 76/106, perda de validação 0.447, ajuste 0 | perda por épocas de ajuste 0.468 0.476 0.486 0.482 0.479
+  grupo 5 semente 2: 61/91, perda de validação 0.459, ajuste 40 | perda por épocas de ajuste 0.496 0.497 0.495 0.495 0.487

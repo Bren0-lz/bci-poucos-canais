@@ -1,0 +1,3 @@
+previsões que diferem: 0 de 32400
+zero: 72.28% | por semente [71.98, 72.8, 72.07]
+sem_ajuste: 70.60% | por semente [70.33, 70.72, 70.74]

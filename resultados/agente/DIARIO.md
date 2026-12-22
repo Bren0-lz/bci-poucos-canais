@@ -108,3 +108,17 @@
 ## 2026-12-22 | auditoria da Fase 4a e início da Fase 4b
 - O coordenador aprovou a Fase 4a. Ele refez `base`, `fbcsp` e `fb_sem_selecao` desde o sinal bruto, com código próprio: 0 de 54 pessoas diferem, e as mesmas duas bandas nas 54.
 - A base continua CSP+LDA com `cumulativo`. Fase 4b iniciada; protocolo em `fase4b/protocolo.md`.
+
+## 2026-12-22 | Fase 4b | EEGNet com alinhamento causal
+- Commit do protocolo / commit do código: `0a70247` / `c15a15f`
+- Comando: `python experimentos/fase4b_eegnet.py sinais|treinar|relatar|custo ...` (ordem em `fase4b/resumo.md`)
+- Dados: Lee2019 bruto, 54 pessoas, 8 canais, zero e 40 tentativas; 6 grupos de 9, 40 pessoas de treino e 5 de validação, 3 sementes
+- Resultado H4 (40 tentativas): `eegnet` 70,7% x base 68,2%; +2,49 [+0,96; +4,03]; p 0,0038; p de Holm 0,0038; 33 melhoram, 21 pioram. Rótulo: **candidato**
+- Resultado H7 (zero): 72,3% x 69,5%; +2,82 [+1,47; +4,18]; p 0,0005; p de Holm 0,0010; 36 melhoram, 15 pioram. Rótulo: **candidato**
+- `base_40`, com as mesmas pessoas da rede, acerta o mesmo que a base com 53: o número de fontes não explica o ganho
+- Custo: 1.234 parâmetros; 0,86 ms por tentativa nesta máquina; 2,2 h de treino somadas
+- Problemas e desvios do protocolo:
+  - Nenhum desvio no método e nenhuma variante acrescentada.
+  - Correção no relatório, depois de ver o resultado: a contagem descritiva de "até 58%" usava o corte de 58,5%, inadequado para médias de sementes. Passou a 58%; `eegnet` foi de 13 para 11. Não afeta H4 nem H7.
+  - Auditoria acrescentada depois: previsões refeitas do bruto com código separado, 0 de 32.400 diferem.
+- Próximo passo: auditoria da Fase 4b; depois, Fase 5, com um só método congelado. Nada da base WBCIC-SHU foi baixado.

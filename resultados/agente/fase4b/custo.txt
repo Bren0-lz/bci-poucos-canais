@@ -1,0 +1,8 @@
+CUSTO em CPU
+  parâmetros treináveis da EEGNet: 1234
+  parâmetros usados na previsão por CSP+LDA com 8 canais: 48 (filtros) + 7 (LDA) = 55, mais a matriz de alinhamento 8 x 8 nos dois métodos
+  treino por rede (2 linhas de execução, 2 redes ao mesmo tempo): mediana 7.1 min, de 2.4 a 12.8; total 2.2 h
+  épocas até a melhor: mediana 66, de 2 a 148
+  ajuste e previsão por pessoa-alvo: 0.8 s em média
+  por tentativa, 1 linha de execução, mediana: alinhamento 0.14 ms, rede 0.86 ms; CSP+LDA com alinhamento 0.06 ms
+  medido nesta máquina; não inclui filtragem, reamostragem nem covariância, e não prevê o tempo em um dispositivo barato

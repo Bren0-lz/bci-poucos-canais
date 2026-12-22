@@ -330,8 +330,8 @@ def relatar(pasta, saida):
         w = T[(T.metodo == "eegnet") & (T.n_calib == n)].pivot(index="sujeito", columns="semente", values="acc")
         out.append(f"  calib {n:>2} eegnet: desvio-padrão entre sementes, por pessoa, em média {100 * w.std(axis=1).mean():.2f} pontos")
     out.append("\n4. EM ATÉ 58% com 40 tentativas (descritivo)")
-    a, e = col(40, "base"), col(40, "eegnet")
-    out.append(f"  base {(a < .585).sum()}, eegnet {(e < .585).sum()} | saem {a.index[(a < .585) & (e >= .585)].tolist()} | entram {a.index[(a >= .585) & (e < .585)].tolist()}")
+    a, e = [col(40, v) <= .58 + 1e-9 for v in ("base", "eegnet")]      # a média de sementes pode não ser inteira
+    out.append(f"  base {a.sum()}, eegnet {e.sum()} | saem {a.index[a & ~e].tolist()} | entram {a.index[~a & e].tolist()}")
     out.append("\n5. REDES: épocas (melhor/total) e épocas de ajuste escolhidas na validação")
     for (g, s), z in Z.items():
         out.append(f"  grupo {g} semente {s}: {int(z['melhor'])}/{len(z['hist'])}, perda de validação {z['hist'].min():.3f}, ajuste {int(z['epocas_ajuste'])} | "
