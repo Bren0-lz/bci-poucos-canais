@@ -178,3 +178,9 @@
 - Problemas e desvios do protocolo: nenhum na rodada. A auditoria e os três diagnósticos foram escritos depois do resultado; nenhum altera arquivo congelado nem refaz a pontuação.
   A janela escolhida (0,5 a 2,5 s da imagética) pega o fim da resposta ao vídeo, o que não foi previsto no protocolo.
 - Próximo passo: auditoria da Fase 5. A Fase 6 não foi iniciada.
+
+## 2026-12-22 | Fase 5 | diagnóstico do coordenador, registrado ANTES de rodar
+- Pergunta: treinada longe da pista, ou sem 4–8 Hz, a EEGNet ainda supera o CSP+LDA? O diagnóstico anterior usou redes sem retreino e não responde.
+- Código próprio do coordenador, 7 canais, 1 semente nova por grupo de pessoas, sem ajuste fino, teste na última sessão, zero e 40 tentativas. Nos dois métodos a janela é a mesma. O CSP+LDA fica sempre em 8–30 Hz.
+- Condições, todas serão relatadas: WBCIC-SHU com (1) janela 1 s mais tarde e 4–40 Hz, (2) janela 1 s mais tarde e 8–30 Hz, (3) janela original e 8–30 Hz, (4) janela original e 4–40 Hz, para conferir a rodada principal; Lee2019 com (5) janela original e 8–30 Hz.
+- É **exploratório e posterior ao resultado**: não muda a decisão do teste único nem confirma nada.
