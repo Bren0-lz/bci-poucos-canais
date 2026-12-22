@@ -122,3 +122,14 @@
   - Correção no relatório, depois de ver o resultado: a contagem descritiva de "até 58%" usava o corte de 58,5%, inadequado para médias de sementes. Passou a 58%; `eegnet` foi de 13 para 11. Não afeta H4 nem H7.
   - Auditoria acrescentada depois: previsões refeitas do bruto com código separado, 0 de 32.400 diferem.
 - Próximo passo: auditoria da Fase 4b; depois, Fase 5, com um só método congelado. Nada da base WBCIC-SHU foi baixado.
+
+## 2026-12-22 | auditoria da Fase 4b (feita pelo coordenador) e início da Fase 5a
+- Estatística refeita por ele: igual. Permutação de sinais: p = 0,0017 (H4) e 0,0001 (H7).
+- **Treino refeito do zero** por ele, com EEGNet reescrita, sinais refeitos do bruto, outra divisão de validação e 1 semente nova por grupo:
+  - 40 tentativas, sem ajuste: 70,35%; +2,11 [+0,32; +3,90]; p 0,020; 33 melhoram, 18 pioram.
+  - zero tentativas: 71,07%; +1,61 [−0,07; +3,29]; p 0,084; 30 melhoram, 22 pioram.
+  - Mesma direção e ganho menor: **o tamanho do ganho com zero tentativas pode estar superestimado na Fase 4b.**
+- **Diagnóstico de banda, depois dos resultados** (redes salvas, sem retreino; só o sinal de teste limitado à faixa; zero tentativas): 4–40 Hz 72,3%; 8–30 Hz 71,3%; 8–13 Hz 67,1%; 13–30 Hz 63,3%; 4–8 Hz 50,5%; 30–40 Hz 50,0%.
+  Números do coordenador, confirmados aqui com `experimentos/testes/diagnostico_banda_fase4b.py`. A rede não acerta com teta nem gama isoladas, o que torna movimento dos olhos ou músculo uma explicação improvável, sem excluí-la.
+- Segundo o coordenador, o Breno pediu para concluir todas as fases planejadas, o que inclui a Fase 5; o congelamento será auditado antes do download.
+- Fase 5a (7 canais no Lee2019 e congelamento) iniciada; protocolo em `fase5/protocolo.md`. Nenhum EEG da base nova foi baixado.

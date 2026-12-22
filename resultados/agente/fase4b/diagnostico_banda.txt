@@ -1,0 +1,7 @@
+EEGNet da Fase 4b, zero tentativas, sinal de teste limitado à faixa (diagnóstico depois dos resultados)
+  4-40 Hz: 72.28% [68.58, 75.98]
+  8-30 Hz: 71.32% [67.48, 75.16]
+  8-13 Hz: 67.07% [63.41, 70.73]
+  13-30 Hz: 63.33% [60.37, 66.30]
+  4-8 Hz: 50.46% [50.13, 50.79]
+  30-40 Hz: 49.95% [49.45, 50.45]

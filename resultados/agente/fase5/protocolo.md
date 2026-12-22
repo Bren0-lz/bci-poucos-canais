@@ -1,0 +1,90 @@
+# Fase 5: protocolo (confirmação em base intocada)
+
+Primeira versão enviada **antes** de qualquer resultado com 7 canais e antes de baixar EEG da base nova. Da base nova só foram lidos metadados (canais, eventos, cabeçalhos em JSON).
+A seção "Congelamento" será preenchida pela regra de entrada; depois disso, nada muda.
+
+## Teste principal, único
+
+**`eegnet` supera `base`** na WBCIC-SHU, com 7 canais, calibração nas 40 primeiras tentativas do **dia 1** e teste no **dia 3**.
+
+- Unidade: uma pessoa. Métrica: acurácia nas tentativas válidas do dia 3; em `eegnet`, média de 3 sementes.
+- Teste: Wilcoxon pareado bilateral, uma só vez, sem correção (um único teste).
+- **Confirma se** a diferença média for positiva **e** p < 0,05. Senão, não confirma. O resultado é relatado de qualquer forma; nada será ajustado e rodado de novo.
+- Também se relatam IC95, medianas, melhoram/pioram, TOST ±5 e ±2 e se o ganho chega a 2 pontos. Isso não muda a decisão.
+
+**Regra de entrada, fixada agora.** Antes do download, os dois métodos rodam no Lee2019 com 7 canais. Se a diferença média `eegnet` − `base` (40 tentativas, dia 2) for **≤ 0**, o método a confirmar passa a ser `cumulativo`
+x `fixo` (CSP+LDA, 40 tentativas, dia 3, mesmo teste). Caso contrário, fica `eegnet`. Os 7 canais no Lee2019 não servem para ajustar nada.
+
+## Secundários, só descritivos
+
+IC95 e p sem correção, **nunca "confirmado"**. Lista fechada:
+
+1. `eegnet` x `base`, 40 tentativas, dia 2.
+2. `cumulativo` x `fixo` (CSP+LDA), 40 tentativas, dias 2 e 3.
+3. Zero tentativas, dias 2 e 3: `eegnet` x `base`; `cumulativo` x `fixo`.
+4. `eegnet_ens` (média das probabilidades das 3 sementes) x `base`, 40 e zero tentativas, dias 2 e 3.
+5. Cada semente de `eegnet`, 40 tentativas, dia 3; pessoas com 70% ou mais e com até 58%.
+
+`base` é o CSP+LDA com `cumulativo`.
+
+## Base de dados
+
+**WBCIC-SHU** (`Yang2025`): Yang et al., *A multi-day and high-quality EEG dataset for motor imagery brain-computer interface*, Scientific Data, 2025, doi:10.1038/s41597-025-04826-y. 51 pessoas, 3 dias, mão esquerda x direita, 1000 Hz.
+- **Fonte:** espelho NEMAR `nm000348`, versão 1.0.6 (doi:10.82901/nemar.nm000348), metadados no commit `d1543c7`. O guia previa o zip do figshare, que recusou o acesso (AccessDenied): **troca de fonte registrada**.
+- **Licença:** CC-BY-4.0 nos metadados; o README original menciona ODC-BY. As duas exigem atribuição. O EEG não entra no repositório.
+- **Integridade:** 153 arquivos (68,0 GB); tamanho e SHA-256 vêm da chave de cada arquivo. Um arquivo por vez em cada processo: baixa, confere, extrai os recortes dos 7 canais e apaga o bruto.
+- `ses-0`, `ses-1` e `ses-2` são os dias 1, 2 e 3. Que a numeração siga a ordem de gravação é **suposição** apoiada na descrição da base.
+
+**Canais:** FC3, FC4, C3, Cz, C4, CP3, CP4. A base não tem CPz.
+
+## Janela
+
+No Lee2019, a imagética começa com a pista, e a janela é de 0,5 a 2,5 s após ela. Na WBCIC-SHU há 1,5 s de pista em vídeo e depois 4 s de imagética. Nos metadados da versão 1.0.6, `onset` é o início da pista, sem o antigo deslocamento de +1,5 s
+(anotado no arquivo `CHANGES`). A janela equivalente, de 0,5 a 2,5 s **da imagética**, é de **2,0 a 4,0 s após `onset`**.
+
+**Margem do filtro: 2 s de cada lado, nas duas bases e nos dois métodos.** Na WBCIC-SHU o recorte vai de 0 a 6 s após `onset`. O intervalo mínimo entre pistas é 7,994 s, então o recorte só contém amostras da própria tentativa; com os 3 s da Fase 4, encostaria na vizinha.
+Checado no sinal do Lee2019, sem acurácia: com 2 s, a janela filtrada difere menos de 0,001% da obtida com o registro contínuo. No Lee2019 o recorte passa a ser de −1,5 a +4,5 s.
+
+## Processamento e métodos
+
+Iguais aos da Fase 4b; muda só o que está dito aqui.
+
+- **Sinal:** reamostragem de 1000 para 250 Hz no contínuo (`resample_poly`, FIR de fase zero, alcance de 0,04 s); recorte; Butterworth de ordem 4 ida e volta em cada recorte; 8–30 Hz para a base; 4–40 Hz e 128 Hz para a rede; covariância OAS da janela.
+- **`base` e `fixo`:** CSP (3 pares, 6 filtros) + LDA com encolhimento; fontes = **todas as outras pessoas**, com todos os dias.
+- **`eegnet`:** EEGNet-8,2 com 7 canais; 6 grupos, `(s - 1) mod 6`; de cada conjunto de fontes, 5 pessoas para validação (sorteio por semente) e as demais para treino; sementes 0, 1 e 2; Adam 0,001; lotes de 64; máximo de 200 épocas; paciência de 30;
+  *dropout* 0,25; ajuste com taxa 0,0001, lotes de 8 e épocas entre 0, 5, 10, 20 e 40 escolhidas na validação.
+- **Alinhamento:** cada sessão-fonte pela própria média. Alvo: `R0` = média das 40 tentativas de calibração, `n0 = 40`. Zero tentativas: `R0` = média das tentativas das fontes, `n0 = 10`.
+
+**O que muda por haver 3 dias e 200 tentativas:**
+
+- `n0` continua 40 e 10. No dia 3, `R` **recomeça de `R0` do dia 1**: nada do dia 2 do alvo é usado, nem no dia 2 se usa o dia 3.
+- A calibração segue a regra de `conjunto_treino`: repetida `round(tentativas por fonte / tentativas de calibração)` vezes, isto é, pesa como uma pessoa. São 5 vezes no Lee2019 e 15 na WBCIC-SHU.
+- Na validação, cada pessoa simula o alvo: ajusta no dia 1 e é avaliada nos outros dias, cada um recomeçando de `R0`; usa-se a média das perdas. No Lee2019 há só o dia 2, como na Fase 4b.
+
+## Problemas técnicos, regras fixadas antes
+
+Aplicadas pelo programa, sem olhar acurácia, e relatadas uma a uma. **Não há exclusão por desempenho nem por amplitude.**
+
+- **Tentativas ausentes** (4 sessões com 199 e 1 com 195): usam-se as que existem. A calibração são as 40 primeiras **válidas** do dia 1, em qualquer proporção de classes, com ao menos 5 de cada.
+- **Tentativa inválida:** valor não finito, ou algum dos 7 canais **constante** no recorte inteiro. Sai dos dois lados e de tudo (treino, `R_t`, pontuação).
+- **Sessão inválida:** mais de 20% de tentativas inválidas, ou arquivo com SHA-256 correto mas ilegível, sem algum dos 7 canais, com taxa diferente de 1000 Hz ou mais curto que o último evento.
+  Como fonte, a sessão sai e as outras da pessoa ficam. Como alvo, sem o dia 1 ou o dia 3 a pessoa sai do teste principal; sem o dia 2, sai só dos secundários do dia 2.
+- **Arquivo que não baixa ou não confere:** até 5 tentativas; depois o programa para, sem seguir com dados incompletos.
+- Canal ruidoso, mas não constante: fica. Relata-se, só como descrição, quantas sessões têm canal com desvio-padrão acima de 100 µV em 4–40 Hz.
+
+## Execução
+
+Etapas com retomada: `baixar`, `bases`, `treinar` e `pontuar`. As três primeiras **não calculam nem mostram acurácia em pessoa-alvo**, só a perda nas pessoas de validação. `pontuar` recusa rodar se faltar qualquer previsão e calcula tudo de uma vez.
+
+## Testes antes do congelamento
+
+- Regressão: com 8 canais e a margem de 3 s, o código desta fase reproduz a `base` e o `fixo` das fases anteriores e as previsões das redes da Fase 4b.
+- Futuro do dia de teste trocado; controles positivos (`R` do dia inteiro e *batch norm* em modo de treino); rótulos do dia de teste; outro dia do alvo não usado.
+- Alvo e grupo fora de treino, validação e referência, com 54 e com 51 pessoas.
+- Rótulos embaralhados com 7 canais, como na Fase 4b.
+- Leitor de BDF com arquivo **gerado aqui** (64 canais, 1000 Hz, sinais conhecidos), com defeitos plantados: canal constante, canal ausente, arquivo curto, SHA-256 errado.
+- Execução de ponta a ponta com base **sintética** pequena de 3 dias: só testa o programa.
+
+## Poder
+
+Será calculado, com o desvio das diferenças no Lee2019 com 7 canais, o menor ganho detectável com 51 pessoas e 80% de poder. É informativo e não muda o protocolo.
