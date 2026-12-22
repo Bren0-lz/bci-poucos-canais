@@ -59,6 +59,21 @@ A coluna de bandas do Lee2019 é da Fase 4b, com 8 canais; a de janelas, da Fase
 - **Limite do diagnóstico:** as redes não foram retreinadas na janela tardia nem em 8–30 Hz. Uma rede treinada assim poderia acertar mais. Isso não foi testado.
 - **No Lee2019** a rede mantém o acerto na janela tardia e não depende de 4–8 Hz. O ganho das Fases 4b e 5a não tem a mesma explicação.
 
+## Adendo de 22/12/2026: com retreino, a leitura muda em parte
+
+O diagnóstico acima usou redes sem retreino. Retreinadas com código separado (exploratório, 1 semente por grupo, 40 tentativas), as redes deram:
+
+| Base e condição | `eegnet` − `base` [IC95] |
+|---|---|
+| WBCIC-SHU, janela original, 8–30 Hz | +8,6 [+6,0; +11,2] |
+| WBCIC-SHU, 1 s mais tarde, 4–40 Hz | −0,5 [−1,9; +0,9] |
+| WBCIC-SHU, 1 s mais tarde, 8–30 Hz | +0,1 [−1,3; +1,5] |
+| Lee2019, janela original, 8–30 Hz | +2,6 [+1,0; +4,3] |
+
+- **Continua valendo:** longe da pista, a rede não tem vantagem nesta base, nem retreinada.
+- **Corrigido:** a vantagem não vem só de 4–8 Hz. Sem essa faixa ela cai de 14,0 para 8,6 pontos, mas não some. Onde este resumo diz que em 8–30 Hz a rede fica perto do CSP+LDA, isso só vale sem retreino.
+- A causa segue indeterminada. Números em `wbcic/diagnostico_retreino.txt`.
+
 ## Secundários: só descritivos, nenhum confirma nada
 
 IC95 sem correção.

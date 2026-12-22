@@ -1,0 +1,17 @@
+DIAGNÓSTICO DE RETREINO (exploratório, posterior ao resultado; registrado no DIARIO antes de rodar)
+Código: experimentos/testes/diagnostico_retreino_fase5.py. 7 canais, 1 semente nova por grupo, sem ajuste fino, última sessão.
+CSP+LDA sempre em 8-30 Hz e na mesma janela da rede. Diferenças em pontos [IC95]; Wilcoxon sem correção.
+Não altera a decisão do teste único e não confirma nada.
+
+base   janela        faixa da rede  calib  CSP+LDA  EEGNet  diferença                p        melhoram/pioram  n
+WBCIC  1 s depois    4-40 Hz         0     56.65    56.95   +0.30 [-0.99; +1.60]     0.82     24/26            51
+WBCIC  1 s depois    4-40 Hz        40     58.13    57.62   -0.51 [-1.87; +0.86]     0.27     17/31            50
+WBCIC  1 s depois    8-30 Hz         0     56.65    57.58   +0.94 [-0.38; +2.25]     0.25     26/21            51
+WBCIC  1 s depois    8-30 Hz        40     58.13    58.20   +0.07 [-1.33; +1.47]     0.93     24/25            50
+WBCIC  original      8-30 Hz         0     59.13    67.95   +8.82 [+6.09; +11.55]    4.0e-07  41/9             51
+WBCIC  original      8-30 Hz        40     59.20    67.79   +8.59 [+5.98; +11.20]    3.1e-07  41/7             50
+Lee    original      8-30 Hz         0     69.44    71.80   +2.35 [+0.78; +3.92]     0.0056   31/18            54
+Lee    original      8-30 Hz        40     68.31    70.94   +2.63 [+0.96; +4.30]     0.0046   36/16            54
+WBCIC  original      4-40 Hz        em andamento (4 de 6 grupos treinados); confere a rodada principal
+
+Execução: a primeira rodada foi interrompida pelo limite de 2 h do ambiente durante a terceira condição, que recomeçou do zero.

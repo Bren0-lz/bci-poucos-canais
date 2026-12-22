@@ -191,3 +191,10 @@
 - Sugestão: Zhou2020 (20 pessoas, 7 dias, repouso instruído, EOG). Métrica principal sugerida: comandos falsos por minuto de repouso.
 - Ressalva encontrada: na Zhou2020 e na Stieger2021, o espelho traz a mesma data em todas as sessões, então a ordem dos dias não pode ser conferida por ali.
 - Próximo passo: decisão do Breno. O `RELATORIO.md` não foi iniciado.
+
+## 2026-12-22 17:20 UTC | Fase 5 | diagnóstico de retreino: 4 de 5 condições, e relatório final
+- Números em `fase5/wbcic/diagnostico_retreino.txt`; adendo em `fase5/resumo.md`. Falta a conferência da condição original (4 de 6 grupos treinados).
+- Longe da pista, retreinada, a rede não supera o CSP+LDA na WBCIC-SHU. Sem 4–8 Hz, na janela original, ainda supera (+8,6). No Lee2019 em 8–30 Hz: +2,6.
+- **Correção de leitura:** a dependência de 4–8 Hz foi superestimada pelo diagnóstico sem retreino.
+- Desvio: o limite de 2 h do ambiente interrompeu a terceira condição, que recomeçou do zero. O script publicado é uma versão reescrita e legível do que rodou; a conferência de que os dois dão o mesmo está em andamento.
+- `RELATORIO.md` escrito.
