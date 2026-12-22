@@ -130,3 +130,27 @@ Na replicação do coordenador, com treino refeito, o ganho foi de 2,1 com 40 te
 git clone https://github.com/nemarDatasets/nm000348 <METADADOS> && git -C <METADADOS> checkout d1543c7      # só metadados
 PY=<python com mne> PYT=<python com torch> bash experimentos/fase5_rodar.sh <METADADOS> <PASTA_DE_TRABALHO>
 ```
+
+---
+
+# Emenda 1 (antes do download), 22/12/2026
+
+Achada na auditoria do congelamento `34ab211` pelo coordenador. Só metadados foram lidos; **nenhum EEG da WBCIC-SHU foi baixado**. O texto acima não foi alterado; onde houver conflito, vale esta emenda.
+
+**O que era suposto:** que `ses-0`, `ses-1` e `ses-2` seguissem a ordem de gravação.
+
+**O que os metadados mostram:** a suposição é **falsa**. Em `sub-X_ses-Y_scans.tsv` há a data de cada gravação (`acq_time`). Só 26 das 51 pessoas estão na ordem da numeração. Das outras 25, a ordem real é (2,1,0) em 11, (1,0,2) em 5, (0,2,1) em 4, (1,2,0) em 4 e
+(2,0,1) em 1. Não há data ausente nem repetida. Usar a numeração faria parte das pessoas calibrar num dia posterior ao do teste.
+
+**O que muda:**
+
+1. **Dia 1, 2 e 3 = ordem crescente de `acq_time`.** O teste principal calibra na sessão mais antiga e testa na mais recente. As duas caem em datas diferentes nas 51 pessoas (de 1 a 46 dias de intervalo, mediana de 2).
+2. **O secundário "dia 2" passa a se chamar "sessão do meio".** Nas pessoas 12, 16 e 51 ela é do mesmo dia da calibração; em 19, 21, 22, 29, 39 e 41, do mesmo dia da última sessão. Ninguém é excluído por isso.
+3. **Um descritivo extra, fixado agora:** a diferença principal separada entre as 26 pessoas cuja numeração coincide com a data e as outras 25, com IC95 e sem p. A versão "por numeração" não será executada.
+4. **A ordem fica publicada** em `ordem_sessoes.csv` (pessoa, dia, `ses` e dias desde a primeira sessão; sem data nem hora) e entra na conferência de SHA-256. O programa para se faltar `acq_time`, se houver empate ou se a ordem calculada diferir da publicada.
+5. **Nova etapa `datas`, depois do download:** compara a ordem com a data do cabeçalho de cada BDF, se houver. Ordem divergente **para antes de `bases`**. Sem data utilizável, só se relata.
+6. **Erro de memória ou de disco interrompe o programa**, em vez de virar sessão inválida. Se alguma sessão for "ilegível", o programa **para depois de `sinais`**, antes de `bases`, para avaliação.
+
+**O que não muda:** o teste único, os métodos, os hiperparâmetros, a janela, a divisão das pessoas e as regras técnicas. No Lee2019 com 7 canais, o código da emenda dá os mesmos recortes, sinais e previsões da base (0 diferenças), e uma das 18 redes, refeita do zero, saiu idêntica.
+
+`acq_time` vem do espelho NEMAR, que teve campos de identificação dos cabeçalhos removidos; a etapa 5 é a única checagem independente possível, e pode não haver data nos cabeçalhos.

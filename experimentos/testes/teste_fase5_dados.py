@@ -22,11 +22,11 @@ def diz(nome, ok, detalhe):
     return bool(ok)
 
 
-def escrever_bdf(arq, x, nomes, fs=FS, pmax=400000.0):
+def escrever_bdf(arq, x, nomes, fs=FS, pmax=400000.0, data="01.01.2600.00.00"):
     """Escritor mínimo de BDF (24 bits, blocos de 1 s), independente do leitor testado. x em uV."""
     n, seg = len(nomes), x.shape[1] // fs
     campo = lambda v, t: str(v).ljust(t)[:t].encode("ascii")
-    cab = b"\xffBIOSEMI" + campo("teste", 80) + campo("teste", 80) + campo("01.01.26", 8) + campo("00.00.00", 8)
+    cab = b"\xffBIOSEMI" + campo("teste", 80) + campo("teste", 80) + campo(data, 16)
     cab += campo(256 * (n + 1), 8) + campo("24BIT", 44) + campo(seg, 8) + campo(1, 8) + campo(n, 4)
     for val, t in ((nomes, 16), ([""] * n, 80), (["uV"] * n, 8), ([-pmax] * n, 8), ([pmax] * n, 8), ([-8388608] * n, 8), ([8388607] * n, 8), ([""] * n, 80), ([fs] * n, 8), ([""] * n, 32)):
         cab += b"".join(campo(int(v) if isinstance(v, float) else v, t) for v in val)
@@ -34,6 +34,62 @@ def escrever_bdf(arq, x, nomes, fs=FS, pmax=400000.0):
     b = i.reshape(n, seg, fs).transpose(1, 0, 2).copy().view(np.uint8).reshape(-1, 4)[:, :3]
     with open(arq, "wb") as f:
         f.write(cab + b.tobytes())
+
+
+def escrever_scans(meta, s, tempos):
+    for ses, t in enumerate(tempos):
+        os.makedirs(f"{meta}/sub-{s}/ses-{ses}", exist_ok=True)
+        with open(f"{meta}/sub-{s}/ses-{ses}/sub-{s}_ses-{ses}_scans.tsv", "w", encoding="utf-8-sig") as f:
+            f.write("filename\tacq_time\n" + f"eeg/sub-{s}_ses-{ses}_task-imagery_run-0_eeg.bdf\t{t}\n")
+
+
+def recusa(meta, tempos, trecho):
+    escrever_scans(meta, 1, tempos)
+    try:
+        f5.ordem_sessoes(meta, [1])
+    except ValueError as e:
+        return trecho in str(e)
+    return False
+
+
+def teste_ordem():
+    A, B, C = "2019-04-02T10:00:00.000000Z", "2019-04-02T15:30:00.000000Z", "2019-04-09T09:00:00.000000Z"
+    with tempfile.TemporaryDirectory() as tmp:
+        m = f"{tmp}/meta"
+        escrever_scans(m, 1, (C, A, B))                   # ordem real: ses-1, ses-2, ses-0
+        escrever_scans(m, 2, (A, B, C))
+        r = f5.ordem_sessoes(m, [1, 2])
+        ok = diz("dia pela data, não pela numeração", r == {(1, 1): (1, 0), (1, 2): (2, 0), (1, 0): (3, 7), (2, 0): (1, 0), (2, 1): (2, 0), (2, 2): (3, 7)}, "ordem trocada e ordem igual; intervalo em dias")
+        ok &= diz("empate, falta de data e mesma data nas pontas são recusados",
+                  recusa(m, (A, A, C), "empate") and recusa(m, (A, "n/a", C), "ausente") and recusa(m, (A, "", C), "ausente")
+                  and recusa(m, (A, B, "2019-04-02T18:00:00.000000Z"), "mesma data"), "quatro casos")
+        # o cabeçalho confirma, diverge ou não traz data
+        os.makedirs(f"{tmp}/d")
+        ordem = {(1, 1): 1, (1, 2): 2, (1, 0): 3}
+        res = []
+        for cabs in (("02.04.1910.00.00", "02.04.1915.30.00", "09.04.1909.00.00"), ("09.04.1909.00.00", "02.04.1915.30.00", "02.04.1910.00.00"), ("01.01.8500.00.00",) * 3, ("X" * 16,) * 3):
+            for (s, ses), d in ordem.items():
+                f5.gravar(f"{tmp}/d/s01_d{d}.npz", np.zeros((1, 7, 1500)), np.zeros(1, int), np.ones(1, bool), ses=ses, cabecalho=cabs[d - 1])
+            res.append(f5.comparar_datas(f"{tmp}/d", ordem))
+        return ok & diz("ordem do cabeçalho", res == [[], [1], [], []], "igual: segue; trocada: acusa a pessoa; data única ou ilegível: só relata")
+
+
+def teste_ambiente():
+    """Erro de memória ou disco interrompe; não vira sessão inválida."""
+    import mne
+    orig, r = mne.io.read_raw_bdf, []
+    try:
+        for erro in (MemoryError, OSError, ValueError):
+            def falha(*a, **k):
+                raise erro("simulado")
+            mne.io.read_raw_bdf = falha
+            try:
+                r.append(f5.extrair("nada.bdf", np.array([1, 9000]), np.array([0, 1]))[3])
+            except (MemoryError, OSError) as e:
+                r.append(type(e))
+    finally:
+        mne.io.read_raw_bdf = orig
+    return diz("erro de ambiente interrompe", r == [MemoryError, OSError, "ilegível: ValueError"], str(r))
 
 
 def cenario(defeito, pasta, s, ses):
@@ -73,15 +129,17 @@ def cenario(defeito, pasta, s, ses):
 
 
 if __name__ == "__main__":
-    ok = True
+    ok = teste_ordem() & teste_ambiente()
     with tempfile.TemporaryDirectory() as tmp:
         casos = {(1, 0): "bom", (1, 1): "constante", (1, 2): "muito constante", (2, 0): "sem canal", (2, 1): "curto", (2, 2): "ilegivel"}
         sinais = {k: cenario(v, tmp, *k) for k, v in casos.items()}
         url = f"file://{tmp}/obj/"
-        f5.baixar(f"{tmp}/meta", f"{tmp}/saida", 2, url, (1, 2), espera=0)
-        Z = {k: dict(np.load(f"{tmp}/saida/s{k[0]:02d}_d{k[1] + 1}.npz")) for k in casos}
+        ordem = {(1, 0): 3, (1, 1): 1, (1, 2): 2, (2, 0): 1, (2, 1): 2, (2, 2): 3}      # pessoa 1 fora da numeração
+        f5.baixar(f"{tmp}/meta", f"{tmp}/saida", ordem, 2, url, espera=0)
+        Z = {k: dict(np.load(f"{tmp}/saida/s{k[0]:02d}_d{ordem[k]}.npz")) for k in casos}
         x, am, y = sinais[1, 0]
         z = Z[1, 0]
+        ok &= diz("a sessão vai para o dia certo", all(int(Z[k]["ses"]) == k[1] for k in casos) and str(z["cabecalho"]) == "01.01.2600.00.00", "ses-0 da pessoa 1 gravada como dia 3, com a data do cabeçalho")
         ok &= diz("rótulos, forma e validade", np.array_equal(z["y"], y) and z["ep"].shape == (15, 7, 1500) and z["valida"].all() and str(z["invalida"]) == "", f"{z['ep'].shape}")
         # referência independente: a senoide de cada canal, conhecida em forma fechada, no instante de cada amostra a 250 Hz
         erro = 0.0
@@ -99,12 +157,12 @@ if __name__ == "__main__":
         for k, t in (((2, 0), "sem os canais ['CP3']"), ((2, 1), "registro mais curto"), ((2, 2), "ilegível")):
             ok &= diz(f"sessão inválida: {casos[k]}", t in str(Z[k]["invalida"]), str(Z[k]["invalida"]))
         ok &= diz("o bruto é apagado", not [a for a in os.listdir(f"{tmp}/saida") if "tmp" in a], f"{len(os.listdir(tmp + '/saida'))} arquivos na saída")
-        antes = {k: os.path.getmtime(f"{tmp}/saida/s{k[0]:02d}_d{k[1] + 1}.npz") for k in casos}
-        f5.baixar(f"{tmp}/meta", f"{tmp}/saida", 2, url, (1, 2), espera=0)
-        ok &= diz("retomada não refaz", all(os.path.getmtime(f"{tmp}/saida/s{k[0]:02d}_d{k[1] + 1}.npz") == t for k, t in antes.items()), "seis sessões puladas")
+        antes = {k: os.path.getmtime(f"{tmp}/saida/s{k[0]:02d}_d{ordem[k]}.npz") for k in casos}
+        f5.baixar(f"{tmp}/meta", f"{tmp}/saida", ordem, 2, url, espera=0)
+        ok &= diz("retomada não refaz", all(os.path.getmtime(f"{tmp}/saida/s{k[0]:02d}_d{ordem[k]}.npz") == t for k, t in antes.items()), "seis sessões puladas")
         cenario("sha", tmp, 3, 0)
         try:
-            f5._sessao((f"{tmp}/meta", f"{tmp}/saida", 3, 0, url, 0))
+            f5._sessao((f"{tmp}/meta", f"{tmp}/saida", 3, 0, 1, url, 0))
             parou = False
         except RuntimeError as e:
             parou = "não baixou íntegro em 5" in str(e)

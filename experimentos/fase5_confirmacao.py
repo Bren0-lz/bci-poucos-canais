@@ -4,7 +4,7 @@ Fase 5: confirmação. Protocolo: resultados/agente/fase5/protocolo.md. Precisa 
     python experimentos/fase5_confirmacao.py sinais  <PASTA_DADOS> <PASTA_SINAIS>
     python experimentos/fase5_confirmacao.py bases   <PASTA_SINAIS> <PASTA_PREV>
     python experimentos/fase5_confirmacao.py treinar <PASTA_SINAIS> <PASTA_PREV>
-    python experimentos/fase5_confirmacao.py pontuar <PASTA_SINAIS> <PASTA_PREV> <SAIDA> --principal=eegnet|cumulativo
+    python experimentos/fase5_confirmacao.py pontuar <PASTA_SINAIS> <PASTA_PREV> <SAIDA> --principal=eegnet|cumulativo [--ordem=<CSV>]
 <PASTA_DADOS> vem de fase5_dados.py. Serve para o Lee2019 (2 dias) e a WBCIC-SHU (3 dias): calibra no dia 1 e testa nos outros; o teste
 principal é o último dia. Só `pontuar` calcula acurácia, e recusa rodar se faltar qualquer previsão. Todas as etapas retomam.
 """
@@ -48,11 +48,13 @@ def preparar(ep, margem):
 
 def fazer_sinais(dados, pasta):
     os.makedirs(pasta, exist_ok=True)
-    ruidosas = 0
+    ruidosas, ilegiveis = 0, []
     for a in sorted(glob.glob(f"{dados}/s??_d?.npz")):
         z = np.load(a)
         if str(z["invalida"]):
             print(f"{os.path.basename(a)[:-4]}: sessão inválida ({z['invalida']})")
+            if str(z["invalida"]).startswith("ilegível"):
+                ilegiveis.append(os.path.basename(a)[:-4])
             continue
         v = z["valida"]
         X, C, Cb, dp = preparar(z["ep"][v].astype(float), int(z["margem"]))
@@ -62,6 +64,8 @@ def fazer_sinais(dados, pasta):
             print(f"{os.path.basename(a)[:-4]}: {(~v).sum()} tentativas inválidas de {len(v)}")
         np.savez(f"{pasta}/{os.path.basename(a)}", X=X, C=C, Cb=Cb, y=z["y"][v])
     print(len(glob.glob(f"{pasta}/s*.npz")), "sessões válidas |", ruidosas, "com canal acima de 100 uV (mediana das tentativas, 4-40 Hz)")
+    if ilegiveis:
+        sys.exit(f"sessões ilegíveis {ilegiveis}: parar antes de `bases` e avisar")
 
 
 def carregar(pasta):
@@ -234,7 +238,7 @@ def menor_ganho(dp, n, poder=.8):
     return (stats.t.ppf(.975, n - 1) + stats.t.ppf(poder, n - 1)) * dp / np.sqrt(n)
 
 
-def pontuar(sinais, pasta, saida, principal):
+def pontuar(sinais, pasta, saida, principal, ordem=None):
     assert not os.path.exists(f"{saida}/numeros.txt"), "já pontuado: o teste roda uma única vez"
     T = acuracias(sinais, pasta)
     os.makedirs(saida, exist_ok=True)
@@ -260,6 +264,14 @@ def pontuar(sinais, pasta, saida, principal):
            f"  critério (diferença > 0 e p < 0,05): {'SIM' if c['dif'] > 0 and c['p_wilcoxon'] < .05 else 'NÃO'}",
            f"  menor ganho detectável com 80% de poder e este desvio ({c['dp']:.2f}): {menor_ganho(c['dp'], len(x)):.2f} pontos com {len(x)} pessoas; {menor_ganho(c['dp'], 51):.2f} com 51",
            "\n2. DESCRITIVO (IC95 e p sem correção; não confirma nada)"]
+    if ordem:                                            # Emenda 1: dia = ordem de acq_time
+        o = pd.read_csv(ordem).pivot(index="sujeito", columns="dia", values="ses")
+        igual = o.index[(o[1] == 0) & (o[2] == 1) & (o[3] == 2)]
+        m = pd.read_csv(ordem).pivot(index="sujeito", columns="dia", values="dias_desde_a_primeira")
+        out.append(f"  dia 2 = SESSÃO DO MEIO; no mesmo dia da calibração em {m.index[m[2] == 0].tolist()}")
+        for nome, g in (("numeração igual à data", x.index.isin(igual)), ("numeração diferente da data", ~x.index.isin(igual))):
+            k, lo, hi = est.ic((x - y)[g])
+            out.append(f"  diferença principal, {nome}: {100 * k:+.2f} [{100 * lo:+.2f}, {100 * hi:+.2f}], {g.sum()} pessoas")
     for n in (N_CAL, 0):
         for d in dias:
             for m in ("fixo", "base", "eegnet", "eegnet_ens"):
@@ -280,6 +292,6 @@ if __name__ == "__main__":
     opc = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
     if pos[0] == "pontuar":
         assert opc["principal"] in ("eegnet", "cumulativo")
-        pontuar(*pos[1:4], opc["principal"])
+        pontuar(*pos[1:4], opc["principal"], opc.get("ordem"))
     else:
         {"sinais": fazer_sinais, "bases": bases, "treinar": treinar}[pos[0]](*pos[1:3])

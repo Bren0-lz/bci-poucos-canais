@@ -148,3 +148,11 @@
   - O ensaio do executor com o Lee2019 achou mais dois erros, corrigidos antes do congelamento: contagem de sessões errada conforme o nome da pasta e leitura de arquivos parciais deixados por uma interrupção. Nenhum afetou os números do Lee2019.
   - `fase4b_eegnet.py`: a rede passou a aceitar outro número de canais. As previsões da Fase 4b se repetem: 0 de 32.400 diferem.
 - **Nenhum EEG da WBCIC-SHU foi baixado.** Próximo passo: auditoria do congelamento.
+
+## 2026-12-22 | Fase 5 | auditoria do congelamento e Emenda 1
+- Auditoria do coordenador sobre `34ab211`. Conferido por ele: protocolo antes dos 7 canais; 12 SHA-256; `base` com 7 canais refeita do bruto com código próprio, com 40 e com zero tentativas (0 de 54 pessoas diferem);
+  estatística de `eegnet` reproduzida; `sample` = `onset` x 1000 em todas as tentativas; ao menos 17,6 s de registro depois da última pista; o espelho responde (só cabeçalho HTTP).
+- **Erro encontrado por ele, meu:** supus que a numeração das sessões seguia a ordem de gravação. Pelos metadados, isso só vale para 26 das 51 pessoas. Conferi e confirmo. A suposição estava escrita no protocolo, mas eu não a verifiquei nos arquivos `scans.tsv`, que já estavam disponíveis.
+- Correção: dias definidos por `acq_time`, com a Emenda 1 em `fase5/protocolo.md`, a ordem em `fase5/ordem_sessoes.csv` e novas paradas (data divergente, sessão ilegível, erro de memória ou disco).
+- Lee2019 com 7 canais: recortes, sinais e previsões da base idênticos; uma rede refeita do zero, idêntica.
+- **Nenhum EEG da WBCIC-SHU foi baixado.** Próximo passo: conferência do segundo congelamento.

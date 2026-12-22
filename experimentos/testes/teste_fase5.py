@@ -184,6 +184,17 @@ def teste_ponta_a_ponta():
         fc.fazer_sinais(f"{tmp}/d", f"{tmp}/s")
         ok &= diz("arquivo parcial é ignorado", len(fc.carregar(f"{tmp}/s")) == 12, "sobra de gravação interrompida na pasta de dados")
         fc.bases(f"{tmp}/s", f"{tmp}/p")
+        shutil.copytree(f"{tmp}/d", f"{tmp}/d2")
+        fd.gravar(f"{tmp}/d2/s02_d2.npz", np.zeros((0, 7, 1500)), np.zeros(0, int), np.zeros(0, bool), "ilegível: ValueError")
+        try:
+            fc.fazer_sinais(f"{tmp}/d2", f"{tmp}/s2")
+            parou = False
+        except SystemExit as e:
+            parou = "s02_d2" in str(e)
+        ok &= diz("sessão ilegível para o programa depois de `sinais`", parou, "s02_d2 plantada")
+        with open(f"{tmp}/ordem.csv", "w") as f:              # pessoas 1 a 4 fora da numeração; a 3 com a do meio no 1º dia
+            f.write("sujeito,dia,ses,dias_desde_a_primeira\n" + "".join(
+                f"{s},{d},{(3 - d) if s <= 4 else d - 1},{0 if (s, d) == (3, 2) else 2 * (d - 1)}\n" for s in range(1, 13) for d in (1, 2, 3)))
         try:
             fc.pontuar(f"{tmp}/s", f"{tmp}/p", f"{tmp}/r", "eegnet")
             recusou = False
@@ -197,7 +208,11 @@ def teste_ponta_a_ponta():
         a, b = torch.load(f"{tmp}/antes.pt"), torch.load(f"{tmp}/p/rede_g3s1.pt")
         ok &= diz("retomada refaz só o que falta, com o mesmo resultado", all(torch.equal(a[k], b[k]) for k in a), "pesos idênticos")
         for p in ("eegnet", "cumulativo"):
-            fc.pontuar(f"{tmp}/s", f"{tmp}/p", f"{tmp}/r_{p}", p)
+            fc.pontuar(f"{tmp}/s", f"{tmp}/p", f"{tmp}/r_{p}", p, f"{tmp}/ordem.csv")
+        with open(f"{tmp}/r_eegnet/numeros.txt", encoding="utf-8") as f:
+            txt = f.read()
+        ok &= diz("descritivo por numeração", "em [3]" in txt and "igual à data:" in txt and "], 7 pessoas" in txt and "], 4 pessoas" in txt and " p " not in txt.split("numeração igual")[1].split("\n")[0],
+                  "8 pessoas em ordem (7 com dia 3 válido) e 4 fora; sem p")
         T = pd.read_csv(f"{tmp}/r_eegnet/por_pessoa.csv")
         n3 = T[(T.dia == 3) & (T.n_calib == 40) & (T.metodo == "base")]
         ok &= diz("sessão e tentativas inválidas", 7 not in set(n3.sujeito) and len(n3) == 11 and 7 in set(T[T.dia == 2].sujeito) and n3.set_index("sujeito").n_teste[5] == 56,

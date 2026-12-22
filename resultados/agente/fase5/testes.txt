@@ -1,3 +1,8 @@
+[PASSA] dia pela data, não pela numeração: ordem trocada e ordem igual; intervalo em dias
+[PASSA] empate, falta de data e mesma data nas pontas são recusados: quatro casos
+[PASSA] ordem do cabeçalho: igual: segue; trocada: acusa a pessoa; data única ou ilegível: só relata
+[PASSA] erro de ambiente interrompe: [<class 'MemoryError'>, <class 'OSError'>, 'ilegível: ValueError']
+[PASSA] a sessão vai para o dia certo: ses-0 da pessoa 1 gravada como dia 3, com a data do cabeçalho
 [PASSA] rótulos, forma e validade: (15, 7, 1500)
 [PASSA] canal, unidade e instante certos: resíduo de 0.51 uV contra a senoide conhecida de 20 uV (ruído somado: 1 uV)
 [PASSA] canal constante invalida só as tentativas atingidas: inválidas [2, 5]
@@ -10,8 +15,10 @@
 [PASSA] SHA-256 errado: 5 tentativas e para: nada gravado
 [PASSA] futuro do registro não muda recortes passados: registro contínuo trocado a partir de 6,041 s após a pista 7
 [PASSA] arquivo parcial é ignorado: sobra de gravação interrompida na pasta de dados
+[PASSA] sessão ilegível para o programa depois de `sinais`: s02_d2 plantada
 [PASSA] pontuar recusa se faltar previsão: redes ausentes
 [PASSA] retomada refaz só o que falta, com o mesmo resultado: pesos idênticos
+[PASSA] descritivo por numeração: 8 pessoas em ordem (7 com dia 3 válido) e 4 fora; sem p
 [PASSA] sessão e tentativas inválidas: a pessoa sem dia 3 sai do teste principal e fica no dia 2; 56 tentativas pontuadas na sessão com 4 inválidas
 [PASSA] sinal sintético plantado é aprendido: base 100% (sintético, só testa o programa)
 [PASSA] regressão: base igual à da Fase 4a: 54 pessoas, 0 e 40 tentativas, maior diferença 0.0000 ponto
