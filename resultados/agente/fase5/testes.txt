@@ -1,0 +1,30 @@
+[PASSA] rótulos, forma e validade: (15, 7, 1500)
+[PASSA] canal, unidade e instante certos: resíduo de 0.51 uV contra a senoide conhecida de 20 uV (ruído somado: 1 uV)
+[PASSA] canal constante invalida só as tentativas atingidas: inválidas [2, 5]
+[PASSA] mais de 20% de inválidas invalida a sessão: 7 de 15 tentativas inválidas
+[PASSA] sessão inválida: sem canal: sem os canais ['CP3']
+[PASSA] sessão inválida: curto: registro mais curto que o último evento
+[PASSA] sessão inválida: ilegivel: ilegível: ValueError
+[PASSA] o bruto é apagado: 6 arquivos na saída
+[PASSA] retomada não refaz: seis sessões puladas
+[PASSA] SHA-256 errado: 5 tentativas e para: nada gravado
+[PASSA] futuro do registro não muda recortes passados: registro contínuo trocado a partir de 6,041 s após a pista 7
+[PASSA] pontuar recusa se faltar previsão: redes ausentes
+[PASSA] retomada refaz só o que falta, com o mesmo resultado: pesos idênticos
+[PASSA] sessão e tentativas inválidas: a pessoa sem dia 3 sai do teste principal e fica no dia 2; 56 tentativas pontuadas na sessão com 4 inválidas
+[PASSA] sinal sintético plantado é aprendido: base 100% (sintético, só testa o programa)
+[PASSA] regressão: base igual à da Fase 4a: 54 pessoas, 0 e 40 tentativas, maior diferença 0.0000 ponto
+[PASSA] regressão: fixo próximo do cache (Fase 1): 65.85 x 65.89
+[PASSA] regressão: previsões das redes da Fase 4b: 0 de 32400 previsões diferem, com ajuste refeito e a mesma divisão de pessoas
+[PASSA] alvo e grupo fora de treino, validação e referência: 54 e 51 pessoas, 36 divisões; alvo posto de propósito acusado em 12 de 12
+[PASSA] futuro do dia de teste não muda previsões passadas: passado mudou em 0 e futuro em 67 de 72 casos; 12 previsões por pessoa: base, fixo e rede, 0 e 40, dias 2 e 3
+[PASSA] controles positivos: R do dia inteiro acusado em 9 e batch norm de treino em 8, de 12
+[PASSA] um dia de teste não usa o outro: trocar o dia 3 não muda o dia 2, e vice-versa
+[PASSA] rótulos dos dias de teste não mudam previsões: dias 2 e 3 invertidos
+[PASSA] dia 1 depois da tentativa 40 não é usado: sinal e rótulos trocados
+[PASSA] rótulos embaralhados, eegnet_0_2: 50.24% [49.61, 50.87], 54 pessoas, 1 semente
+[PASSA] rótulos embaralhados, eegnet_40_2: 50.43% [49.67, 51.18], 54 pessoas, 1 semente
+[PASSA] rótulos embaralhados, fixo_0_2: 51.72% [49.33, 54.11], 54 pessoas, 1 semente
+[PASSA] rótulos embaralhados, base_0_2: 51.15% [48.39, 53.91], 54 pessoas, 1 semente
+[PASSA] rótulos embaralhados, fixo_40_2: 51.31% [49.11, 53.52], 54 pessoas, 1 semente
+[PASSA] rótulos embaralhados, base_40_2: 51.76% [49.27, 54.25], 54 pessoas, 1 semente

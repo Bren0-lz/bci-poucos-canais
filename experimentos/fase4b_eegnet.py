@@ -127,7 +127,7 @@ def passo(rede, opt, X, y, ordem, lote):
 
 def treinar_rede(X, y, Xv, yv, semente, epocas=EPOCAS, paciencia=PACIENCIA):
     torch.manual_seed(semente)
-    rede = EEGNet()
+    rede = EEGNet(X.shape[1])
     opt = torch.optim.Adam(rede.parameters(), lr=TAXA)
     X, y, melhor, hist = ten(X), rot(y), (np.inf, None, 0), []
     for ep in range(1, epocas + 1):
@@ -144,7 +144,7 @@ def treinar_rede(X, y, Xv, yv, semente, epocas=EPOCAS, paciencia=PACIENCIA):
 
 def ajustar(rede, X, y, epocas, semente, observar=None):
     """Cópia da rede ajustada na calibração. observar(rede, época) é chamado nas épocas da grade (só validação)."""
-    nova = EEGNet()
+    nova = EEGNet(X.shape[1])
     nova.load_state_dict(rede.state_dict())
     torch.manual_seed(semente)
     opt, X, y = torch.optim.Adam(nova.parameters(), lr=TAXA_AJUSTE), ten(X), rot(y)
