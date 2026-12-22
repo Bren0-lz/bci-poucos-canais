@@ -104,3 +104,7 @@
 - A base continua CSP+LDA com `cumulativo`. A seleção escolheu 8–12 e 12–16 Hz para as 54 pessoas
 - Problemas e desvios do protocolo: nenhum desvio e nenhuma variante acrescentada. O artigo de referência não pôde ser aberto (rede); os parâmetros vindos de memória estão marcados no protocolo.
 - Próximo passo: auditoria da Fase 4a; depois, Fase 4b (EEGNet + EA). O código da 4b não foi iniciado.
+
+## 2026-12-22 | auditoria da Fase 4a e início da Fase 4b
+- O coordenador aprovou a Fase 4a. Ele refez `base`, `fbcsp` e `fb_sem_selecao` desde o sinal bruto, com código próprio: 0 de 54 pessoas diferem, e as mesmas duas bandas nas 54.
+- A base continua CSP+LDA com `cumulativo`. Fase 4b iniciada; protocolo em `fase4b/protocolo.md`.
