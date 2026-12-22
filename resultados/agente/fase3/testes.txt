@@ -1,0 +1,7 @@
+[PASSA] blocos contíguos, sem vizinhas no treino: treino de [76, 78] tentativas (100) e [30, 31] (40)
+[PASSA] regra dos perfis, p e AUC em casos construídos: um caso por perfil, mais a precedência alternativa
+[PASSA] pessoa-alvo fora das fontes: pessoas 1, 27 e 54
+[PASSA] treino rápido igual a treinar(): filtros e previsões, pessoas 1, 27 e 54, dois dias
+[PASSA] resto do bloco testado não muda a previsão: dados trocados, 18 casos, própria e transf
+[PASSA] rótulos do bloco testado não mudam a previsão: 18 casos
+[PASSA] controle positivo: rótulos do treino mudam a previsão: 18 de 18 casos

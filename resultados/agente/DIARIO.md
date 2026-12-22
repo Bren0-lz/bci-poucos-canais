@@ -74,3 +74,18 @@
 ## 2026-12-22 | auditoria da Fase 2 e início da Fase 3
 - O coordenador aprovou a Fase 2 e o adendo. Ele reimplementou `ts_lr` e `mdm` de forma independente, com média de Karcher própria: 0 de 54 pessoas diferem.
 - A base continua CSP+LDA com `cumulativo`. Fase 3 iniciada; protocolo em `fase3/protocolo.md`.
+
+## 2026-12-22 | Fase 3 | perfis das gravações perto do acaso
+- Commit do protocolo / commit do código: `76d2737` / `2d41046`
+- Comando: `python experimentos/fase3_perfis.py rodar <CACHE> <PASTA_NOVA>` e depois `relatar`
+- Dados: Lee2019 (cache), 54 pessoas, 8 canais (20 na comparação), 1.000 permutações por pessoa
+- Resultado, 22 com até 58% em `fixo`: 10 recuperadas por outro método, 0 falha entre dias, 3 sem sinal detectado, 9 indefinidas. Com a precedência inversa: 5, 5, 3 e 9
+- Resultado, 15 com `cumulativo`: 5, 0, 3 e 7; as 5 recuperações são o esperado só por ruído (4,8 [2; 8])
+- 8 das 22 saem da faixa com `cumulativo` (esperado por ruído: 3,6 [1; 7])
+- Custo de mudar de dia: +1,04 [−0,23; +2,30]. 20 menos 8 canais, entre dias: +2,30 [+0,95; +3,64] (exploratório)
+- Indicador `sep40`: Spearman +0,72 [+0,52; +0,84]; sensibilidade 80%, especificidade 67%: informativo, mas insuficiente
+- Rótulo: nenhum (fase descritiva)
+- Problemas e desvios do protocolo:
+  - Detalhe não previsto, corrigido no código antes da execução completa: na troca ao acaso de 8 x 20 canais, no recorte A, a troca inclui também o `fixo` de cada montagem, porque é ele que faz a seleção.
+  - Consulta extra depois dos resultados: quais gravações do A tinham sinal nos dois dias, lida em `por_pessoa.csv`.
+- Próximo passo: auditoria da Fase 3; depois, Fase 4a (sinal bruto).

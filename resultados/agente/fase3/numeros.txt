@@ -1,0 +1,90 @@
+Fase 3 | 54 pessoas | 1000 permutações | conferência com as Fases 1 e 2 (9 medidas): maior diferença 0.000000 pontos
+Acerto médio sob permutação (%): propria_1 48.91, transf_1 51.59, propria_2 48.83, transf_2 51.65, fixo 50.96, cumulativo 51.30, ts_lr 51.24, mdm 51.36, rpa_sem_rot 51.22, rpa_ts_lr 51.43
+
+1. ACERTO DENTRO DA SESSÃO (blocos), média % | grupos: 54, recorte A = 22, recorte B = 15
+  propria_1      54: 67.6 [63.6, 71.6] >=70: 22 <=58: 18 | A: 57.8, >=59 em 11 | B: 56.2, >=59 em 6
+  transf_1       54: 69.3 [65.4, 73.1] >=70: 24 <=58: 13 | A: 59.9, >=59 em 12 | B: 59.4, >=59 em 7
+  propria_2      54: 69.1 [64.9, 73.2] >=70: 24 <=58: 14 | A: 58.5, >=59 em 11 | B: 53.4, >=59 em 5
+  transf_2       54: 69.6 [65.9, 73.3] >=70: 25 <=58: 11 | A: 59.1, >=59 em 14 | B: 55.9, >=59 em 6
+  propria_1_20c  54: 69.1 [64.6, 73.7] >=70: 23 <=58: 18 | A: 58.5, >=59 em 9 | B: 55.9, >=59 em 5
+  transf_1_20c   54: 71.8 [67.9, 75.7] >=70: 31 <=58: 12 | A: 62.1, >=59 em 13 | B: 60.9, >=59 em 10
+  propria_2_20c  54: 71.0 [66.9, 75.0] >=70: 26 <=58: 12 | A: 61.0, >=59 em 13 | B: 56.1, >=59 em 5
+  transf_2_20c   54: 72.4 [68.4, 76.3] >=70: 31 <=58: 12 | A: 60.5, >=59 em 12 | B: 56.0, >=59 em 4
+  pessoas com p < 0,05 / p >= 0,20 | dia1: 54 38/7, A 10/7, B 6/4 | dia2: 54 37/6, A 9/6, B 2/6 | dia1_propria: 54 34/8, A 10/8, B 5/5 | dia2_propria: 54 36/10, A 10/9, B 3/9 | dia1_transf: 54 41/7, A 11/6, B 6/4 | dia2_transf: 54 40/9, A 12/7, B 4/7
+  acerto mínimo para p < 0,05: mediana 62 (de 56 a 66); para p < 0,20: mediana 58
+  se um método tem acerto verdadeiro 60% nos dois dias: detecta em um dia 38%, nos dois 15%; cai em 'sem sinal detectado' 9% (binomial, um método, dias independentes)
+  se um método tem acerto verdadeiro 65% nos dois dias: detecta em um dia 77%, nos dois 59%; cai em 'sem sinal detectado' 0% (binomial, um método, dias independentes)
+  se um método tem acerto verdadeiro 70% nos dois dias: detecta em um dia 97%, nos dois 93%; cai em 'sem sinal detectado' 0% (binomial, um método, dias independentes)
+
+2. PERFIS
+  RECORTE A (22 pessoas em até 58%)      observado | sob a nula: média das 54 [P2,5; P97,5] | esperado em 22 se nenhuma tivesse sinal
+    acerta no dia 2                 32 |   2.8 [0, 6]
+    recuperada por outro método     10 |   1.2 [0, 4] | 0.5
+    falha entre dias                 0 |   0.0 [0, 1] | 0.0
+    sem sinal detectado              3 |  36.2 [30, 43] | 15.6
+    indefinido                       9 |  13.7 [8, 20] | 5.9
+    indefinido, subtipos: {'limítrofe': 5, 'sinal só no dia 1': 4}
+    recuperada por outro método: pessoas [2, 4, 10, 15, 17, 22, 40, 42, 51, 53]
+    falha entre dias: pessoas []
+    sem sinal detectado: pessoas [11, 35, 50]
+    indefinido: pessoas [7, 13, 24, 26, 27, 30, 34, 38, 48]
+    sensibilidade (recuperada, entre dias, sem sinal, indefinido): entre dias antes [5, 5, 3, 9]; só propria [10, 1, 4, 7]; só transf [10, 1, 2, 9]
+    cruzamento p_M | p_dia1 | p_dia2: <0,05 | 0,05-0,20 | <0,05: 1; <0,05 | <0,05 | 0,05-0,20: 1; <0,05 | <0,05 | <0,05: 5; <0,05 | >=0,20 | <0,05: 3; >=0,05 | 0,05-0,20 | 0,05-0,20: 2; >=0,05 | 0,05-0,20 | >=0,20: 2; >=0,05 | <0,05 | 0,05-0,20: 3; >=0,05 | <0,05 | >=0,20: 1; >=0,05 | >=0,20 | 0,05-0,20: 1; >=0,05 | >=0,20 | >=0,20: 3
+  RECORTE B (15 pessoas em até 58%)      observado | sob a nula: média das 54 [P2,5; P97,5] | esperado em 15 se nenhuma tivesse sinal
+    acerta no dia 2                 39 |   3.3 [1, 7]
+    recuperada por outro método      5 |   1.0 [0, 4] | 0.3
+    falha entre dias                 0 |   0.0 [0, 1] | 0.0
+    sem sinal detectado              3 |  36.2 [30, 43] | 10.7
+    indefinido                       7 |  13.4 [7, 20] | 4.0
+    indefinido, subtipos: {'sinal só no dia 1': 4, 'limítrofe': 3}
+    recuperada por outro método: pessoas [22, 25, 42, 48, 51]
+    falha entre dias: pessoas []
+    sem sinal detectado: pessoas [11, 35, 50]
+    indefinido: pessoas [13, 24, 26, 27, 30, 34, 38]
+    sensibilidade (recuperada, entre dias, sem sinal, indefinido): entre dias antes [4, 1, 3, 7]; só propria [5, 1, 4, 5]; só transf [5, 1, 2, 7]
+    cruzamento p_M | p_dia1 | p_dia2: <0,05 | 0,05-0,20 | 0,05-0,20: 2; <0,05 | <0,05 | 0,05-0,20: 1; <0,05 | <0,05 | <0,05: 1; <0,05 | >=0,20 | <0,05: 1; >=0,05 | 0,05-0,20 | 0,05-0,20: 1; >=0,05 | 0,05-0,20 | >=0,20: 2; >=0,05 | <0,05 | 0,05-0,20: 3; >=0,05 | <0,05 | >=0,20: 1; >=0,05 | >=0,20 | >=0,20: 3
+  das 22 do A, 8 passam de 58% com cumulativo: [2, 4, 7, 10, 15, 17, 40, 53]; continuam [11, 13, 22, 24, 26, 27, 30, 34, 35, 38, 42, 48, 50, 51]; entram na faixa [25]
+  nas 8 que saíram: fixo 54.9 -> cumulativo 63.4; p_M(A) < 0,05 em 7
+  recorte A, cumulativo sozinho com p < 0,05: 8 de 22: [2, 4, 7, 10, 15, 17, 40, 53]
+
+3. RUÍDO
+  A: em até 58% observado 22, esperado com habilidade igual 17.2 [14, 21] | recuperadas (p<0,05) observado 10, esperado 4.5 [1, 8] | algum método acima de 58%: observado 14, esperado 7.9 [4, 12]
+  B: em até 58% observado 15, esperado com habilidade igual 16.6 [13, 20] | recuperadas (p<0,05) observado 5, esperado 4.8 [2, 8] | algum método acima de 58%: observado 7, esperado 7.9 [4, 12]
+  A, só cumulativo: em até 58% observado 22, esperado com habilidade igual 17.8 [15, 21] | recuperadas (p<0,05) observado 8, esperado 4.4 [1, 8] | algum método acima de 58%: observado 8, esperado 3.6 [1, 7]
+  regressão à média, recorte A: beta(6.8, 3.4); das 22, 6.5 passariam de 58% em um novo teste igual; média esperada 54.4 (observada 53.1)
+  regressão à média, recorte B: beta(6.3, 2.8); das 15, 3.8 passariam de 58% em um novo teste igual; média esperada 53.3 (observada 51.9)
+
+4. CUSTO DE MUDAR DE DIA (8 canais): transf dentro do dia 2 menos cumulativo com 80 tentativas do dia 1
+  54  (n=54) 69.59 x 68.56: +1.04 [-0.23, +2.30] p 0.2688 melhoram 26 pioram 23
+  A   (n=22) 59.09 x 56.23: +2.86 [+0.50, +5.23] p 0.0366 melhoram 13 pioram 8
+  B   (n=15) 55.93 x 52.60: +3.33 [+0.09, +6.58] p 0.0777 melhoram 10 pioram 5
+
+5. 20 menos 8 canais
+  entre_cumulativo  54  68.3 -> 70.6: +2.30 [+0.95, +3.64] p 0.0009 melhoram 35 pioram 14
+  entre_cumulativo  A   55.9 -> 58.4: +2.50 [-0.04, +5.04] p 0.0369 melhoram 16 pioram 6
+  entre_cumulativo  B   51.9 -> 54.9: +2.93 [+0.51, +5.36] p 0.0297 melhoram 11 pioram 4
+  propria_1         54  67.6 -> 69.1: +1.54 [-0.08, +3.16] p 0.0801 melhoram 32 pioram 18
+  propria_1         A   57.8 -> 58.5: +0.68 [-2.57, +3.94] p 0.7778 melhoram 10 pioram 9
+  propria_1         B   56.2 -> 55.9: -0.33 [-3.80, +3.13] p 0.7832 melhoram 5 pioram 7
+  transf_1          54  69.3 -> 71.8: +2.54 [+1.42, +3.65] p 0.0001 melhoram 35 pioram 10
+  transf_1          A   59.9 -> 62.1: +2.23 [+0.30, +4.16] p 0.0260 melhoram 13 pioram 7
+  transf_1          B   59.4 -> 60.9: +1.47 [-0.81, +3.74] p 0.1865 melhoram 9 pioram 5
+  propria_2         54  69.1 -> 71.0: +1.93 [+0.51, +3.34] p 0.0079 melhoram 33 pioram 17
+  propria_2         A   58.5 -> 61.0: +2.55 [-0.21, +5.30] p 0.0509 melhoram 15 pioram 6
+  propria_2         B   53.4 -> 56.1: +2.73 [+0.09, +5.38] p 0.0599 melhoram 11 pioram 4
+  transf_2          54  69.6 -> 72.4: +2.76 [+1.61, +3.91] p 0.0000 melhoram 38 pioram 10
+  transf_2          A   59.1 -> 60.5: +1.41 [-0.58, +3.40] p 0.1199 melhoram 13 pioram 6
+  transf_2          B   55.9 -> 56.0: +0.07 [-2.13, +2.27] p 0.7522 melhoram 7 pioram 5
+  recorte A: passam de 58% com 20 canais 10 de 22: [2, 4, 7, 10, 17, 26, 30, 40, 42, 53] | sem diferença real: ganho esperado +0.3 [-1.4, +2.0], passariam 8.6 [6, 12] de 20.9
+  recorte B: passam de 58% com 20 canais 4 de 15: [25, 26, 30, 42] | sem diferença real: ganho esperado +0.8 [-1.2, +2.9], passariam 2.8 [0, 5] de 13.9
+
+6. INDICADORES DA CALIBRAÇÃO x acerto no dia 2 (cumulativo, 8 canais)
+  sep40   Spearman +0.72 [+0.52, +0.84] p 0.0000 | AUC 0.82 [0.68, 0.93] | limiar fora da pessoa: sensibilidade 12/15 = 80% [55, 93], especificidade 26/39 = 67% [51, 79]
+  vc40    Spearman +0.74 [+0.55, +0.85] p 0.0000 | AUC 0.86 [0.74, 0.95] | limiar fora da pessoa: sensibilidade 12/15 = 80% [55, 93], especificidade 26/39 = 67% [51, 79]
+  sep100  Spearman +0.74 [+0.57, +0.86] p 0.0000 | AUC 0.83 [0.70, 0.93] | limiar fora da pessoa: sensibilidade 9/15 = 60% [36, 80], especificidade 23/39 = 59% [43, 73]
+
+7. PESO NA MÉDIA (8 canais, cumulativo, 40 tentativas)
+  acerta no dia 2                n=39 cumulativo 74.6 | transf dentro do dia 2 74.8
+  recuperada por outro método    n= 5 cumulativo 54.8 | transf dentro do dia 2 60.6
+  sem sinal detectado            n= 3 cumulativo 49.3 | transf dentro do dia 2 51.0
+  indefinido                     n= 7 cumulativo 51.0 | transf dentro do dia 2 54.7
