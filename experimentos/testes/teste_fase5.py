@@ -179,7 +179,10 @@ def teste_ponta_a_ponta():
                 if (s, d) == (5, 3):
                     v[:4] = False
                 fd.gravar(f"{tmp}/d/s{s:02d}_d{d}.npz", ep, y, v, "motivo de teste" if (s, d) == (7, 3) else "")
+        with open(f"{tmp}/d/s01_d1.npz.tmp.npz", "wb") as f:   # sobra de uma interrupção: tem de ser ignorada
+            f.write(b"incompleto")
         fc.fazer_sinais(f"{tmp}/d", f"{tmp}/s")
+        ok &= diz("arquivo parcial é ignorado", len(fc.carregar(f"{tmp}/s")) == 12, "sobra de gravação interrompida na pasta de dados")
         fc.bases(f"{tmp}/s", f"{tmp}/p")
         try:
             fc.pontuar(f"{tmp}/s", f"{tmp}/p", f"{tmp}/r", "eegnet")

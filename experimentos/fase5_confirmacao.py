@@ -49,7 +49,7 @@ def preparar(ep, margem):
 def fazer_sinais(dados, pasta):
     os.makedirs(pasta, exist_ok=True)
     ruidosas = 0
-    for a in sorted(glob.glob(f"{dados}/s*_d*.npz")):
+    for a in sorted(glob.glob(f"{dados}/s??_d?.npz")):
         z = np.load(a)
         if str(z["invalida"]):
             print(f"{os.path.basename(a)[:-4]}: sessão inválida ({z['invalida']})")
@@ -67,7 +67,7 @@ def fazer_sinais(dados, pasta):
 def carregar(pasta):
     """{pessoa: {dia: dict(X, C, Cb, y)}}"""
     D = {}
-    for a in sorted(glob.glob(f"{pasta}/s*_d*.npz")):
+    for a in sorted(glob.glob(f"{pasta}/s??_d?.npz")):
         s, d = map(int, re.match(r"s(\d+)_d(\d+)", os.path.basename(a)).groups())
         z = np.load(a)
         D.setdefault(s, {})[d] = {k: z[k] for k in ("X", "C", "Cb", "y")}
@@ -119,7 +119,7 @@ def bases(sinais, pasta):
     pessoas = sorted(carregar(sinais))
     with get_context("spawn").Pool(2) as pool:
         pool.map(_base, [(sinais, pasta, pessoas[i::2]) for i in range(2)])
-    print(len(glob.glob(f"{pasta}/base_s*.npz")), "pessoas com previsões da base")
+    print(len(glob.glob(f"{pasta}/base_s??.npz")), "pessoas com previsões da base")
 
 
 # ------------------------------------------------------------------ EEGNet
@@ -201,7 +201,7 @@ def treinar(sinais, pasta, epocas=fb.EPOCAS):
     os.makedirs(pasta, exist_ok=True)
     with get_context("spawn").Pool(2, maxtasksperchild=1) as pool:
         list(pool.imap_unordered(_rede, [(sinais, pasta, g, s, epocas) for s in SEMENTES for g in range(GRUPOS)]))
-    print(len(glob.glob(f"{pasta}/rede_g*.npz")), "redes prontas")
+    print(len(glob.glob(f"{pasta}/rede_g?s?.npz")), "redes prontas")
 
 
 # ------------------------------------------------------------------ pontuação, de uma vez
@@ -235,10 +235,11 @@ def menor_ganho(dp, n, poder=.8):
 
 
 def pontuar(sinais, pasta, saida, principal):
+    assert not os.path.exists(f"{saida}/numeros.txt"), "já pontuado: o teste roda uma única vez"
     T = acuracias(sinais, pasta)
     os.makedirs(saida, exist_ok=True)
     A = T.groupby(["metodo", "n_calib", "dia", "sujeito"]).acc.mean()
-    ult, dias = T.dia.max(), sorted(T.dia.unique(), reverse=True)
+    ult, dias = int(T.dia.max()), sorted(map(int, T.dia.unique()), reverse=True)
 
     def par(a, b, n, d):
         x, y = A.loc[(a, n, d)].align(A.loc[(b, n, d)], join="inner")
@@ -253,6 +254,7 @@ def pontuar(sinais, pasta, saida, principal):
     c = comum.comparar(x, y)
     nomes = {"base": "base (CSP+LDA cumulativo)", "fixo": "fixo (CSP+LDA)", "eegnet": "eegnet", "eegnet_ens": "eegnet_ens"}
     out = [f"{T.sujeito.nunique()} pessoas | dias de teste {dias} | 7 canais",
+           f"pessoas fora do teste principal (sessão ausente ou inválida): {sorted(set(T.sujeito) - set(x.index)) or 'nenhuma'}",
            f"\n1. TESTE PRINCIPAL: {nomes[a]} x {nomes[b]}, {N_CAL} tentativas do dia 1, dia {ult}, {len(x)} pessoas", f"  {a:<10} {linha(x)}", f"  {b:<10} {linha(y)}",
            f"  diferença {fmt(c)}  TOST±5 {c['p_tost5']:.2g} TOST±2 {c['p_tost2']:.3g}",
            f"  critério (diferença > 0 e p < 0,05): {'SIM' if c['dif'] > 0 and c['p_wilcoxon'] < .05 else 'NÃO'}",

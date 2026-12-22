@@ -88,3 +88,45 @@ Etapas com retomada: `baixar`, `bases`, `treinar` e `pontuar`. As três primeira
 ## Poder
 
 Será calculado, com o desvio das diferenças no Lee2019 com 7 canais, o menor ganho detectável com 51 pessoas e 80% de poder. É informativo e não muda o protocolo.
+
+---
+
+# Congelamento
+
+Preenchido depois dos 7 canais no Lee2019 e **antes** de baixar qualquer EEG da WBCIC-SHU. O texto acima não foi alterado.
+
+## Sete canais no Lee2019 (medido aqui; 54 pessoas, 40 tentativas, dia 2)
+
+| | Acerto [IC95] | 8 canais (Fase 4b) |
+|---|---|---|
+| `eegnet` | 70,65 [66,6; 74,7] | 70,73 |
+| `base` | 68,31 [64,4; 72,2] | 68,24 |
+| `eegnet` − `base` | **+2,34 [+0,77; +3,91]**; p 0,003; 35 melhoram, 16 pioram, 3 iguais | +2,49 |
+
+Tirar o CPz não mudou os resultados na média. Os demais números estão em `lee_7canais/numeros.txt`. As pessoas são as mesmas da Fase 4b: **isto não é uma confirmação**.
+
+## Decisão pela regra de entrada
+
+A diferença média foi maior que zero. **Método a confirmar: `eegnet` x `base`, 7 canais, 40 tentativas do dia 1, teste no dia 3.**
+
+## Poder
+
+O desvio das diferenças foi de 5,75 pontos. Com 51 pessoas e 80% de poder, o menor ganho detectável é de **2,3 pontos** (cálculo para o teste t pareado, próximo do Wilcoxon).
+
+| Ganho verdadeiro | 1,0 | 1,6 | 2,0 | 2,3 | 3,0 |
+|---|---|---|---|---|---|
+| Chance de confirmar | 23% | 50% | 68% | 81% | 95% |
+
+Na replicação do coordenador, com treino refeito, o ganho foi de 2,1 com 40 tentativas (sem ajuste) e 1,6 com zero. Se o ganho verdadeiro for menor que o medido aqui, como é comum depois de uma seleção, o teste pode falhar mesmo com efeito real:
+**"não confirma" não quer dizer "não há efeito"**, e o IC95 será relatado para isso.
+
+## O que está congelado
+
+- Os arquivos listados em `congelamento.sha256`, com código, ambientes e este protocolo. `experimentos/fase5_rodar.sh` confere os SHA-256 e para se algo mudou.
+- Uma só execução: `pontuar` recusa rodar se já houver resultado. Se um erro de programa interromper uma etapa, a correção será registrada no `DIARIO.md` **antes** de pontuar; depois de pontuar, nada é refeito.
+- Previsão de custo: 68 GB baixados em sequência, cerca de 3 GB guardados; treino de 2 a 5 horas em 4 núcleos (estimativa pelo número de tentativas).
+
+```bash
+git clone https://github.com/nemarDatasets/nm000348 <METADADOS> && git -C <METADADOS> checkout d1543c7      # só metadados
+PY=<python com mne> PYT=<python com torch> bash experimentos/fase5_rodar.sh <METADADOS> <PASTA_DE_TRABALHO>
+```

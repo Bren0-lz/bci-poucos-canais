@@ -1,0 +1,28 @@
+54 pessoas | dias de teste [2] | 7 canais
+pessoas fora do teste principal (sessão ausente ou inválida): nenhuma
+
+1. TESTE PRINCIPAL: eegnet x base (CSP+LDA cumulativo), 40 tentativas do dia 1, dia 2, 54 pessoas
+  eegnet     70.65 [66.62, 74.69] med 67.7 >=70 24 <=58 12
+  base       68.31 [64.38, 72.25] med 66.0 >=70 24 <=58 15
+  diferença  +2.34 [+0.77, +3.91] dp  5.75  p 0.0028  melhoram 35 pioram 16 iguais  3  TOST±5 0.00065 TOST±2 0.667
+  critério (diferença > 0 e p < 0,05): SIM
+  menor ganho detectável com 80% de poder e este desvio (5.75): 2.23 pontos com 54 pessoas; 2.30 com 51
+
+2. DESCRITIVO (IC95 e p sem correção; não confirma nada)
+  calib 40 dia 2 fixo       65.80 [62.00, 69.59] med 61.5 >=70 19 <=58 20
+  calib 40 dia 2 base       68.31 [64.38, 72.25] med 66.0 >=70 24 <=58 15
+  calib 40 dia 2 eegnet     70.65 [66.62, 74.69] med 67.7 >=70 24 <=58 12
+  calib 40 dia 2 eegnet_ens 71.02 [66.93, 75.11] med 68.0 >=70 25 <=58 12
+  calib 40 dia 2 eegnet - base:  +2.34 [+0.77, +3.91] dp  5.75  p 0.0028  melhoram 35 pioram 16 iguais  3
+  calib 40 dia 2 base - fixo:  +2.52 [+1.25, +3.79] dp  4.64  p 0.0004  melhoram 35 pioram 14 iguais  5
+  calib 40 dia 2 eegnet_ens - base:  +2.70 [+0.96, +4.45] dp  6.40  p 0.0034  melhoram 32 pioram 16 iguais  6
+  calib  0 dia 2 fixo       66.96 [63.35, 70.57] med 63.0 >=70 17 <=58 16
+  calib  0 dia 2 base       69.44 [65.68, 73.21] med 67.0 >=70 24 <=58 10
+  calib  0 dia 2 eegnet     72.09 [68.32, 75.86] med 71.2 >=70 28 <=58  9
+  calib  0 dia 2 eegnet_ens 72.72 [68.96, 76.49] med 72.0 >=70 30 <=58  9
+  calib  0 dia 2 eegnet - base:  +2.65 [+1.11, +4.18] dp  5.62  p 0.0032  melhoram 35 pioram 19 iguais  0
+  calib  0 dia 2 base - fixo:  +2.48 [+0.90, +4.07] dp  5.80  p 0.0034  melhoram 33 pioram 17 iguais  4
+  calib  0 dia 2 eegnet_ens - base:  +3.28 [+1.76, +4.79] dp  5.55  p 0.0002  melhoram 38 pioram 14 iguais  2
+  semente 0, calib 40, dia 2: 70.50 | contra a base  +2.19 [+0.58, +3.79] dp  5.89  p 0.0064  melhoram 35 pioram 15 iguais  4
+  semente 1, calib 40, dia 2: 70.65 | contra a base  +2.33 [+0.72, +3.94] dp  5.90  p 0.0030  melhoram 32 pioram 18 iguais  4
+  semente 2, calib 40, dia 2: 70.81 | contra a base  +2.50 [+0.66, +4.34] dp  6.75  p 0.0097  melhoram 32 pioram 17 iguais  5

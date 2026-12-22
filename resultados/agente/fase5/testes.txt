@@ -9,6 +9,7 @@
 [PASSA] retomada não refaz: seis sessões puladas
 [PASSA] SHA-256 errado: 5 tentativas e para: nada gravado
 [PASSA] futuro do registro não muda recortes passados: registro contínuo trocado a partir de 6,041 s após a pista 7
+[PASSA] arquivo parcial é ignorado: sobra de gravação interrompida na pasta de dados
 [PASSA] pontuar recusa se faltar previsão: redes ausentes
 [PASSA] retomada refaz só o que falta, com o mesmo resultado: pesos idênticos
 [PASSA] sessão e tentativas inválidas: a pessoa sem dia 3 sai do teste principal e fica no dia 2; 56 tentativas pontuadas na sessão com 4 inválidas

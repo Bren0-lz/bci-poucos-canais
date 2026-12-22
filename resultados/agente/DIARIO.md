@@ -133,3 +133,18 @@
   Números do coordenador, confirmados aqui com `experimentos/testes/diagnostico_banda_fase4b.py`. A rede não acerta com teta nem gama isoladas, o que torna movimento dos olhos ou músculo uma explicação improvável, sem excluí-la.
 - Segundo o coordenador, o Breno pediu para concluir todas as fases planejadas, o que inclui a Fase 5; o congelamento será auditado antes do download.
 - Fase 5a (7 canais no Lee2019 e congelamento) iniciada; protocolo em `fase5/protocolo.md`. Nenhum EEG da base nova foi baixado.
+
+## 2026-12-22 | Fase 5a | 7 canais no Lee2019 e congelamento
+- Commit do protocolo / commit do código: `973a7aa` / `4d0505c`; o congelamento é o commit desta entrada
+- Comando: `fase5_dados.py lee`, depois `fase5_confirmacao.py sinais|bases|treinar|pontuar`
+- Dados: Lee2019, 54 pessoas, 7 canais (sem CPz), 40 e zero tentativas, dia 2
+- Resultado: `eegnet` 70,65% x `base` 68,31%; +2,34 [+0,77; +3,91]; p 0,0028; 35 melhoram, 16 pioram. Rótulo: nenhum (serve à regra de entrada)
+- Regra de entrada: diferença maior que zero, então o método a confirmar é `eegnet` x `base`, dia 3, teste único
+- Poder: com 51 pessoas, 80% para detectar 2,3 pontos; cerca de 50% se o ganho verdadeiro for de 1,6
+- Troca de fonte: o figshare recusou o acesso; a base virá do espelho NEMAR `nm000348` v1.0.6, com SHA-256 conferido
+- Problemas e desvios do protocolo:
+  - O teste de ponta a ponta com dados sintéticos achou um erro de tipo em `pontuar`, corrigido antes de qualquer resultado com 7 canais.
+  - Depois dos 7 canais, o código só ganhou a lista de pessoas fora do teste, a trava contra pontuar duas vezes e o executor `fase5_rodar.sh`. Os testes foram refeitos e passaram.
+  - O ensaio do executor com o Lee2019 achou mais dois erros, corrigidos antes do congelamento: contagem de sessões errada conforme o nome da pasta e leitura de arquivos parciais deixados por uma interrupção. Nenhum afetou os números do Lee2019.
+  - `fase4b_eegnet.py`: a rede passou a aceitar outro número de canais. As previsões da Fase 4b se repetem: 0 de 32.400 diferem.
+- **Nenhum EEG da WBCIC-SHU foi baixado.** Próximo passo: auditoria do congelamento.

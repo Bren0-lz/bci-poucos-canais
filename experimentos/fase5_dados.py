@@ -50,7 +50,7 @@ def lee(bruto, pasta, canais=CANAIS, margem=MARGEM):
             nomes = list(z["canais"])
             ep = recortar(z["x"][[nomes.index(c) for c in canais]].astype(float), z["t"] + 125 - margem, JANELA + 2 * margem)   # 0,5 a 2,5 s
             gravar(f"{pasta}/s{s:02d}_d{d}.npz", ep, z["y"], np.isfinite(ep).all((1, 2)) & (np.ptp(ep, axis=2) > 0).all(1))
-    print(len(glob.glob(f"{pasta}/s*.npz")), "sessões")
+    print(len(glob.glob(f"{pasta}/s??_d?.npz")), "sessões")
 
 
 # ------------------------------------------------------------------ WBCIC-SHU
@@ -129,7 +129,7 @@ def baixar(meta, pasta, processos=2, url=URL, pessoas=range(1, 52), espera=2):
     with get_context("spawn").Pool(processos, maxtasksperchild=4) as pool:
         for _ in pool.imap_unordered(_sessao, tarefas):  # um erro aqui interrompe tudo; o que já foi extraído fica
             pass
-    print(len(glob.glob(f"{pasta}/s*.npz")), "sessões prontas de", len(tarefas))
+    print(len(glob.glob(f"{pasta}/s??_d?.npz")), "sessões prontas de", len(tarefas))
 
 
 if __name__ == "__main__":
