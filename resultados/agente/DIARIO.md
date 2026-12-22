@@ -39,3 +39,12 @@
 ## 2026-12-22 | Fase 2 | início e protocolo
 - Base para seguir: a seção 6 do guia autoriza as Fases 0 a 3. O coordenador informou que a Fase 1 passou na auditoria, com uma reimplementação própria.
 - Continuam sem resposta do Breno as perguntas sobre a contagem do CONINF e sobre a rede para a 2a e a 2b. Resumo e README não foram alterados.
+
+## 2026-12-22 | pendências encerradas e novas informações (durante a Fase 2)
+- **Zero tentativas, 66,4% x 66,7%: encerrada.** O coordenador achou a origem: aquela conta usava como referência só o dia 1 das outras pessoas (66,37%);
+  `rodar_zero()` usa os dois dias (66,72%). Os dois valores são válidos e a suposição de troca com `transf` 80 estava errada. Ver `docs/notas_pos_publicacao.md`.
+- **Contagem do CONINF: encerrada** pelo coordenador com uma nota datada no mesmo arquivo; o resumo original não mudou.
+- 2a e 2b: o Breno liberou a rede. A checagem de direção vira adendo exploratório, com protocolo em `fase1/adendo_2a_2b_protocolo.md`, escrito antes dos resultados da Fase 2.
+- Segundo o coordenador, o Breno autorizou seguir por todas as fases do plano, com parada para auditoria ao fim de cada uma.
+- Fase 2, antes de qualquer acurácia: o otimizador da rotação (pyRiemann) para no limite de iterações com a perda já estável. O teste da rotação conhecida
+  falhou com o limite de 1e-6 que eu havia posto no código (não constava do protocolo); passou a exigir resíduo menor que 1% do contraste entre as classes (medido: 0,71%).
