@@ -156,3 +156,7 @@
 - Correção: dias definidos por `acq_time`, com a Emenda 1 em `fase5/protocolo.md`, a ordem em `fase5/ordem_sessoes.csv` e novas paradas (data divergente, sessão ilegível, erro de memória ou disco).
 - Lee2019 com 7 canais: recortes, sinais e previsões da base idênticos; uma rede refeita do zero, idêntica.
 - **Nenhum EEG da WBCIC-SHU foi baixado.** Próximo passo: conferência do segundo congelamento.
+
+## 2026-12-22 10:25 UTC | Fase 5 | aprovação do Congelamento 2 e início da rodada única
+- O coordenador aprovou o congelamento `c13aaeb` e liberou o download e a rodada única. Ele recalculou a ordem das sessões a partir dos metadados (153 linhas iguais) e conferiu os 13 SHA-256 e o texto do protocolo.
+- Este registro foi enviado antes de baixar qualquer EEG da WBCIC-SHU.
