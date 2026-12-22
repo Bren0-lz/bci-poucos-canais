@@ -1,0 +1,45 @@
+51 pessoas | dias de teste [3, 2] | 7 canais
+pessoas fora do teste principal (sessão ausente ou inválida): [35]
+
+1. TESTE PRINCIPAL: eegnet x base (CSP+LDA cumulativo), 40 tentativas do dia 1, dia 3, 50 pessoas
+  eegnet     73.16 [69.35, 76.96] med 73.4 >=70 31 <=58  9
+  base       59.20 [56.14, 62.26] med 56.0 >=70  7 <=58 31
+  diferença +13.96 [+10.61, +17.30] dp 11.77  p 0.0000  melhoram 42 pioram  8 iguais  0  TOST±5 1 TOST±2 1
+  critério (diferença > 0 e p < 0,05): SIM
+  menor ganho detectável com 80% de poder e este desvio (11.77): 4.76 pontos com 50 pessoas; 4.71 com 51
+
+2. DESCRITIVO (IC95 e p sem correção; não confirma nada)
+  dia 2 = SESSÃO DO MEIO; no mesmo dia da calibração em [12, 16, 51]
+  diferença principal, numeração igual à data: +12.30 [+7.50, +17.11], 25 pessoas
+  diferença principal, numeração diferente da data: +15.61 [+10.70, +20.52], 25 pessoas
+  calib 40 dia 3 fixo       55.54 [53.20, 57.88] med 53.8 >=70  4 <=58 36
+  calib 40 dia 3 base       59.20 [56.14, 62.26] med 56.0 >=70  7 <=58 31
+  calib 40 dia 3 eegnet     73.16 [69.35, 76.96] med 73.4 >=70 31 <=58  9
+  calib 40 dia 3 eegnet_ens 73.54 [69.67, 77.41] med 74.0 >=70 31 <=58  9
+  calib 40 dia 3 eegnet - base: +13.96 [+10.61, +17.30] dp 11.77  p 0.0000  melhoram 42 pioram  8 iguais  0
+  calib 40 dia 3 base - fixo:  +3.66 [+2.01, +5.31] dp  5.81  p 0.0000  melhoram 35 pioram 10 iguais  5
+  calib 40 dia 3 eegnet_ens - base: +14.34 [+10.92, +17.76] dp 12.04  p 0.0000  melhoram 43 pioram  6 iguais  1
+  calib 40 dia 2 fixo       55.00 [53.06, 56.94] med 53.5 >=70  1 <=58 43
+  calib 40 dia 2 base       57.08 [54.46, 59.71] med 55.0 >=70  5 <=58 33
+  calib 40 dia 2 eegnet     73.79 [70.19, 77.39] med 74.8 >=70 32 <=58  6
+  calib 40 dia 2 eegnet_ens 74.50 [70.77, 78.24] med 75.8 >=70 33 <=58  7
+  calib 40 dia 2 eegnet - base: +16.71 [+13.32, +20.10] dp 11.94  p 0.0000  melhoram 45 pioram  5 iguais  0
+  calib 40 dia 2 base - fixo:  +2.08 [+0.65, +3.52] dp  5.04  p 0.0098  melhoram 33 pioram 15 iguais  2
+  calib 40 dia 2 eegnet_ens - base: +17.42 [+13.89, +20.96] dp 12.43  p 0.0000  melhoram 45 pioram  5 iguais  0
+  calib  0 dia 3 fixo       56.06 [53.43, 58.69] med 54.3 >=70  4 <=58 39
+  calib  0 dia 3 base       59.13 [56.21, 62.05] med 56.0 >=70  6 <=58 31
+  calib  0 dia 3 eegnet     73.11 [69.24, 76.98] med 74.2 >=70 31 <=58  9
+  calib  0 dia 3 eegnet_ens 73.53 [69.64, 77.42] med 73.5 >=70 32 <=58  8
+  calib  0 dia 3 eegnet - base: +13.97 [+10.47, +17.48] dp 12.48  p 0.0000  melhoram 43 pioram  8 iguais  0
+  calib  0 dia 3 base - fixo:  +3.07 [+1.67, +4.46] dp  4.96  p 0.0001  melhoram 35 pioram 14 iguais  2
+  calib  0 dia 3 eegnet_ens - base: +14.39 [+10.89, +17.90] dp 12.47  p 0.0000  melhoram 43 pioram  8 iguais  0
+  calib  0 dia 2 fixo       55.77 [53.42, 58.11] med 54.0 >=70  3 <=58 38
+  calib  0 dia 2 base       57.70 [55.07, 60.32] med 56.0 >=70  5 <=58 32
+  calib  0 dia 2 eegnet     73.94 [70.37, 77.52] med 75.0 >=70 32 <=58  7
+  calib  0 dia 2 eegnet_ens 74.49 [70.86, 78.13] med 75.5 >=70 33 <=58  7
+  calib  0 dia 2 eegnet - base: +16.24 [+12.79, +19.70] dp 12.28  p 0.0000  melhoram 45 pioram  6 iguais  0
+  calib  0 dia 2 base - fixo:  +1.93 [+0.85, +3.02] dp  3.86  p 0.0007  melhoram 33 pioram 15 iguais  3
+  calib  0 dia 2 eegnet_ens - base: +16.80 [+13.30, +20.29] dp 12.42  p 0.0000  melhoram 46 pioram  5 iguais  0
+  semente 0, calib 40, dia 3: 73.17 | contra a base +13.97 [+10.60, +17.34] dp 11.85  p 0.0000  melhoram 43 pioram  7 iguais  0
+  semente 1, calib 40, dia 3: 72.87 | contra a base +13.67 [+10.35, +17.00] dp 11.71  p 0.0000  melhoram 42 pioram  8 iguais  0
+  semente 2, calib 40, dia 3: 73.43 | contra a base +14.23 [+10.81, +17.65] dp 12.03  p 0.0000  melhoram 43 pioram  6 iguais  1

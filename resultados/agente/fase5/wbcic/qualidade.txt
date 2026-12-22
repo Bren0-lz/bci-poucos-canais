@@ -1,0 +1,3 @@
+s03_d3: 36 tentativas inválidas de 200
+s35_d1: sessão inválida (120 de 200 tentativas inválidas)
+152 sessões válidas | 0 com canal acima de 100 uV (mediana das tentativas, 4-40 Hz)

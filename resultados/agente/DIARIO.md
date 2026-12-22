@@ -160,3 +160,9 @@
 ## 2026-12-22 10:25 UTC | Fase 5 | aprovação do Congelamento 2 e início da rodada única
 - O coordenador aprovou o congelamento `c13aaeb` e liberou o download e a rodada única. Ele recalculou a ordem das sessões a partir dos metadados (153 linhas iguais) e conferiu os 13 SHA-256 e o texto do protocolo.
 - Este registro foi enviado antes de baixar qualquer EEG da WBCIC-SHU.
+
+## 2026-12-22 13:00 UTC | Fase 5 | rodada única pontuada, EM AUDITORIA
+- Download: 153 arquivos, tamanho e SHA-256 conferidos. Datas dos cabeçalhos: 153 legíveis, nenhuma ordem divergente de `acq_time`.
+- Qualidade: 1 sessão inválida (dia 1 da pessoa 35, canais parados em 120 de 200 tentativas) e 36 tentativas inválidas no dia 3 da pessoa 3. Teste principal com 50 pessoas.
+- Código congelado, sem alteração; `pontuar` executado uma vez. Números em `fase5/wbcic/numeros.txt`: diferença principal de +13,96 pontos [+10,61; +17,30].
+- **O ganho passa de 8 pontos: pela seção 6 do guia, é tratado como suspeita de vazamento até ser auditado.** Nenhuma conclusão antes disso. Nada do resultado será refeito; a auditoria é acrescentada à parte.
