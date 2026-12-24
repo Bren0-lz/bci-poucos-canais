@@ -295,3 +295,9 @@
 - **Leitura rebaixada por mim depois do resultado:** no T2, o controle era fraco. A parte de trás da cabeça, sozinha, acerta 63 a 64% (`fase8/diagnostico.txt`). No T3, a janela antes da pista acerta mais (55,1%) que a da imagética.
 - Conferência independente: 0 diferenças com a mesma regra para a primeira tentativa. Na primeira versão, 5 pacientes diferiam em 1 acerto; a causa são 2 tentativas a menos de 4 s do início do registro, caso que o protocolo não previa. O script de conferência foi alterado depois do congelamento; a pontuação, não.
 - Falha de desenho a não repetir: juntar canais dos olhos e da parte de trás da cabeça em um só controle.
+
+## 2026-12-24 20:03 UTC | Fase 8 | testes extras para a escrita e literatura
+- Exploratório (`fase8/diagnostico_ordem.txt`): Holm para as quatro janelas antes da pista mantém só o Liu2024; janela de −4 a −2 s dá 57,9%; cópias reais quase não mudam o acerto.
+- **Correção de leitura:** eu tinha chamado a auditoria de "resultado mais original". A parte da pista visual já está em Trocellier et al. (2026), e a de tentativas copiadas, em Amini et al. (2026, pré-print). Relatório ajustado.
+- Rótulos dos pacientes 20 e 43 do Liu2024: a versão usada (1.0.6 do espelho) já traz a correção.
+- Ambiente: `arxiv.org` liberado, com autorização do Breno.

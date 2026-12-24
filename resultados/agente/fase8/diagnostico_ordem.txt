@@ -1,0 +1,21 @@
+DIAGNÓSTICO EXPLORATÓRIO, posterior ao resultado. Código: experimentos/testes/diagnostico_ordem_fase8.py
+
+1. Antes da pista (treino e teste na mesma janela), Holm para 4
+   Liu2025, ordem sorteada: n 26; 49.53 [47.18; 51.88]; p 0.7; Holm 1; acima de 50% em 9, abaixo em 13
+   Liu2024: n 47; 55.05 [53.13; 56.96]; p 1e-05; Holm 4.2e-05; acima de 50% em 36, abaixo em 11
+   HEFMI saudáveis: n 17; 53.73 [50.44; 57.01]; p 0.024; Holm 0.073; acima de 50% em 11, abaixo em 4
+   HEFMI pacientes: n 19; 50.00 [46.02; 53.98]; p 0.94; Holm 1; acima de 50% em 8, abaixo em 9
+   Liu2024, janela de -4,0 a -2,0 s: 57.94 [55.60; 60.28]; p 3.9e-07; tentativas usadas 1833
+2. Treino na imagética, teste antes da pista: abaixo de 50% = parece o lado anterior; acima = parece o próximo
+   Liu2024: 51.06 [49.12; 53.00]; p 0.29
+   HEFMI saudáveis: 52.35 [47.90; 56.81]; p 0.27
+   HEFMI pacientes: 51.58 [48.31; 54.85]; p 0.27
+3. Pessoas repetidas: acerto de cada uma sem e com a cópia no treino
+   Liu2025: média sem cópias 66.28 (n 26), com cópias 65.56 (n 27); 23: 50.0 -> 51.7 (cópia 24: 51.7)
+   Liu2024: média sem cópias 52.55 (n 47), com cópias 51.50 (n 50); 4: 45.0 -> 45.0 (cópia 5: 45.0); 11: 52.5 -> 50.0 (cópia 15: 50.0); 47: 55.0 -> 50.0 (cópia 49: 45.0)
+4. Trocas de classe entre tentativas seguidas (100% = sempre alterna; cerca de 50% = sorteio)
+   Liu2025: 50.1%
+   Liu2024: 100.0%
+   HEFMI-ICH: 100.0%
+   WBCIC-SHU: 51.1%
+   Lee2019: 56.8%

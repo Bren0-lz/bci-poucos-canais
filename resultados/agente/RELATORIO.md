@@ -121,7 +121,7 @@ O teste que comparava a área motora com o controle visual passou, mas um diagn�
 **O achado mais forte é sobre as próprias bases.** Junto com a Fase 5, a pesquisa encontrou três armadilhas que podem fazer um decodificador parecer melhor do que é:
 
 1. **A pista visual**, quando a tela é diferente para cada classe (WBCIC-SHU; possível também no Liu2025).
-2. **A ordem fixa**, quando os lados sempre alternam (Liu2024 e HEFMI-ICH).
+2. **A ordem fixa**, quando os lados sempre alternam. O efeito é claro no Liu2024; no HEFMI-ICH, que tem a mesma ordem, não ficou demonstrado.
 3. **Pessoas repetidas** com números diferentes. No Liu2025, os pacientes 23 e 24 são a mesma gravação; no Liu2024, há três pares.
 
 Detalhes em [`fase8/resumo.md`](fase8/resumo.md).
@@ -174,7 +174,7 @@ No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se dis
    - O rastreador não distingue olhar de querer, e o EEG poderia ajudar a confirmar. Mas a resposta do SSVEP é involuntária: mostra que a pessoa continua olhando, não que ela quer acionar. É preciso comparar com uma simples espera do mesmo tempo **[suposição, não medido aqui]**.
 6. **EEGNet só em outra base nova**, com janela longe da pista e registro dos olhos declarados antes.
 
-7. **Publicar a auditoria das bases.** É o resultado mais original, não depende de experimento novo e protege outros grupos do mesmo erro. Antes, uma revisão completa da literatura precisa confirmar o que já foi dito.
+7. **Publicar a auditoria das bases.** Não depende de experimento novo e protege outros grupos do mesmo erro. **A pista visual já foi descrita** em redes profundas por [Trocellier et al., 2026](https://doi.org/10.3389/fnrgo.2026.1804143), e a repetição de tentativas, por [Amini et al., 2026](https://arxiv.org/abs/2612.07565), pré-print. O que este projeto acrescenta: pista em vídeo, ordem fixa e pessoas repetidas.
 
 Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as três bases de pacientes já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
 

@@ -45,11 +45,21 @@ Nas duas bases de esquerda x direita, os lados **sempre alternam**. O teste com 
 
 Acertar o lado antes de ele ser pedido indica que a pessoa já sabia o que vinha, ou que restava sinal da tentativa anterior. Onde a ordem é sorteada, isso não acontece. **Resultados publicados com essas duas bases precisam desse controle.**
 
+### Adendo de 24/12/2026: três testes a mais sobre a ordem (exploratório)
+
+Números em `diagnostico_ordem.txt`.
+
+- **Corrigindo para as quatro bases (Holm), só o Liu2024 se mantém** (p < 0,001). O dos saudáveis do HEFMI-ICH deixa de ser significativo (p = 0,07). A frase acima sobre as "duas bases" vale com firmeza só para o Liu2024.
+- **Não é o fim da tentativa anterior.** A janela usada pegava 0,25 s da imagética anterior. Sem esse trecho, de −4 a −2 s, o acerto no Liu2024 sobe para 57,9% [55,6; 60,3].
+- **Não é o mesmo padrão da imagética.** O classificador treinado durante a tarefa fica em 51,1% [49,1; 53,0] antes da pista. Não sei se o sinal é preparo, resto da tentativa anterior ou movimento dos olhos.
+
 ## Pacientes repetidos
 
 - **Liu2025: os pacientes 23 e 24 são a mesma gravação**, bit a bit, nas quatro partes da primeira avaliação, com os mesmos eventos. Os arquivos já são idênticos no depósito que o espelho copiou. Não achei aviso sobre isso. Usei 26 pacientes.
 - **Liu2024:** confirmei as três cópias já avisadas pelo espelho: 5 = 4, 15 = 11 e 49 = 47.
 - Em dados sintéticos sem nenhum sinal, deixar uma cópia da pessoa no treino elevou o acerto de 51% para 57%.
+
+- **Nos dados reais, a cópia quase não mudou o acerto** deste classificador: o paciente 23 vai de 50,0% para 51,7% com o 24 no treino, e nenhuma das três pessoas do Liu2024 melhora. Com redes profundas, não testei.
 
 Não sei a causa das repetições e não atribuo intenção a ninguém.
 
