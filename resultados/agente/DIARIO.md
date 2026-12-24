@@ -236,3 +236,9 @@
 - Sugestão: SSVEP do Lee2019, com as mesmas 54 pessoas da imagética. Limitação principal: a base não tem a pessoa em repouso com as luzes piscando à vista.
 - Achado: na Kalunga2016, o repouso vem em bloco no começo em 23 de 30 gravações, e as sessões ficam a minutos umas das outras, ao contrário do que diz a descrição.
 - Próximo passo: decisão do Breno.
+
+## 2026-12-24 01:43 UTC | Fase 7 | proposta, versão 2
+- O Breno definiu o uso: controlar um aparelho. O caminho principal passa a ser só SSVEP, com uma luz por comando; o híbrido vira secundário.
+- A Kalunga2016 entra como teste obrigatório do olhar parado, só com métodos sem treino na pessoa, por causa do repouso em bloco.
+- Corrigido: a versão 1 superestimava o tempo útil de decisão (contava a tentativa inteira).
+- Nada foi executado. Próximo passo: aprovação do Breno.

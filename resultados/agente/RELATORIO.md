@@ -124,7 +124,7 @@ No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se dis
 
 1. **Adotar CSP+LDA com alinhamento atualizado como base.** É simples, treina em menos de 1 segundo, e o ganho apareceu nas cinco bases.
 2. **Não usar imagética motora sozinha como comando contínuo.** Com 8 canais e este método, ela só faz sentido quando o sistema já sabe que a pessoa vai comandar.
-3. **Testar um "liga e desliga" separado**, com outro tipo de sinal, como SSVEP ou P300, e a mesma métrica de comandos falsos por minuto. **[suposição]** de que funcione melhor: nada disso foi medido aqui. O protocolo sugerido está em [`fase7/proposta.md`](fase7/proposta.md) e **não foi executado**.
+3. **Para controlar um aparelho, testar SSVEP com uma luz por comando**, com a mesma métrica de comandos falsos por minuto. **[suposição]** de que funcione melhor: nada disso foi medido aqui. O protocolo sugerido está em [`fase7/proposta.md`](fase7/proposta.md) e **não foi executado**.
 4. **Só depois voltar à EEGNet**, em outra base nova, com janela longe da pista e registro dos olhos declarados antes.
 
 Lee2019, WBCIC-SHU e Zhou2020 já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
@@ -148,4 +148,4 @@ Lee2019, WBCIC-SHU e Zhou2020 já foram usadas e não servem mais para confirmar
 | 4a, 4b | Várias faixas? Rede neural? | [fase4a](fase4a/resumo.md), [fase4b](fase4b/resumo.md) |
 | 5 | O ganho se confirma em base nova? | [fase5](fase5/resumo.md) |
 | 6 | O sistema consegue ficar parado? | [fase6](fase6/resumo.md), [protocolo](fase6/protocolo.md) |
-| 7 | Um interruptor visual resolve? | [proposta](fase7/proposta.md), não executada |
+| 7 | O controle por SSVEP sabe ficar parado? | [proposta](fase7/proposta.md), não executada |
