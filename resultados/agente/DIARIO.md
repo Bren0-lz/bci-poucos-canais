@@ -217,3 +217,9 @@
 - **Regra de parada: segue, no limite.** Repouso x mão acima do acaso em 11 de 20 pessoas (mínimo: 11). AUC média: EEG 0,657; olhos 0,604. Os olhos sozinhos também informam, o que vai limitar a conclusão.
 - Rótulos embaralhados: AUC 0,486 (EEG) e 0,494 (olhos). Testes: 22 de 22.
 - Congelados 9 arquivos em `fase6/congelamento.sha256`. **Nenhum EEG dos dias 2 a 7 foi baixado.** Próximo passo: baixar, rodar e pontuar uma única vez.
+
+## 2026-12-24 01:27 UTC | Fase 6 | rodada única pontuada
+- Congelamento `423e202` enviado antes do download dos dias 2 a 7. 833 gravações com tamanho e SHA-256 conferidos; 9 arquivos congelados sem alteração; `relatar` executado uma vez.
+- 20 pessoas, 119 dias de teste válidos. `repouso_confirma` x `limiar_confirma`: 21,5 x 26,3 falsos/min, −4,82 [−7,72; −1,91], p 0,002; corretos 46,9% x 50,7%.
+- **Critério: não atendido.** (a) sim; (b) até 1 falso/min: não; (c) ao menos 50% de corretos: não.
+- Em andamento: conferência das decisões por código separado.

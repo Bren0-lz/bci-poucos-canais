@@ -1,0 +1,60 @@
+pessoas no teste principal: 20; dias válidos por pessoa: {1: 6, 2: 6, 3: 6, 4: 6, 5: 6, 6: 6, 7: 6, 8: 6, 9: 6, 10: 6, 11: 6, 12: 6, 13: 6, 14: 6, 15: 6, 16: 6, 17: 6, 18: 6, 19: 6, 20: 5}
+
+TESTE PRINCIPAL, falsos/min: repouso_confirma - limiar_confirma
+  21.53 [19.15; 23.90] x 26.34 [24.32; 28.36]; diferença -4.82 [-7.72; -1.91]; Wilcoxon p 0.002225; menos falsos em 17, mais em 2, iguais 1
+  corretos: 46.94 [42.65; 51.23] x 50.68 [46.90; 54.45]; diferença -3.73 [-5.64; -1.83]
+  (a) reduz com p < 0,05: True; (b) até 1 falso/min: False; (c) ao menos 50% corretos: False
+  SUCESSO (os três): False
+  pessoas com até 1 falso/min e ao menos 50% corretos: 0
+
+TODAS AS VARIANTES (média das pessoas [IC95])
+  atraso     direto            falsos/min 60.00 [60.00; 60.00]; corretos 55.75 [52.85; 58.65]; trocados 44.2; perdidos 0.0; tempo 4.00 s
+  atraso     limiar            falsos/min 55.87 [51.83; 59.91]; corretos 52.43 [48.80; 56.06]; trocados 41.2; perdidos 6.4; tempo 4.00 s
+  atraso     limiar_confirma   falsos/min 42.40 [40.22; 44.59]; corretos 41.02 [37.94; 44.10]; trocados 30.8; perdidos 28.2; tempo 5.00 s
+  atraso     repouso_confirma  falsos/min 33.33 [29.54; 37.13]; corretos 36.82 [32.95; 40.68]; trocados 27.1; perdidos 36.1; tempo 5.00 s
+  intervalo  direto            falsos/min 60.00 [60.00; 60.00]
+  intervalo  limiar            falsos/min 46.61 [41.45; 51.77]
+  intervalo  limiar_confirma   falsos/min 26.86 [25.18; 28.54]
+  intervalo  repouso_confirma  falsos/min 22.21 [19.72; 24.71]
+  principal  acaso             falsos/min 23.65 [22.04; 25.27]; corretos 39.41 [36.72; 42.09]; trocados 39.4; perdidos 21.2; tempo nan s
+  principal  direto            falsos/min 60.00 [60.00; 60.00]; corretos 57.76 [54.95; 60.56]; trocados 42.2; perdidos 0.0; tempo 3.00 s
+  principal  limiar            falsos/min 45.73 [40.14; 51.31]; corretos 54.02 [50.00; 58.04]; trocados 39.9; perdidos 6.1; tempo 3.01 s
+  principal  limiar_confirma   falsos/min 26.34 [24.32; 28.36]; corretos 50.68 [46.90; 54.45]; trocados 38.2; perdidos 11.2; tempo 4.00 s
+  principal  repouso_confirma  falsos/min 21.53 [19.15; 23.90]; corretos 46.94 [42.65; 51.23]; trocados 35.4; perdidos 17.6; tempo 4.00 s
+  sem_olhos  direto            falsos/min 60.00 [60.00; 60.00]; corretos 57.42 [54.41; 60.43]; trocados 42.6; perdidos 0.0; tempo 3.00 s
+  sem_olhos  limiar            falsos/min 46.88 [40.89; 52.86]; corretos 53.85 [49.70; 58.00]; trocados 39.5; perdidos 6.7; tempo 3.03 s
+  sem_olhos  limiar_confirma   falsos/min 26.38 [24.28; 28.49]; corretos 50.86 [46.89; 54.82]; trocados 38.2; perdidos 10.9; tempo 4.00 s
+  sem_olhos  repouso_confirma  falsos/min 21.56 [19.40; 23.72]; corretos 47.03 [42.47; 51.60]; trocados 35.5; perdidos 17.5; tempo 4.00 s
+  so_olhos   direto            falsos/min 60.00 [60.00; 60.00]; corretos 52.28 [50.03; 54.52]; trocados 47.7; perdidos 0.0; tempo 3.00 s
+  so_olhos   limiar            falsos/min 50.40 [45.94; 54.86]; corretos 50.79 [48.33; 53.25]; trocados 46.3; perdidos 2.9; tempo 3.00 s
+  so_olhos   limiar_confirma   falsos/min 28.09 [27.93; 28.26]; corretos 48.54 [46.98; 50.10]; trocados 44.9; perdidos 6.5; tempo 4.00 s
+  so_olhos   repouso_confirma  falsos/min 25.01 [23.23; 26.79]; corretos 45.30 [42.34; 48.26]; trocados 41.8; perdidos 12.9; tempo 4.00 s
+  teta       direto            falsos/min 60.00 [60.00; 60.00]; corretos 50.35 [49.40; 51.29]; trocados 49.7; perdidos 0.0; tempo 3.00 s
+  teta       limiar            falsos/min 50.89 [46.35; 55.44]; corretos 49.72 [48.25; 51.20]; trocados 48.4; perdidos 1.9; tempo 3.01 s
+  teta       limiar_confirma   falsos/min 27.25 [26.99; 27.52]; corretos 45.97 [45.01; 46.92]; trocados 44.8; perdidos 9.2; tempo 4.00 s
+  teta       repouso_confirma  falsos/min 24.78 [23.48; 26.07]; corretos 42.47 [40.35; 44.59]; trocados 41.3; perdidos 16.3; tempo 4.00 s
+
+POR DIA, principal
+  limiar_confirma: dia 2: 26.6 falsos/min, 52.08%; dia 3: 26.27 falsos/min, 51.08%; dia 4: 26.28 falsos/min, 50.25%; dia 5: 26.26 falsos/min, 50.8%; dia 6: 26.45 falsos/min, 50.65%; dia 7: 26.12 falsos/min, 48.54%
+  repouso_confirma: dia 2: 20.71 falsos/min, 47.33%; dia 3: 20.73 falsos/min, 45.82%; dia 4: 21.2 falsos/min, 45.67%; dia 5: 21.39 falsos/min, 47.14%; dia 6: 23.03 falsos/min, 48.79%; dia 7: 22.62 falsos/min, 46.73%
+
+AUC repouso x mão e acerto esquerda x direita (média das pessoas [IC95])
+  principal  AUC 0.65 [0.57; 0.73]; lado 56.86 [53.64; 60.08]; AUC por dia {2: 0.649, 3: 0.641, 4: 0.638, 5: 0.671, 6: 0.646, 7: 0.641}; lado por dia {2: 0.584, 3: 0.583, 4: 0.569, 5: 0.57, 6: 0.555, 7: 0.545}
+  fixo       AUC 0.64 [0.57; 0.71]; lado 55.16 [52.75; 57.58]; AUC por dia {2: 0.646, 3: 0.628, 4: 0.616, 5: 0.672, 6: 0.644, 7: 0.644}; lado por dia {2: 0.571, 3: 0.554, 4: 0.546, 5: 0.553, 6: 0.544, 7: 0.54}
+  atualizada - fixa: AUC 0.01 [-0.00; 0.02]; lado 1.69 [0.39; 3.00]
+  atraso     AUC 0.64 [0.57; 0.71]; lado 55.77 [52.73; 58.80]; AUC por dia {2: 0.634, 3: 0.632, 4: 0.637, 5: 0.66, 6: 0.631, 7: 0.633}; lado por dia {2: 0.584, 3: 0.563, 4: 0.556, 5: 0.556, 6: 0.542, 7: 0.539}
+  sem_olhos  AUC 0.65 [0.58; 0.73]; lado 56.93 [53.66; 60.20]; AUC por dia {2: 0.651, 3: 0.645, 4: 0.641, 5: 0.677, 6: 0.651, 7: 0.643}; lado por dia {2: 0.587, 3: 0.568, 4: 0.573, 5: 0.579, 6: 0.55, 7: 0.553}
+  teta       AUC 0.53 [0.50; 0.56]; lado 50.20 [49.34; 51.06]; AUC por dia {2: 0.537, 3: 0.527, 4: 0.523, 5: 0.534, 6: 0.528, 7: 0.538}; lado por dia {2: 0.499, 3: 0.51, 4: 0.522, 5: 0.494, 6: 0.487, 7: 0.498}
+  so_olhos   AUC 0.58 [0.52; 0.64]; lado 51.90 [49.97; 53.83]; AUC por dia {2: 0.595, 3: 0.586, 4: 0.577, 5: 0.611, 6: 0.554, 7: 0.576}; lado por dia {2: 0.525, 3: 0.516, 4: 0.523, 5: 0.51, 6: 0.517, 7: 0.522}
+
+AUC repouso x mão / acerto do lado conforme o início da janela (s após a pista; -2 = antes da pista)
+  -2.00: 0.493/50.0%; -1.75: 0.494/49.9%; -1.50: 0.498/50.4%; -1.25: 0.508/51.9%; -1.00: 0.526/53.0%; -0.75: 0.549/54.4%; -0.50: 0.568/55.2%; -0.25: 0.588/56.4%; +0.00: 0.607/57.6%; +0.25: 0.625/58.8%; +0.50: 0.638/59.2%; +0.75: 0.644/58.4%; +1.00: 0.643/57.8%; +1.25: 0.641/57.2%; +1.50: 0.641/56.7%; +1.75: 0.639/56.0%; +2.00: 0.635/56.0%; +2.25: 0.635/55.5%; +2.50: 0.633/55.7%; +2.75: 0.631/55.7%; +3.00: 0.628/55.0%
+
+LIMIAR IDEAL, NÃO UTILIZÁVEL (escolhido no teste): falsos/min com 50% de corretos
+  limiar_confirma: 11 de 20 pessoas chegam a 50%; nelas, média 24.91, mediana 25.42, mínimo 19.45
+  repouso_confirma: 11 de 20 pessoas chegam a 50%; nelas, média 18.38, mediana 19.32, mínimo 2.72
+
+LIMIARES do dia 1 (limiar; corretos na validação do dia 1)
+  limiar: mediana 0.53 (de 0.50 a 0.66); 11 de 20 chegam a 60%; média 57.0%
+  limiar_confirma: mediana 0.50 (de 0.50 a 0.60); 4 de 20 chegam a 60%; média 50.1%
+  repouso_confirma: mediana 0.29 (de 0.07 a 0.49); 4 de 20 chegam a 60%; média 49.5%
