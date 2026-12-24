@@ -83,3 +83,7 @@ Tentativa com valor não finito ou canal parado, entre os 6 principais, de 0 a 4
 - **Que a resposta venha só do cérebro.** Cada luz fica sempre na mesma posição, e o olhar acompanha. Se `so_testa` funcionar, os olhos bastam em parte.
 - Que o EEG seja melhor que um rastreador de olhos: não há comparação.
 - C tem 12 pessoas e cerca de 8 min: medir 1 falso por minuto teria intervalo de aproximadamente 0,4 a 2,0.
+
+## Emenda 1, antes de baixar qualquer EEG
+
+**Margem na calibração.** O limiar passa a ser o menor em que a média das outras pessoas fica em até **0,5** falso por minuto, e não 1. Mirar exatamente o limite faria o teste passar ou falhar quase por sorteio, em A, B e C ao mesmo tempo. O limite avaliado continua sendo 1. O secundário "limiar ideal" também usa 1.

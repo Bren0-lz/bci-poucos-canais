@@ -1,0 +1,20 @@
+OK    confirma: 5 seguidas da mesma luz 
+OK    confirma: 4 não bastam 
+OK    confirma: força no limiar não passa 
+OK    direto: dois comandos em 2 s 
+OK    concorre: a luz neutra que vence impede 
+OK    limiar_confirma: ignora a luz neutra 
+OK    pico da força equivale à máquina de estados 
+OK    CCA igual à do scikit-learn 
+OK    filtro: o futuro não muda o passado 
+OK    sinal forte: acerta e fica parado {'limiar_confirma': [np.float64(100.0), np.float64(0.1), np.float64(0.6)], 'concorre': [np.float64(100.0), np.float64(0.0), np.float64(0.4)], 'treinada': [np.float64(100.0), np.float64(0.0), np.float64(0.5)]}
+OK    sinal forte, Kalunga2016 100%
+OK    direto: 60 falsos/min 
+OK    sem sinal: 4 luzes no acaso 23%
+OK    sem sinal: quase não age, sem acertar 
+OK    canais da testa, sem resposta: acaso 28%
+OK    relatório completo é gerado 
+OK    dia 2 de uma pessoa não muda limiar nenhum nem resultado das outras 
+OK    concorre: o dia 1 da própria pessoa não entra no limiar nem na nota dela 
+OK    sinal futuro trocado: janelas já encerradas idênticas 
+19 de 19 testes passaram
