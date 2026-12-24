@@ -247,3 +247,11 @@
 - O Breno aprovou a versão 2, com os limites: até 1 falso/min, ao menos 80% corretos, até 5% trocados.
 - **Correção minha, antes de qualquer dado:** o teste principal da proposta compararia falsos entre variantes calibradas para o mesmo teto de falsos. Passa a comparar comandos corretos. Os limites aprovados não mudam.
 - Protocolo em `fase7/protocolo.md`. Nenhum EEG das duas bases foi baixado.
+
+## 2026-12-24 01:51 UTC | Fase 7 | dia 1, regra de parada e congelamento
+- Commits: protocolo `c90bccf`; código e Emenda 1 `b173e6e`; congelamento, o desta entrada.
+- Emenda 1, antes de baixar: a calibração mira 0,5 falso/min, com margem; o limite avaliado continua 1.
+- Dia 1 do Lee2019: 54 pessoas válidas. Do Kalunga2016, só a pessoa 1, para conferir a leitura; nenhuma nota calculada.
+- **Regra de parada: segue.** 4 luzes 92,9%; `concorre` com 66,8% de comandos corretos no dia 1.
+- **Registrado antes do teste:** o dia 1 indica que `concorre` deve ficar abaixo dos 80% e empatar com `limiar_confirma`, e que `treinada` (80,7%) iria melhor. A principal **não** foi trocada; `treinada` continua secundária.
+- Congelados 11 arquivos. Nenhum EEG do dia 2, nem do restante do Kalunga2016, foi baixado.

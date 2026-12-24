@@ -1,0 +1,7 @@
+DIA 1 do Lee2019, 54 pessoas. 4 luzes: 92.89 [89.19; 96.59]% (mínimo 70); concorre, comandos corretos: 66.83 [60.53; 73.13]% (mínimo 50)
+regra de parada: SEGUE
+
+limiar das outras pessoas
+  limiar_confirma  falsos/min A 0.51 [0.21; 0.82]; B 0.54 [0.21; 0.87]; corretos 68.06 [61.92; 74.20]; trocados 0.58 [0.12; 1.05]; perdidos 31.4
+  concorre         falsos/min A 0.22 [-0.03; 0.46]; B 0.54 [0.24; 0.84]; corretos 66.83 [60.53; 73.13]; trocados 0.48 [-0.06; 1.02]; perdidos 32.7
+  treinada         falsos/min A 0.08 [0.01; 0.14]; B 0.50 [0.32; 0.68]; corretos 80.69 [74.41; 86.97]; trocados 0.17 [0.03; 0.32]; perdidos 19.1
