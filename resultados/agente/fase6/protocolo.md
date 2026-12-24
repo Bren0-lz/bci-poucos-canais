@@ -89,3 +89,10 @@ Dados sintéticos com resposta conhecida; trocar o futuro não muda decisões pa
 ## O que não se poderá concluir
 
 Uso ao vivo, com pacientes, com hardware barato ou por horas seguidas. Repouso de laboratório, sentado e em silêncio, é mais fácil que o dia a dia. São cerca de 12 minutos de repouso por pessoa: distingue 1 de 10 falsos por minuto, não "um por hora".
+
+## Emenda 1, antes de baixar qualquer EEG
+
+1. **Artefatos na referência.** `R` agora inclui o intervalo entre tentativas, onde há mais movimento, e uma só janela com potência enorme dominaria a média. Janela cuja potência total passa de 3 vezes a mediana da calibração (nas fontes, do próprio dia 1) é reduzida a esse teto **ao calcular `R`**. As janelas de decisão não mudam.
+2. **Repouso x mão usa potência absoluta.** Os atributos da base dividem a potência de cada filtro pela soma, o que apaga a queda geral de potência durante a imagética, principal diferença esperada em relação ao repouso. Aqui, o classificador de repouso x mão usa o logaritmo da potência sem essa divisão; o alinhamento já a põe em relação à média do dia.
+   Esquerda x direita continua como na base.
+3. **Limiar da probabilidade de "mão":** de 0,00 a 0,99. O do lado: de 0,50 a 0,99. "Passar" é ser estritamente maior.

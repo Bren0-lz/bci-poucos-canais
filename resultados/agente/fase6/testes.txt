@@ -1,0 +1,23 @@
+OK    direto: dois comandos em 2 s 
+OK    limiar: age na 3ª decisão, pausa de 2 s 
+OK    confirma: precisa de 5 seguidas do mesmo lado 
+OK    confirma: 4 seguidas não bastam 
+OK    repouso_confirma: 'mão' baixa impede 
+OK    repouso_confirma: conta só enquanto 'mão' passa 
+OK    repouso_confirma: troca de lado reinicia 
+OK    limiar: o maior com 60% de corretos (0.73, 1.0)
+OK    limiar: sem chegar a 60%, o que acerta mais (0.73, 0.4)
+OK    métricas à mão 30.0
+OK    OAS igual ao scikit-learn 
+OK    filtro: o futuro não muda o passado 
+OK    efeito conhecido é decodificado AUC 1.000, lado 1.000
+OK    sem efeito, acaso AUC 0.494, lado 0.508
+OK    olhos sem informação, acaso AUC 0.497
+OK    janela toda antes da pista, acaso AUC 0.503
+OK    com efeito forte, a principal quase não dispara em repouso {'acaso': {'falsos_min': 13.8, 'corretos': 22.9}, 'direto': {'falsos_min': 60.0, 'corretos': 100.0}, 'limiar': {'falsos_min': 51.3, 'corretos': 100.0}, 'limiar_confirma': {'falsos_min': 23.5, 'corretos': 100.0}, 'repouso_confirma': {'falsos_min': 0.0, 'corretos': 68.8}}
+OK    relatório completo é gerado 
+OK    futuro trocado depois da tentativa 30: decisões até ela idênticas; as seguintes mudam; sem rótulos 
+OK    futuro trocado depois da tentativa 75: decisões até ela idênticas; as seguintes mudam; sem rótulos 
+OK    resto do dia 1 não muda a calibração 
+OK    alvo fora das fontes 
+22 de 22 testes passaram
