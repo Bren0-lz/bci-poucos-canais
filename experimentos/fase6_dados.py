@@ -40,11 +40,19 @@ def dias(texto):
     return range(int(a), int(b or a) + 1)
 
 
+def chave(arq):
+    """Chave do git-annex: o ponteiro é um link simbólico ou um arquivo de texto."""
+    if os.path.islink(arq):
+        return os.path.basename(os.readlink(arq))
+    with open(arq) as f:
+        return os.path.basename(f.readline().strip())
+
+
 def gravacoes(meta, s, dia):
     """Gravações do dia, na ordem numérica: [(caminho dos eventos, chave do arquivo)]."""
     fs = glob.glob(f"{meta}/sub-{s}/ses-{dia - 1}/eeg/*_events.tsv")
     fs.sort(key=lambda f: int(re.search(r"run-(\d+)_", f)[1]))
-    return [(f, os.path.basename(os.readlink(f.replace("events.tsv", "eeg.bdf")))) for f in fs]
+    return [(f, chave(f.replace("events.tsv", "eeg.bdf"))) for f in fs]
 
 
 def ler_eventos(arq):
@@ -157,13 +165,15 @@ def montar(xs, sinal, coef=None):
 
 
 def coeficientes(xs, ev):
-    """Regressão do EEG no EOG, 8-30 Hz, só no trecho de calibração."""
-    r, a, _ = ev[fim_calibracao(ev) - 1]
-    X, Y = [], []
-    for i in range(r + 1):
-        fim = a + 2500 if i == r else None
-        X.append(filtrar(xs[i][len(CANAIS):], 8, 30)[:, :fim])
-        Y.append(filtrar(xs[i][:len(CANAIS)], 8, 30)[:, :fim])
+    """Regressão do EEG no EOG, 8-30 Hz, de -2 a +5 s em torno das pistas da calibração (Emenda 2)."""
+    ev, X, Y = ev[:fim_calibracao(ev)], [], []
+    for r in np.unique(ev[:, 0]):
+        q = np.zeros(xs[r].shape[1], bool)
+        for a in ev[ev[:, 0] == r, 1]:
+            q[max(a - 1000, 0):a + 2500] = True
+        x = np.nan_to_num(xs[r])
+        X.append(filtrar(x[len(CANAIS):], 8, 30)[:, q])
+        Y.append(filtrar(x[:len(CANAIS)], 8, 30)[:, q])
     X, Y = np.concatenate(X, 1), np.concatenate(Y, 1)
     return np.linalg.lstsq(X.T, Y.T, rcond=None)[0].T
 

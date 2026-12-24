@@ -209,3 +209,11 @@
 - Protocolo em `fase6/protocolo.md`. **Nenhum EEG da Zhou2020 foi baixado.**
 - Diferenças em relação à proposta, decididas agora: as fontes usam só o dia 1; a referência de alinhamento usa todo o registro, sem saber onde estão as tentativas.
 - Próximo passo: código e testes sintéticos; depois, só o dia 1.
+
+## 2026-12-24 01:22 UTC | Fase 6 | dia 1, regra de parada e congelamento
+- Commits: protocolo `749decd`; Emenda 1 e código `ac4c840`; Emenda 2 e congelamento, o desta entrada.
+- Dia 1 baixado: 20 pessoas, todas válidas. O leitor de ponteiros do espelho teve de aceitar arquivo de texto; a primeira tentativa falhou antes de baixar algo.
+- Emenda 2: a regressão dos olhos usa só o trecho das tentativas, porque cada gravação começa com um salto de amplitude.
+- **Regra de parada: segue, no limite.** Repouso x mão acima do acaso em 11 de 20 pessoas (mínimo: 11). AUC média: EEG 0,657; olhos 0,604. Os olhos sozinhos também informam, o que vai limitar a conclusão.
+- Rótulos embaralhados: AUC 0,486 (EEG) e 0,494 (olhos). Testes: 22 de 22.
+- Congelados 9 arquivos em `fase6/congelamento.sha256`. **Nenhum EEG dos dias 2 a 7 foi baixado.** Próximo passo: baixar, rodar e pontuar uma única vez.

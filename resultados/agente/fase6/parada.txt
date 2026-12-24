@@ -1,0 +1,3 @@
+repouso x mão acima do acaso em 11 de 20 pessoas (precisa de 11); AUC média: EEG 0.657, olhos 0.604; esquerda x direita: EEG 60.5%, olhos 51.5%
+regra de parada: SEGUE para os dias 2 a 7
+rótulos embaralhados, 5 sementes: AUC EEG 0.486, lado EEG 0.499, AUC olhos 0.494, lado olhos 0.498

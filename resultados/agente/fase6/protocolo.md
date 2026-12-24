@@ -96,3 +96,12 @@ Uso ao vivo, com pacientes, com hardware barato ou por horas seguidas. Repouso d
 2. **Repouso x mão usa potência absoluta.** Os atributos da base dividem a potência de cada filtro pela soma, o que apaga a queda geral de potência durante a imagética, principal diferença esperada em relação ao repouso. Aqui, o classificador de repouso x mão usa o logaritmo da potência sem essa divisão; o alinhamento já a põe em relação à média do dia.
    Esquerda x direita continua como na base.
 3. **Limiar da probabilidade de "mão":** de 0,00 a 0,99. O do lado: de 0,50 a 0,99. "Passar" é ser estritamente maior.
+
+## Emenda 2, com o dia 1 baixado, antes de medir qualquer acerto e antes dos dias 2 a 7
+
+O dia 1 foi conferido só quanto a formato, amplitude e sentido dos rótulos:
+- Os rótulos são plausíveis: a potência de 8–30 Hz cai nas mãos em relação ao repouso, e cai mais do lado oposto à mão imaginada.
+- **Cada gravação começa com um salto de amplitude** de cerca de 1 s, já presente no arquivo, com potência até 470 mil vezes a mediana. Está fora das tentativas. Na referência de alinhamento, o teto da Emenda 1 o contém.
+- **Mudança:** no controle dos olhos (secundário 4), a regressão usa só o trecho de −2 a +5 s em torno das pistas da calibração. Com o registro inteiro, o salto, comum ao EEG e ao EOG, dominaria os coeficientes.
+
+Nada mais muda. Tentativas com artefato continuam nos dados.
