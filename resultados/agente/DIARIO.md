@@ -242,3 +242,8 @@
 - A Kalunga2016 entra como teste obrigatório do olhar parado, só com métodos sem treino na pessoa, por causa do repouso em bloco.
 - Corrigido: a versão 1 superestimava o tempo útil de decisão (contava a tentativa inteira).
 - Nada foi executado. Próximo passo: aprovação do Breno.
+
+## 2026-12-24 01:45 UTC | Fase 7 | aprovada; protocolo enviado antes dos dados
+- O Breno aprovou a versão 2, com os limites: até 1 falso/min, ao menos 80% corretos, até 5% trocados.
+- **Correção minha, antes de qualquer dado:** o teste principal da proposta compararia falsos entre variantes calibradas para o mesmo teto de falsos. Passa a comparar comandos corretos. Os limites aprovados não mudam.
+- Protocolo em `fase7/protocolo.md`. Nenhum EEG das duas bases foi baixado.
