@@ -203,3 +203,9 @@
 - Quinta condição (WBCIC-SHU, original): 73,0% x 59,2%, +13,8 [+10,4; +17,2]. O número da rodada principal (+14,0) se repete com outro código e outra semente. Isso mostra que a conta é estável, não que a rede leia melhor a imagética.
 - Script publicado x o que rodou: idênticos pessoa a pessoa nas 54 do Lee2019 em 8–30 Hz, rede e base. As outras condições não foram refeitas com a versão publicada.
 - Fases 0 a 5 concluídas; Fase 6 só proposta, à espera da decisão do Breno.
+
+## 2026-12-24 01:14 UTC | Fase 6 | aprovada; protocolo enviado antes dos dados
+- O Breno aprovou rodar a Fase 6 com a Zhou2020, com os limites sugeridos (até 1 falso/min, ao menos 50% de comandos corretos) e com a calibração do repouso.
+- Protocolo em `fase6/protocolo.md`. **Nenhum EEG da Zhou2020 foi baixado.**
+- Diferenças em relação à proposta, decididas agora: as fontes usam só o dia 1; a referência de alinhamento usa todo o registro, sem saber onde estão as tentativas.
+- Próximo passo: código e testes sintéticos; depois, só o dia 1.
