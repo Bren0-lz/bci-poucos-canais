@@ -70,3 +70,7 @@ Protocolo → código e testes sintéticos → download → integridade → cong
 ## O que não se poderá concluir
 
 Benefício clínico, funcionamento em outro dia, uso com o braço (no T1) ou com pacientes mais graves. Se o T2 passar, o sinal é mais forte na área motora do que nos canais visuais; isso não exclui toda influência da tela.
+
+## Emenda 1, antes de baixar qualquer EEG
+
+**Liu2024, sem calibração:** cada janela usada no alinhamento é dividida pela própria potência total. Sem dados da pessoa para fixar a escala, uma fonte com sinal muito mais alto dominaria a referência. O classificador de esquerda x direita já usa só potência relativa, então a escala não carrega informação. As outras bases têm calibração e seguem como na Fase 6.

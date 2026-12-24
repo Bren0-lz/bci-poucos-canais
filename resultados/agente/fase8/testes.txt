@@ -1,0 +1,18 @@
+OK    filtro: o futuro não muda o passado 
+OK    mínimo para superar o acaso 
+OK    efeito motor é detectado; sem efeito, acaso {'motor': np.float64(100.0), 'olhos': np.float64(50.6), 'nada': np.float64(50.6)}
+OK    sinal só nos olhos: aparece no controle visual e não no motor {'motor': np.float64(49.2), 'olhos': np.float64(100.0)}
+OK    janela antes da pista: acaso 
+OK    esquerda x direita sem calibrar 100.0
+OK    cópias conhecidas ficam fora 
+OK    cópias plantadas são achadas, e só elas [((4, 0), (5, 0), 1.0), ((11, 0), (15, 0), 1.0), ((47, 0), (49, 0), 1.0)]
+OK    rótulos do teste não mudam nada 
+OK    futuro trocado: decisões até a tentativa 50 idênticas; as seguintes mudam 
+OK    sem calibração: nem rótulos nem futuro entram 
+OK    rótulos sorteados de novo, 12 vezes: média no acaso 50.1
+OK    outras pessoas mudam o treino 
+OK    uma cópia da pessoa no treino infla o acerto sem sinal nenhum 50.6 -> 56.9
+OK    auditoria sem efeito: avaliações honestas no acaso {'a': np.float64(47.8), 'b': np.float64(46.8), 'c': np.float64(49.9), 'd': np.float64(51.2)}
+OK    relatório completo é gerado 
+OK    integridade segue com dados bons integridade: SEGUE
+17 de 17 testes passaram
