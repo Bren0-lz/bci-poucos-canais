@@ -281,3 +281,11 @@
 ## 2026-12-24 19:40 UTC | Fase 8 | aprovada; protocolo enviado antes dos dados
 - O Breno aprovou a proposta. Protocolo em `fase8/protocolo.md`. Nenhum EEG das três bases foi baixado.
 - Os detalhes de janela, treino e canais seguem a Fase 6, sem ajuste nos pacientes.
+
+## 2026-12-24 19:49 UTC | Fase 8 | integridade e congelamento
+- Commits: protocolo `adabf20`; Emenda 1 e código `763f469`; Emenda 2 e congelamento, o desta entrada. 185 arquivos baixados, tamanho e SHA-256 conferidos.
+- **A primeira verificação parou a fase**, como previsto: cópias não listadas. No Liu2025, os pacientes 23 e 24 são a mesma gravação, bit a bit, já nos arquivos originais do depósito. O 24 sai (26 pacientes).
+- Os outros pares acusados eram erro do meu detector, que não filtrava a deriva lenta. Corrigido (Emenda 2). As duas saídas estão guardadas.
+- Pelas assinaturas dos arquivos, há mais dois sinais repetidos em sessões que não uso: pessoa 1 (duas partes da mesma sessão) e pessoa 9 (partes de sessões diferentes).
+- Achado para depois: o depósito copiado pelo espelho traz avaliações após o tratamento e no acompanhamento. Um teste em outro dia é possível, em outra fase.
+- Segunda verificação: segue. Antes da pista, 49,5% (p 0,70); rótulos embaralhados, 50,1% e 49,7%. Testes: 17 de 17. **Nenhum acerto principal foi calculado.**

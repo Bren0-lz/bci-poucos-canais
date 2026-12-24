@@ -74,3 +74,13 @@ Benefício clínico, funcionamento em outro dia, uso com o braço (no T1) ou com
 ## Emenda 1, antes de baixar qualquer EEG
 
 **Liu2024, sem calibração:** cada janela usada no alinhamento é dividida pela própria potência total. Sem dados da pessoa para fixar a escala, uma fonte com sinal muito mais alto dominaria a referência. O classificador de esquerda x direita já usa só potência relativa, então a escala não carrega informação. As outras bases têm calibração e seguem como na Fase 6.
+
+## Emenda 2, depois da primeira verificação de integridade e antes de qualquer acerto principal
+
+A primeira verificação mandou **parar**, por cópias não previstas. O registro dela está em `integridade_1.txt`. Investiguei só o sinal e os arquivos:
+
+1. **Liu2025: os pacientes 23 e 24 são a mesma gravação**, bit a bit, nas quatro partes, com os mesmos eventos. Os arquivos de sinal têm o mesmo SHA-256 já no depósito copiado pelo espelho. Pela regra do protocolo, fica a pessoa de menor número: **o 24 sai**. São **26 pacientes**, e não 27.
+2. **O detector estava errado nos demais pares.** Ele comparava o sinal bruto, e uma deriva lenta comum a várias gravações criava correlação falsa de até 0,98. Agora ele compara o sinal em 8–30 Hz. Assim, os pares verdadeiros dão 1,000 e nenhum outro passa de 0,28.
+3. A regra de parada vale para cópias além das listadas: 24 no Liu2025; 5, 15 e 49 no Liu2024.
+
+Nenhum outro parâmetro muda. Ao tirar o 24, a potência cai um pouco: detecta-se um efeito de 0,57 desvio-padrão ou mais.

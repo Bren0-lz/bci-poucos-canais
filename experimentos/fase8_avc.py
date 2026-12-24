@@ -21,7 +21,7 @@ from fase6_dados import oas
 from fase6_neutro import Decodificador, alinhar, auc, conter, referencia_dia1, referencias
 from fase8_dados import BASES, CENTRAIS, MOTOR, PASSOS, filtrar
 
-COPIAS_CONHECIDAS = {"mao": (5, 15, 49)}
+COPIAS_CONHECIDAS = {"mao": (5, 15, 49), "marcha": (24,)}      # Emenda 2
 ANTES, POS = [0], lambda ts: [1 + int(round(t / 0.25)) for t in ts]                   # índices das janelas guardadas
 TREINO = dict(marcha=POS((1, 2, 3)), mao=POS((1, 2)), hefmi=POS((1, 2, 3)))
 DECISAO = dict(marcha=POS(np.arange(1, 3.01, 0.25)), mao=POS(np.arange(1, 2.01, 0.25)), hefmi=POS(np.arange(1, 3.01, 0.25)))
@@ -121,13 +121,13 @@ def rodar(D, nome, **k):
 
 # ------------------------------------------------------------------ integridade
 def copias(sinais, nome, corte=0.9):
-    """Correlação mediana entre canais, no trecho de 0 a 4 s das 20 primeiras tentativas, para cada par de gravações."""
+    """Correlação mediana entre canais, em 8-30 Hz (Emenda 2), de 0 a 4 s das 20 primeiras tentativas, para cada par de gravações."""
     b, N, X = BASES[nome], [], []
     for f in sorted(glob.glob(f"{sinais}/{nome}_s??.npz")):
         z = np.load(f)
         for i in range(int(z["n"])):
-            w = np.concatenate([z[f"x{i}"][:, m:m + 4 * b["fs"]:b["pula"]] for m in z[f"am{i}"][:20]], 1).astype(float)
-            w = np.nan_to_num(w - w.mean(1, keepdims=True))
+            f_ = filtrar(np.nan_to_num(z[f"x{i}"]), 8, 30, b["fs"])
+            w = np.concatenate([f_[:, m:m + 4 * b["fs"]:b["pula"]] for m in z[f"am{i}"][:20]], 1)
             n = np.linalg.norm(w, axis=1, keepdims=True)
             N.append((int(re.search(r"_s(\d+)\.npz", f)[1]), i))
             X.append((w / np.where(n > 0, n, 1)).astype(np.float32))
