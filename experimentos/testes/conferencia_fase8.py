@@ -1,6 +1,9 @@
 """Conferência independente da Fase 8. Não importa código do projeto: refaz, do sinal bruto, os acertos de T1, T2 e T3, uma tentativa por vez.
 
-Uso: python experimentos/testes/conferencia_fase8.py <SINAIS> <POR_PESSOA_CSV>
+Uso: python experimentos/testes/conferencia_fase8.py <SINAIS> <POR_PESSOA_CSV> [--estrita]
+
+Alterado depois do congelamento (não participa da pontuação): em 2 gravações, a primeira tentativa começa a menos de 4 s do início do registro.
+O código congelado confere o trecho que existe e aceita a tentativa; com --estrita, ela é descartada, como na primeira versão deste arquivo.
 """
 import glob
 import os
@@ -15,6 +18,7 @@ from scipy import linalg, signal
 from sklearn.covariance import oas
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 
+ESTRITA = "--estrita" in sys.argv
 FORA = dict(mao=(5, 15, 49), marcha=(24,))
 
 
@@ -44,8 +48,8 @@ def ler(a):
         T = []
         for m, y in zip(z[f"am{g}"], z[f"y{g}"]):
             m = int(m)
-            w = x[:, m + t0 * fs:m + dur * fs]
-            ok = w.shape[1] == (dur - t0) * fs and np.isfinite(w).all() and (w.max(1) > w.min(1)).all()
+            w = x[:, max(0, m + t0 * fs):m + dur * fs]
+            ok = w.shape[1] == dur * fs + min(m, -t0 * fs) and (m + t0 * fs >= 0 or not ESTRITA) and np.isfinite(w).all() and (w.max(1) > w.min(1)).all()
             q = [1 + .25 * k for k in range(9 if marcha else 5)]
             T.append((int(y), ok, {s: cov(f, m + int(s * fs), 2 * fs, p) for s in q} if ok else None, m // (2 * fs)))
         r.append((T, [cov(f, i, 2 * fs, p) for i in range(0, f.shape[1] - 2 * fs + 1, 2 * fs)]))

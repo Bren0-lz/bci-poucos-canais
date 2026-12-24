@@ -1,6 +1,6 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026, atualizado em 24/12/2026 com as Fases 6 e 7. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e a Fase 7, acrescentada depois.
+22/12/2026, atualizado em 24/12/2026 com as Fases 6, 7 e 8. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 e 8, acrescentadas depois.
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
@@ -8,6 +8,7 @@
 - **O que ficou em aberto:** uma rede neural pequena, a EEGNet, chegou a 70,7%. O teste em uma base nova deu positivo, mas o ganho desapareceu longe da pista visual. **Não recomendo adotá-la ainda.**
 - **O que impede usar a imagética como controle contínuo:** ela não sabe ficar parada. Com a pessoa em repouso, o sistema disparou 21,5 comandos falsos por minuto, e a meta era 1. Os testes anteriores só escolhiam entre esquerda e direita, com o início da tentativa já conhecido.
 - **O caminho mais promissor para controlar um aparelho:** SSVEP, com uma luz piscando para cada comando. Ficou em até 0,6 comando falso por minuto, mas só 68% dos comandos saíram corretos, e a meta era 80%.
+- **Em pacientes depois do AVC:** o método separa "imaginando" de "descansando" em 66,3% das vezes, mas não dá para afirmar que o sinal seja imagética motora.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.
@@ -105,7 +106,27 @@ Tudo **[medido]**, com código congelado e uma única rodada. **O critério comp
 - **Limites sérios:** exige dirigir o olhar, luz piscando pode provocar crises em quem tem epilepsia fotossensível, e o repouso com luzes à vista só foi medido por 8 minutos.
 - Detalhes em [`fase7/resumo.md`](fase7/resumo.md).
 
-## 5. O que foi descartado
+## 5. E em pacientes depois do AVC?
+
+A Fase 8 aplicou o mesmo método, sem ajuste, a três bases públicas de pacientes.
+
+| Pergunta | Resultado **[medido]** | Leitura |
+|---|---|---|
+| Distingue imaginar andar de descansar? (26 pacientes) | 66,3% [60,4; 72,1] | sim, há uma diferença real |
+| O sinal é da área motora? | a parte de trás da cabeça, sozinha, dá 63 a 64% | **não demonstrado**; pode ser a tela ou a atenção |
+| Distingue esquerda de direita? (47 pacientes) | 52,6% [49,9; 55,2] | não de forma útil; *antes* da pista, o acerto era 55,1% |
+
+O teste que comparava a área motora com o controle visual passou, mas um diagnóstico posterior mostrou que o controle era fraco. **Não usamos esse teste como prova.**
+
+**O achado mais forte é sobre as próprias bases.** Junto com a Fase 5, a pesquisa encontrou três armadilhas que podem fazer um decodificador parecer melhor do que é:
+
+1. **A pista visual**, quando a tela é diferente para cada classe (WBCIC-SHU; possível também no Liu2025).
+2. **A ordem fixa**, quando os lados sempre alternam (Liu2024 e HEFMI-ICH).
+3. **Pessoas repetidas** com números diferentes. No Liu2025, os pacientes 23 e 24 são a mesma gravação; no Liu2024, há três pares.
+
+Detalhes em [`fase8/resumo.md`](fase8/resumo.md).
+
+## 6. O que foi descartado
 
 | Ideia | Diferença para a base | Conclusão **[medido]** |
 |---|---|---|
@@ -118,7 +139,7 @@ Tudo **[medido]**, com código congelado e uma única rodada. **O critério comp
 
 "Descartada" vale para a configuração testada. Duas variantes exploratórias ficaram um pouco acima da base e só merecem teste em dados novos: RPA sem rotação (+1,0) e nove faixas sem seleção (+1,5).
 
-## 6. Quem fica perto do acaso
+## 7. Quem fica perto do acaso
 
 No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se distingue de sorte. Com o alinhamento atualizado, são 15. **Não há uma causa única [medido]:**
 
@@ -134,14 +155,14 @@ No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se dis
 - **"Sem sinal detectado" não é "sem sinal".** Uma gravação com acerto real de 60% só seria reconhecida em 38% dos dias.
 - Os perfis descrevem a gravação e o método, nunca a capacidade da pessoa.
 
-## 7. O que não dá para afirmar
+## 8. O que não dá para afirmar
 
 - Que o sistema funcione ao vivo, com hardware barato ou com pacientes. Nada disso foi testado. Em uso contínuo simulado, com gravações, ele falhou.
 - Que o tempo de resposta seja o medido. A previsão leva cerca de 1 ms neste computador, mas o filtro das Fases 0 a 5 olha alguns segundos à frente e não serve ao vivo. A Fase 6 usou um filtro que serve, e os comandos saíram cerca de 4 s depois da pista.
 - Que a EEGNet decodifique melhor a imagética motora em geral.
 - Que as 40 tentativas levem menos de 7 minutos em qualquer protocolo. No Lee2019, foram **7,3 minutos [medido]**, sem contar a colocação da touca.
 
-## 8. Próximo passo recomendado
+## 9. Próximo passo recomendado
 
 1. **Adotar CSP+LDA com alinhamento atualizado como base.** É simples, treina em menos de 1 segundo, e o ganho apareceu nas cinco bases.
 2. **Não usar imagética motora sozinha como comando contínuo.** Com 8 canais e este método, ela só faz sentido quando o sistema já sabe que a pessoa vai comandar.
@@ -153,9 +174,11 @@ No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se dis
    - O rastreador não distingue olhar de querer, e o EEG poderia ajudar a confirmar. Mas a resposta do SSVEP é involuntária: mostra que a pessoa continua olhando, não que ela quer acionar. É preciso comparar com uma simples espera do mesmo tempo **[suposição, não medido aqui]**.
 6. **EEGNet só em outra base nova**, com janela longe da pista e registro dos olhos declarados antes.
 
-Lee2019, WBCIC-SHU, Zhou2020 e Kalunga2016 já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
+7. **Publicar a auditoria das bases.** É o resultado mais original, não depende de experimento novo e protege outros grupos do mesmo erro. Antes, uma revisão completa da literatura precisa confirmar o que já foi dito.
 
-## 9. Como os resultados foram protegidos
+Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as três bases de pacientes já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
+
+## 10. Como os resultados foram protegidos
 
 - Cada protocolo foi enviado antes dos resultados. Todas as variantes foram relatadas, inclusive as que não funcionaram.
 - Os testes de vazamento cobriram pessoa-alvo fora do treino, futuro sem efeito no passado e rótulos embaralhados perto de 50%.
@@ -175,4 +198,4 @@ Lee2019, WBCIC-SHU, Zhou2020 e Kalunga2016 já foram usadas e não servem mais p
 | 5 | O ganho se confirma em base nova? | [fase5](fase5/resumo.md) |
 | 6 | O sistema consegue ficar parado? | [fase6](fase6/resumo.md), [protocolo](fase6/protocolo.md) |
 | 7 | O controle por SSVEP sabe ficar parado? | [fase7](fase7/resumo.md), [protocolo](fase7/protocolo.md), [proposta](fase7/proposta.md) |
-| 8 | O método funciona em pacientes depois do AVC? | [proposta](fase8/proposta.md), não executada |
+| 8 | O método funciona em pacientes depois do AVC? | [fase8](fase8/resumo.md), [protocolo](fase8/protocolo.md), [proposta](fase8/proposta.md) |

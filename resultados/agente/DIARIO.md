@@ -289,3 +289,9 @@
 - Pelas assinaturas dos arquivos, há mais dois sinais repetidos em sessões que não uso: pessoa 1 (duas partes da mesma sessão) e pessoa 9 (partes de sessões diferentes).
 - Achado para depois: o depósito copiado pelo espelho traz avaliações após o tratamento e no acompanhamento. Um teste em outro dia é possível, em outra fase.
 - Segunda verificação: segue. Antes da pista, 49,5% (p 0,70); rótulos embaralhados, 50,1% e 49,7%. Testes: 17 de 17. **Nenhum acerto principal foi calculado.**
+
+## 2026-12-24 19:54 UTC | Fase 8 | rodada única, conferência e encerramento
+- Congelamento `958f1fc` enviado antes da pontuação. T1 66,28% (p de Holm 0,0002); T2 +12,90 (0,0006); T3 52,55% (0,043). Os três passam pelo critério.
+- **Leitura rebaixada por mim depois do resultado:** no T2, o controle era fraco. A parte de trás da cabeça, sozinha, acerta 63 a 64% (`fase8/diagnostico.txt`). No T3, a janela antes da pista acerta mais (55,1%) que a da imagética.
+- Conferência independente: 0 diferenças com a mesma regra para a primeira tentativa. Na primeira versão, 5 pacientes diferiam em 1 acerto; a causa são 2 tentativas a menos de 4 s do início do registro, caso que o protocolo não previa. O script de conferência foi alterado depois do congelamento; a pontuação, não.
+- Falha de desenho a não repetir: juntar canais dos olhos e da parte de trás da cabeça em um só controle.

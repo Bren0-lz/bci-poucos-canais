@@ -1,6 +1,6 @@
 # Fase 8: proposta de teste em pacientes depois do AVC
 
-**Proposta para decisão do Breno.** Nada foi executado: nenhum EEG baixado, nenhum acerto calculado. Foram lidos os três artigos originais e os metadados do espelho NEMAR. Os limites numéricos são **sugestões**.
+**Aprovada e executada em 24/12/2026: ver o [resumo](resumo.md) e o [protocolo](protocolo.md).** O texto abaixo é o da proposta, escrito antes de qualquer dado.
 
 **Ideia central:** o método das Fases 1 a 6 foi feito com pessoas jovens e saudáveis. Ele funciona em pacientes? E quanto do acerto publicado com pacientes resiste a uma avaliação rigorosa?
 

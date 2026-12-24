@@ -1,0 +1,30 @@
+TESTES PRINCIPAIS (Holm, m = 3)
+  T1 marcha, imaginar x repouso, 26 pacientes: 66.28 [60.43; 72.14]; AUC 0.72 [0.66; 0.79]; mediana 63.8; acima do acaso 15 de 26; p 5.398e-05, Holm 0.0001619 -> PASSA
+  T2 canais motores - visuais e olhos: 66.28 x 53.38; diferença 12.90 [6.79; 19.01]; p 0.000324, Holm 0.000648; melhor em 19, pior em 6 -> PASSA
+     visuais e olhos contra 50%: 53.38 [50.16; 56.60]; AUC 0.57 [0.53; 0.62]; mediana 53.3; acima do acaso 4 de 26; p 0.03788 (descritivo)
+  T3 mão, esquerda x direita, sem calibrar, 47 pacientes: 52.55 [49.90; 55.20]; AUC 0.53 [0.50; 0.56]; mediana 52.5; acima do acaso 3 de 47; p 0.04272, Holm 0.04272 -> PASSA
+
+SECUNDÁRIOS (descritivos, sem correção)
+  marcha, alinhamento atualizado - fixo: 66.28 x 65.71; 0.58 [-0.71; 1.87]; p 0.488
+  mao, alinhamento atualizado - fixo: 52.55 x 50.96; 1.60 [-0.23; 3.42]; p 0.119
+  marcha, só 4-8 Hz: 64.31 [60.87; 67.75]; AUC 0.71 [0.67; 0.76]; mediana 64.2; acima do acaso 16 de 26
+  HEFMI-ICH, saudáveis: 55.49 [51.29; 59.69]; AUC 0.61 [0.55; 0.67]; mediana 55.0; acima do acaso 4 de 17
+  HEFMI-ICH, pacientes: 51.23 [46.03; 56.43]; AUC 0.51 [0.44; 0.57]; mediana 53.3; acima do acaso 1 de 19
+
+  conforme o início da janela, em s (modelo principal; 'antes' = treino e teste antes da pista):
+    marcha: antes 49.53 [47.18; 51.88] (p 0.696); 0: 63.1; 0.5: 64.3; 1: 64.7; 1.5: 65.4; 2: 65.5; 2.5: 62.9; 3: 61.4
+    mão: antes 55.05 [53.13; 56.96] (p 0.000); 0: 51.6; 0.5: 51.2; 1: 53.0; 1.5: 51.6; 2: 51.3
+    HEFMI saudáveis: antes 53.73 [50.44; 57.01] (p 0.024); 0: 57.8; 0.5: 57.4; 1: 56.4; 1.5: 54.7; 2: 54.7; 2.5: 55.8; 3: 53.3
+    HEFMI pacientes: antes 50.00 [46.02; 53.98] (p 0.943); 0: 47.6; 0.5: 48.5; 1: 49.3; 1.5: 49.7; 2: 52.5; 2.5: 52.7; 3: 51.7
+
+  mão, outras fontes de treino:
+    só saudáveis do Lee2019: 52.98 [50.26; 55.69]; menos só pacientes 0.43 [-2.56; 3.41]; p 0.866
+    pacientes e saudáveis: 52.93 [50.47; 55.38]; menos só pacientes 0.37 [-1.93; 2.68]; p 0.973
+    com as três possíveis cópias incluídas (50): 51.50 [49.19; 53.81]; as 6 pessoas envolvidas, com cópias 47.5; 4, 11 e 47 sem cópias 50.8
+
+AUDITORIA DA AVALIAÇÃO, marcha, só dados da própria pessoa, metades de 2,5 s
+  a: metades sorteadas; b: metades da mesma tentativa juntas; c: uma gravação de fora; d: treino nas 1 a 3, teste na 4
+  7 canais: a 71.25 [67.07; 75.42]; b 70.17 [65.75; 74.59]; c 69.00 [64.43; 73.57]; d 66.83 [60.98; 72.67]
+    a - b 1.08 [0.56; 1.59], p 0.0001637; a - c 2.25 [0.64; 3.85], p 0.005407; a - d 4.42 [1.30; 7.53], p 0.01069
+  37 canais: a 73.32 [68.60; 78.05]; b 71.44 [66.43; 76.45]; c 69.90 [65.02; 74.78]; d 70.29 [63.50; 77.07]
+    a - b 1.88 [1.19; 2.58], p 1.112e-05; a - c 3.42 [1.99; 4.86], p 0.0002084; a - d 3.03 [-1.30; 7.37], p 0.1153

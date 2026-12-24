@@ -1,0 +1,12 @@
+DIAGNÓSTICO EXPLORATÓRIO, posterior ao resultado. Código: experimentos/testes/diagnostico_fase8.py. occip = O1, Oz, O2, PO3, POz, PO4; mu = 8-30 Hz; teta = 4-8 Hz.
+
+occip_teta  acerto 63.86 [59.45; 68.27]; AUC 0.69 [0.64; 0.75]
+occip_mu    acerto 63.21 [57.70; 68.71]; AUC 0.69 [0.62; 0.77]
+motor_teta  acerto 64.31 [60.87; 67.75]; AUC 0.71 [0.67; 0.76]
+motor_mu    acerto 66.28 [60.43; 72.14]; AUC 0.72 [0.66; 0.79]
+motor_mu - occip_teta: 2.42 [-4.48; 9.32]; p 0.6375
+motor_teta - occip_teta: 0.45 [-4.60; 5.50]; p 0.9797
+motor_mu - occip_mu: 3.08 [-0.52; 6.68]; p 0.07713
+occip_teta - occip_mu: 0.66 [-6.25; 7.56]; p 0.689
+Spearman entre pessoas, motor_mu x occip_teta: 0.06 ; motor_mu x motor_teta: 0.48
+acerto por início da janela (0, 1, 2, 3 s): {'occip_teta': [np.float64(60.4), np.float64(61.8), np.float64(62.3), np.float64(61.0)], 'occip_mu': [np.float64(60.6), np.float64(63.2), np.float64(61.9), np.float64(59.9)], 'motor_teta': [np.float64(61.2), np.float64(63.4), np.float64(63.8), np.float64(60.2)], 'motor_mu': [np.float64(63.1), np.float64(64.7), np.float64(65.5), np.float64(61.4)]}

@@ -1,0 +1,9 @@
+Mesma regra do código congelado para a primeira tentativa:
+marcha motor: 26 pessoas; acertos diferem em 0, número de tentativas em 0; média daqui 66.2821, do projeto 66.2821
+marcha visual: 26 pessoas; acertos diferem em 0, número de tentativas em 0; média daqui 53.3814, do projeto 53.3814
+mao motor: 47 pessoas; acertos diferem em 0, número de tentativas em 0; média daqui 52.5532, do projeto 52.5532
+
+Regra estrita (descarta as 2 tentativas que começam a menos de 4 s do início do registro):
+marcha motor: 26 pessoas; acertos diferem em 5, número de tentativas em 2; média daqui 66.1927, do projeto 66.2821
+marcha visual: 26 pessoas; acertos diferem em 2, número de tentativas em 2; média daqui 53.5705, do projeto 53.3814
+mao motor: 47 pessoas; acertos diferem em 0, número de tentativas em 0; média daqui 52.5532, do projeto 52.5532

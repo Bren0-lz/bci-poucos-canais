@@ -1,0 +1,488 @@
+sujeito,n,acertos,acc,auc,base,variante
+1,60,33,55.0,0.6778,marcha,motor
+2,80,42,52.5,0.6188,marcha,motor
+3,60,34,56.6667,0.6189,marcha,motor
+4,60,46,76.6667,0.83,marcha,motor
+5,60,48,80.0,0.9078,marcha,motor
+6,60,48,80.0,0.8444,marcha,motor
+7,60,37,61.6667,0.7344,marcha,motor
+8,60,43,71.6667,0.7744,marcha,motor
+9,60,28,46.6667,0.5344,marcha,motor
+10,60,57,95.0,0.9944,marcha,motor
+11,60,39,65.0,0.7122,marcha,motor
+12,60,25,41.6667,0.43,marcha,motor
+13,60,54,90.0,0.9389,marcha,motor
+14,60,31,51.6667,0.5167,marcha,motor
+15,60,32,53.3333,0.5667,marcha,motor
+16,60,43,71.6667,0.7944,marcha,motor
+17,60,47,78.3333,0.9689,marcha,motor
+18,60,55,91.6667,0.9511,marcha,motor
+19,80,50,62.5,0.6512,marcha,motor
+20,60,35,58.3333,0.5478,marcha,motor
+21,60,44,73.3333,0.8256,marcha,motor
+22,60,47,78.3333,0.8422,marcha,motor
+23,60,30,50.0,0.5567,marcha,motor
+25,60,41,68.3333,0.7511,marcha,motor
+26,60,33,55.0,0.5289,marcha,motor
+27,60,35,58.3333,0.6444,marcha,motor
+1,60,34,56.6667,0.6033,marcha,visual
+2,80,42,52.5,0.5388,marcha,visual
+3,60,29,48.3333,0.4967,marcha,visual
+4,60,38,63.3333,0.8344,marcha,visual
+5,60,25,41.6667,0.4678,marcha,visual
+6,60,27,45.0,0.49,marcha,visual
+7,60,40,66.6667,0.76,marcha,visual
+8,60,33,55.0,0.5333,marcha,visual
+9,60,31,51.6667,0.6522,marcha,visual
+10,60,28,46.6667,0.4778,marcha,visual
+11,60,32,53.3333,0.5767,marcha,visual
+12,60,21,35.0,0.3611,marcha,visual
+13,60,35,58.3333,0.5967,marcha,visual
+14,60,35,58.3333,0.5767,marcha,visual
+15,60,25,41.6667,0.4933,marcha,visual
+16,60,34,56.6667,0.5556,marcha,visual
+17,60,42,70.0,0.7644,marcha,visual
+18,60,34,56.6667,0.6344,marcha,visual
+19,80,39,48.75,0.5762,marcha,visual
+20,60,38,63.3333,0.6056,marcha,visual
+21,60,35,58.3333,0.5867,marcha,visual
+22,60,30,50.0,0.5633,marcha,visual
+23,60,29,48.3333,0.4656,marcha,visual
+25,60,31,51.6667,0.61,marcha,visual
+26,60,34,56.6667,0.6122,marcha,visual
+27,60,32,53.3333,0.4989,marcha,visual
+1,40,17,42.5,0.385,mao,motor
+2,40,20,50.0,0.4875,mao,motor
+3,40,25,62.5,0.6325,mao,motor
+4,40,18,45.0,0.395,mao,motor
+6,40,22,55.0,0.535,mao,motor
+7,40,23,57.5,0.4775,mao,motor
+8,40,20,50.0,0.48,mao,motor
+9,40,23,57.5,0.6125,mao,motor
+10,40,20,50.0,0.5625,mao,motor
+11,40,21,52.5,0.4125,mao,motor
+12,40,22,55.0,0.6375,mao,motor
+13,40,20,50.0,0.5575,mao,motor
+14,40,22,55.0,0.4925,mao,motor
+16,40,21,52.5,0.6025,mao,motor
+17,40,21,52.5,0.5075,mao,motor
+18,40,21,52.5,0.53,mao,motor
+19,40,17,42.5,0.505,mao,motor
+20,40,21,52.5,0.55,mao,motor
+21,40,19,47.5,0.4575,mao,motor
+22,40,21,52.5,0.68,mao,motor
+23,40,32,80.0,0.83,mao,motor
+24,40,20,50.0,0.615,mao,motor
+25,40,18,45.0,0.3525,mao,motor
+26,40,20,50.0,0.585,mao,motor
+27,40,22,55.0,0.5425,mao,motor
+28,40,11,27.5,0.2075,mao,motor
+29,40,20,50.0,0.3925,mao,motor
+30,40,19,47.5,0.465,mao,motor
+31,40,28,70.0,0.7325,mao,motor
+32,40,17,42.5,0.53,mao,motor
+33,40,20,50.0,0.5775,mao,motor
+34,40,21,52.5,0.485,mao,motor
+35,40,16,40.0,0.4375,mao,motor
+36,40,22,55.0,0.53,mao,motor
+37,40,23,57.5,0.565,mao,motor
+38,40,25,62.5,0.6225,mao,motor
+39,40,24,60.0,0.5475,mao,motor
+40,40,27,67.5,0.685,mao,motor
+41,40,25,62.5,0.5975,mao,motor
+42,40,13,32.5,0.2925,mao,motor
+43,40,23,57.5,0.635,mao,motor
+44,40,25,62.5,0.64,mao,motor
+45,40,22,55.0,0.52,mao,motor
+46,40,21,52.5,0.5375,mao,motor
+47,40,22,55.0,0.515,mao,motor
+48,40,16,40.0,0.425,mao,motor
+50,40,22,55.0,0.5425,mao,motor
+1,60,34,56.6667,0.68,marcha,fixo
+2,80,41,51.25,0.6181,marcha,fixo
+3,60,34,56.6667,0.6189,marcha,fixo
+4,60,49,81.6667,0.8333,marcha,fixo
+5,60,48,80.0,0.9111,marcha,fixo
+6,60,47,78.3333,0.8567,marcha,fixo
+7,60,40,66.6667,0.7367,marcha,fixo
+8,60,41,68.3333,0.7833,marcha,fixo
+9,60,29,48.3333,0.5267,marcha,fixo
+10,60,58,96.6667,0.9878,marcha,fixo
+11,60,36,60.0,0.7344,marcha,fixo
+12,60,23,38.3333,0.4222,marcha,fixo
+13,60,55,91.6667,0.9411,marcha,fixo
+14,60,31,51.6667,0.5111,marcha,fixo
+15,60,31,51.6667,0.5744,marcha,fixo
+16,60,44,73.3333,0.8044,marcha,fixo
+17,60,43,71.6667,0.9733,marcha,fixo
+18,60,55,91.6667,0.9511,marcha,fixo
+19,80,43,53.75,0.66,marcha,fixo
+20,60,34,56.6667,0.5567,marcha,fixo
+21,60,42,70.0,0.83,marcha,fixo
+22,60,47,78.3333,0.8378,marcha,fixo
+23,60,31,51.6667,0.5478,marcha,fixo
+25,60,40,66.6667,0.7533,marcha,fixo
+26,60,34,56.6667,0.5289,marcha,fixo
+27,60,36,60.0,0.6578,marcha,fixo
+1,40,19,47.5,0.3975,mao,fixo
+2,40,21,52.5,0.495,mao,fixo
+3,40,25,62.5,0.6575,mao,fixo
+4,40,18,45.0,0.385,mao,fixo
+6,40,21,52.5,0.535,mao,fixo
+7,40,20,50.0,0.4925,mao,fixo
+8,40,19,47.5,0.465,mao,fixo
+9,40,22,55.0,0.6325,mao,fixo
+10,40,20,50.0,0.525,mao,fixo
+11,40,18,45.0,0.2425,mao,fixo
+12,40,21,52.5,0.6375,mao,fixo
+13,40,20,50.0,0.6,mao,fixo
+14,40,20,50.0,0.5125,mao,fixo
+16,40,22,55.0,0.6075,mao,fixo
+17,40,21,52.5,0.4725,mao,fixo
+18,40,20,50.0,0.53,mao,fixo
+19,40,20,50.0,0.49,mao,fixo
+20,40,18,45.0,0.41,mao,fixo
+21,40,20,50.0,0.4775,mao,fixo
+22,40,20,50.0,0.7425,mao,fixo
+23,40,25,62.5,0.865,mao,fixo
+24,40,20,50.0,0.6225,mao,fixo
+25,40,19,47.5,0.3075,mao,fixo
+26,40,20,50.0,0.4675,mao,fixo
+27,40,23,57.5,0.505,mao,fixo
+28,40,15,37.5,0.285,mao,fixo
+29,40,19,47.5,0.38,mao,fixo
+30,40,21,52.5,0.4925,mao,fixo
+31,40,27,67.5,0.71,mao,fixo
+32,40,21,52.5,0.5325,mao,fixo
+33,40,23,57.5,0.5625,mao,fixo
+34,40,20,50.0,0.4625,mao,fixo
+35,40,16,40.0,0.425,mao,fixo
+36,40,21,52.5,0.5425,mao,fixo
+37,40,21,52.5,0.56,mao,fixo
+38,40,20,50.0,0.58,mao,fixo
+39,40,20,50.0,0.6175,mao,fixo
+40,40,25,62.5,0.6925,mao,fixo
+41,40,20,50.0,0.6025,mao,fixo
+42,40,16,40.0,0.3225,mao,fixo
+43,40,26,65.0,0.6425,mao,fixo
+44,40,21,52.5,0.65,mao,fixo
+45,40,17,42.5,0.4275,mao,fixo
+46,40,23,57.5,0.545,mao,fixo
+47,40,21,52.5,0.5575,mao,fixo
+48,40,14,35.0,0.415,mao,fixo
+50,40,19,47.5,0.5375,mao,fixo
+1,60,38,63.3333,0.6067,marcha,teta
+2,80,38,47.5,0.5475,marcha,teta
+3,60,33,55.0,0.6111,marcha,teta
+4,60,40,66.6667,0.6178,marcha,teta
+5,60,42,70.0,0.7678,marcha,teta
+6,60,44,73.3333,0.8289,marcha,teta
+7,60,30,50.0,0.5344,marcha,teta
+8,60,44,73.3333,0.7278,marcha,teta
+9,60,41,68.3333,0.7644,marcha,teta
+10,60,38,63.3333,0.7189,marcha,teta
+11,60,48,80.0,0.97,marcha,teta
+12,60,39,65.0,0.6978,marcha,teta
+13,60,41,68.3333,0.7233,marcha,teta
+14,60,34,56.6667,0.6978,marcha,teta
+15,60,40,66.6667,0.6967,marcha,teta
+16,60,38,63.3333,0.75,marcha,teta
+17,60,35,58.3333,0.7611,marcha,teta
+18,60,48,80.0,0.8833,marcha,teta
+19,80,57,71.25,0.7112,marcha,teta
+20,60,35,58.3333,0.5778,marcha,teta
+21,60,36,60.0,0.76,marcha,teta
+22,60,42,70.0,0.8789,marcha,teta
+23,60,33,55.0,0.5644,marcha,teta
+25,60,44,73.3333,0.82,marcha,teta
+26,60,33,55.0,0.6478,marcha,teta
+27,60,36,60.0,0.67,marcha,teta
+1,30,17,56.6667,0.6,hefmi,saudáveis
+2,60,36,60.0,0.78,hefmi,saudáveis
+3,60,32,53.3333,0.5156,hefmi,saudáveis
+4,60,33,55.0,0.6767,hefmi,saudáveis
+5,60,38,63.3333,0.7044,hefmi,saudáveis
+6,60,23,38.3333,0.4067,hefmi,saudáveis
+7,60,31,51.6667,0.52,hefmi,saudáveis
+8,60,38,63.3333,0.7222,hefmi,saudáveis
+9,60,34,56.6667,0.5722,hefmi,saudáveis
+10,60,42,70.0,0.7389,hefmi,saudáveis
+11,60,32,53.3333,0.5811,hefmi,saudáveis
+12,60,41,68.3333,0.8422,hefmi,saudáveis
+13,60,35,58.3333,0.6122,hefmi,saudáveis
+14,60,29,48.3333,0.4922,hefmi,saudáveis
+15,60,32,53.3333,0.6456,hefmi,saudáveis
+16,60,29,48.3333,0.4878,hefmi,saudáveis
+17,60,27,45.0,0.4456,hefmi,saudáveis
+18,60,36,60.0,0.6578,hefmi,pacientes
+19,60,29,48.3333,0.5267,hefmi,pacientes
+20,60,32,53.3333,0.4789,hefmi,pacientes
+21,60,29,48.3333,0.5989,hefmi,pacientes
+22,60,27,45.0,0.4867,hefmi,pacientes
+23,30,15,50.0,0.2667,hefmi,pacientes
+24,30,6,20.0,0.2044,hefmi,pacientes
+26,30,17,56.6667,0.5556,hefmi,pacientes
+27,60,32,53.3333,0.4978,hefmi,pacientes
+28,30,12,40.0,0.32,hefmi,pacientes
+29,60,33,55.0,0.5589,hefmi,pacientes
+30,60,26,43.3333,0.5067,hefmi,pacientes
+31,60,32,53.3333,0.5167,hefmi,pacientes
+32,30,16,53.3333,0.4622,hefmi,pacientes
+33,30,19,63.3333,0.6267,hefmi,pacientes
+34,30,15,50.0,0.48,hefmi,pacientes
+35,30,14,46.6667,0.4978,hefmi,pacientes
+36,30,18,60.0,0.7067,hefmi,pacientes
+37,30,22,73.3333,0.7156,hefmi,pacientes
+1,60,26,43.3333,0.3956,marcha,antes marcha
+2,80,36,45.0,0.4169,marcha,antes marcha
+3,59,23,38.9831,0.4276,marcha,antes marcha
+4,60,28,46.6667,0.5333,marcha,antes marcha
+5,60,35,58.3333,0.6089,marcha,antes marcha
+6,59,32,54.2373,0.5782,marcha,antes marcha
+7,60,28,46.6667,0.4578,marcha,antes marcha
+8,60,23,38.3333,0.3011,marcha,antes marcha
+9,60,26,43.3333,0.4267,marcha,antes marcha
+10,60,29,48.3333,0.5422,marcha,antes marcha
+11,60,29,48.3333,0.4611,marcha,antes marcha
+12,60,29,48.3333,0.4756,marcha,antes marcha
+13,60,30,50.0,0.5756,marcha,antes marcha
+14,60,32,53.3333,0.5211,marcha,antes marcha
+15,60,30,50.0,0.4389,marcha,antes marcha
+16,60,30,50.0,0.5267,marcha,antes marcha
+17,60,29,48.3333,0.4822,marcha,antes marcha
+18,60,28,46.6667,0.5078,marcha,antes marcha
+19,80,49,61.25,0.5588,marcha,antes marcha
+20,60,26,43.3333,0.3911,marcha,antes marcha
+21,60,34,56.6667,0.5544,marcha,antes marcha
+22,60,34,56.6667,0.5711,marcha,antes marcha
+23,60,35,58.3333,0.5756,marcha,antes marcha
+25,60,31,51.6667,0.5511,marcha,antes marcha
+26,60,30,50.0,0.5389,marcha,antes marcha
+27,60,31,51.6667,0.5067,marcha,antes marcha
+1,39,21,53.8462,0.4684,mao,antes mão
+2,39,22,56.4103,0.5316,mao,antes mão
+3,39,19,48.7179,0.5842,mao,antes mão
+4,39,19,48.7179,0.5105,mao,antes mão
+6,39,22,56.4103,0.5974,mao,antes mão
+7,39,22,56.4103,0.5842,mao,antes mão
+8,39,25,64.1026,0.7079,mao,antes mão
+9,39,30,76.9231,0.9,mao,antes mão
+10,39,22,56.4103,0.5368,mao,antes mão
+11,39,24,61.5385,0.6789,mao,antes mão
+12,39,18,46.1538,0.4342,mao,antes mão
+13,39,20,51.2821,0.6026,mao,antes mão
+14,39,19,48.7179,0.5474,mao,antes mão
+16,39,20,51.2821,0.5868,mao,antes mão
+17,39,23,58.9744,0.6342,mao,antes mão
+18,39,18,46.1538,0.5263,mao,antes mão
+19,39,17,43.5897,0.3974,mao,antes mão
+20,39,20,51.2821,0.4816,mao,antes mão
+21,39,20,51.2821,0.5316,mao,antes mão
+22,39,21,53.8462,0.5763,mao,antes mão
+23,39,19,48.7179,0.4763,mao,antes mão
+24,39,21,53.8462,0.5211,mao,antes mão
+25,39,21,53.8462,0.6132,mao,antes mão
+26,39,17,43.5897,0.4763,mao,antes mão
+27,39,19,48.7179,0.5,mao,antes mão
+28,39,22,56.4103,0.5974,mao,antes mão
+29,39,24,61.5385,0.6921,mao,antes mão
+30,39,20,51.2821,0.5658,mao,antes mão
+31,39,20,51.2821,0.5237,mao,antes mão
+32,39,21,53.8462,0.6289,mao,antes mão
+33,39,24,61.5385,0.6132,mao,antes mão
+34,39,24,61.5385,0.6421,mao,antes mão
+35,39,20,51.2821,0.5289,mao,antes mão
+36,39,25,64.1026,0.6,mao,antes mão
+37,39,24,61.5385,0.6263,mao,antes mão
+38,39,23,58.9744,0.6763,mao,antes mão
+39,39,22,56.4103,0.55,mao,antes mão
+40,39,19,48.7179,0.6237,mao,antes mão
+41,39,22,56.4103,0.5605,mao,antes mão
+42,39,20,51.2821,0.5579,mao,antes mão
+43,39,24,61.5385,0.6263,mao,antes mão
+44,39,22,56.4103,0.5895,mao,antes mão
+45,39,19,48.7179,0.5053,mao,antes mão
+46,39,22,56.4103,0.7237,mao,antes mão
+47,39,26,66.6667,0.6605,mao,antes mão
+48,39,23,58.9744,0.6053,mao,antes mão
+50,39,24,61.5385,0.7132,mao,antes mão
+1,30,21,70.0,0.6533,hefmi,antes HEFMI saudáveis
+2,60,35,58.3333,0.5678,hefmi,antes HEFMI saudáveis
+3,60,27,45.0,0.5333,hefmi,antes HEFMI saudáveis
+4,60,34,56.6667,0.6478,hefmi,antes HEFMI saudáveis
+5,60,33,55.0,0.5422,hefmi,antes HEFMI saudáveis
+6,60,29,48.3333,0.45,hefmi,antes HEFMI saudáveis
+7,60,30,50.0,0.5011,hefmi,antes HEFMI saudáveis
+8,60,32,53.3333,0.5144,hefmi,antes HEFMI saudáveis
+9,60,34,56.6667,0.5989,hefmi,antes HEFMI saudáveis
+10,60,31,51.6667,0.6044,hefmi,antes HEFMI saudáveis
+11,60,34,56.6667,0.5856,hefmi,antes HEFMI saudáveis
+12,60,34,56.6667,0.5889,hefmi,antes HEFMI saudáveis
+13,60,37,61.6667,0.6356,hefmi,antes HEFMI saudáveis
+14,60,30,50.0,0.4711,hefmi,antes HEFMI saudáveis
+15,60,27,45.0,0.4422,hefmi,antes HEFMI saudáveis
+16,60,31,51.6667,0.54,hefmi,antes HEFMI saudáveis
+17,60,28,46.6667,0.4911,hefmi,antes HEFMI saudáveis
+18,60,28,46.6667,0.4667,hefmi,antes HEFMI pacientes
+19,60,31,51.6667,0.5178,hefmi,antes HEFMI pacientes
+20,60,27,45.0,0.4622,hefmi,antes HEFMI pacientes
+21,60,35,58.3333,0.58,hefmi,antes HEFMI pacientes
+22,60,32,53.3333,0.5133,hefmi,antes HEFMI pacientes
+23,30,15,50.0,0.4978,hefmi,antes HEFMI pacientes
+24,30,20,66.6667,0.7467,hefmi,antes HEFMI pacientes
+26,30,13,43.3333,0.3822,hefmi,antes HEFMI pacientes
+27,60,29,48.3333,0.4333,hefmi,antes HEFMI pacientes
+28,30,18,60.0,0.6133,hefmi,antes HEFMI pacientes
+29,60,30,50.0,0.5144,hefmi,antes HEFMI pacientes
+30,60,25,41.6667,0.3944,hefmi,antes HEFMI pacientes
+31,60,27,45.0,0.4878,hefmi,antes HEFMI pacientes
+32,30,18,60.0,0.5156,hefmi,antes HEFMI pacientes
+33,30,12,40.0,0.3689,hefmi,antes HEFMI pacientes
+34,30,16,53.3333,0.6533,hefmi,antes HEFMI pacientes
+35,30,12,40.0,0.4578,hefmi,antes HEFMI pacientes
+36,30,18,60.0,0.5822,hefmi,antes HEFMI pacientes
+37,30,11,36.6667,0.3556,hefmi,antes HEFMI pacientes
+1,40,17,42.5,0.44,mao,só saudáveis do Lee2019
+2,40,20,50.0,0.37,mao,só saudáveis do Lee2019
+3,40,22,55.0,0.5575,mao,só saudáveis do Lee2019
+4,40,18,45.0,0.455,mao,só saudáveis do Lee2019
+6,40,20,50.0,0.51,mao,só saudáveis do Lee2019
+7,40,23,57.5,0.6525,mao,só saudáveis do Lee2019
+8,40,12,30.0,0.3275,mao,só saudáveis do Lee2019
+9,40,24,60.0,0.64,mao,só saudáveis do Lee2019
+10,40,24,60.0,0.6275,mao,só saudáveis do Lee2019
+11,40,22,55.0,0.6,mao,só saudáveis do Lee2019
+12,40,27,67.5,0.6475,mao,só saudáveis do Lee2019
+13,40,21,52.5,0.5775,mao,só saudáveis do Lee2019
+14,40,17,42.5,0.39,mao,só saudáveis do Lee2019
+16,40,19,47.5,0.505,mao,só saudáveis do Lee2019
+17,40,13,32.5,0.3225,mao,só saudáveis do Lee2019
+18,40,28,70.0,0.7375,mao,só saudáveis do Lee2019
+19,40,20,50.0,0.5375,mao,só saudáveis do Lee2019
+20,40,25,62.5,0.6525,mao,só saudáveis do Lee2019
+21,40,20,50.0,0.4925,mao,só saudáveis do Lee2019
+22,40,26,65.0,0.7475,mao,só saudáveis do Lee2019
+23,40,27,67.5,0.7975,mao,só saudáveis do Lee2019
+24,40,17,42.5,0.375,mao,só saudáveis do Lee2019
+25,40,22,55.0,0.5675,mao,só saudáveis do Lee2019
+26,40,17,42.5,0.515,mao,só saudáveis do Lee2019
+27,40,17,42.5,0.425,mao,só saudáveis do Lee2019
+28,40,18,45.0,0.54,mao,só saudáveis do Lee2019
+29,40,27,67.5,0.73,mao,só saudáveis do Lee2019
+30,40,17,42.5,0.325,mao,só saudáveis do Lee2019
+31,40,24,60.0,0.665,mao,só saudáveis do Lee2019
+32,40,20,50.0,0.5625,mao,só saudáveis do Lee2019
+33,40,20,50.0,0.5175,mao,só saudáveis do Lee2019
+34,40,20,50.0,0.47,mao,só saudáveis do Lee2019
+35,40,18,45.0,0.4775,mao,só saudáveis do Lee2019
+36,40,18,45.0,0.4775,mao,só saudáveis do Lee2019
+37,40,26,65.0,0.645,mao,só saudáveis do Lee2019
+38,40,22,55.0,0.59,mao,só saudáveis do Lee2019
+39,40,24,60.0,0.6175,mao,só saudáveis do Lee2019
+40,40,28,70.0,0.62,mao,só saudáveis do Lee2019
+41,40,21,52.5,0.62,mao,só saudáveis do Lee2019
+42,40,22,55.0,0.56,mao,só saudáveis do Lee2019
+43,40,23,57.5,0.6625,mao,só saudáveis do Lee2019
+44,40,19,47.5,0.6475,mao,só saudáveis do Lee2019
+45,40,21,52.5,0.5275,mao,só saudáveis do Lee2019
+46,40,23,57.5,0.5775,mao,só saudáveis do Lee2019
+47,40,20,50.0,0.515,mao,só saudáveis do Lee2019
+48,40,23,57.5,0.4775,mao,só saudáveis do Lee2019
+50,40,24,60.0,0.5825,mao,só saudáveis do Lee2019
+1,40,18,45.0,0.375,mao,pacientes e saudáveis
+2,40,19,47.5,0.415,mao,pacientes e saudáveis
+3,40,18,45.0,0.48,mao,pacientes e saudáveis
+4,40,20,50.0,0.45,mao,pacientes e saudáveis
+6,40,19,47.5,0.4425,mao,pacientes e saudáveis
+7,40,21,52.5,0.5025,mao,pacientes e saudáveis
+8,40,24,60.0,0.52,mao,pacientes e saudáveis
+9,40,23,57.5,0.69,mao,pacientes e saudáveis
+10,40,24,60.0,0.5675,mao,pacientes e saudáveis
+11,40,22,55.0,0.8625,mao,pacientes e saudáveis
+12,40,25,62.5,0.6275,mao,pacientes e saudáveis
+13,40,21,52.5,0.59,mao,pacientes e saudáveis
+14,40,18,45.0,0.4525,mao,pacientes e saudáveis
+16,40,23,57.5,0.5625,mao,pacientes e saudáveis
+17,40,17,42.5,0.4,mao,pacientes e saudáveis
+18,40,23,57.5,0.63,mao,pacientes e saudáveis
+19,40,17,42.5,0.4775,mao,pacientes e saudáveis
+20,40,22,55.0,0.6825,mao,pacientes e saudáveis
+21,40,21,52.5,0.4725,mao,pacientes e saudáveis
+22,40,26,65.0,0.75,mao,pacientes e saudáveis
+23,40,32,80.0,0.8375,mao,pacientes e saudáveis
+24,40,21,52.5,0.4525,mao,pacientes e saudáveis
+25,40,20,50.0,0.545,mao,pacientes e saudáveis
+26,40,26,65.0,0.5775,mao,pacientes e saudáveis
+27,40,19,47.5,0.405,mao,pacientes e saudáveis
+28,40,14,35.0,0.3225,mao,pacientes e saudáveis
+29,40,20,50.0,0.5675,mao,pacientes e saudáveis
+30,40,17,42.5,0.39,mao,pacientes e saudáveis
+31,40,24,60.0,0.68,mao,pacientes e saudáveis
+32,40,24,60.0,0.615,mao,pacientes e saudáveis
+33,40,20,50.0,0.4575,mao,pacientes e saudáveis
+34,40,22,55.0,0.5125,mao,pacientes e saudáveis
+35,40,14,35.0,0.3625,mao,pacientes e saudáveis
+36,40,18,45.0,0.465,mao,pacientes e saudáveis
+37,40,23,57.5,0.61,mao,pacientes e saudáveis
+38,40,23,57.5,0.63,mao,pacientes e saudáveis
+39,40,21,52.5,0.5625,mao,pacientes e saudáveis
+40,40,26,65.0,0.695,mao,pacientes e saudáveis
+41,40,22,55.0,0.61,mao,pacientes e saudáveis
+42,40,22,55.0,0.5275,mao,pacientes e saudáveis
+43,40,24,60.0,0.7025,mao,pacientes e saudáveis
+44,40,24,60.0,0.605,mao,pacientes e saudáveis
+45,40,22,55.0,0.53,mao,pacientes e saudáveis
+46,40,20,50.0,0.53,mao,pacientes e saudáveis
+47,40,18,45.0,0.525,mao,pacientes e saudáveis
+48,40,17,42.5,0.505,mao,pacientes e saudáveis
+50,40,21,52.5,0.5675,mao,pacientes e saudáveis
+1,40,17,42.5,0.3925,mao,com possíveis cópias
+2,40,22,55.0,0.4525,mao,com possíveis cópias
+3,40,24,60.0,0.6,mao,com possíveis cópias
+4,40,18,45.0,0.4275,mao,com possíveis cópias
+5,40,18,45.0,0.4275,mao,com possíveis cópias
+6,40,20,50.0,0.5375,mao,com possíveis cópias
+7,40,22,55.0,0.5,mao,com possíveis cópias
+8,40,21,52.5,0.495,mao,com possíveis cópias
+9,40,21,52.5,0.64,mao,com possíveis cópias
+10,40,17,42.5,0.535,mao,com possíveis cópias
+11,40,20,50.0,0.5275,mao,com possíveis cópias
+12,40,23,57.5,0.615,mao,com possíveis cópias
+13,40,21,52.5,0.55,mao,com possíveis cópias
+14,40,20,50.0,0.4625,mao,com possíveis cópias
+15,40,20,50.0,0.53,mao,com possíveis cópias
+16,40,23,57.5,0.5675,mao,com possíveis cópias
+17,40,20,50.0,0.495,mao,com possíveis cópias
+18,40,21,52.5,0.55,mao,com possíveis cópias
+19,40,17,42.5,0.4975,mao,com possíveis cópias
+20,40,21,52.5,0.5375,mao,com possíveis cópias
+21,40,20,50.0,0.4475,mao,com possíveis cópias
+22,40,23,57.5,0.695,mao,com possíveis cópias
+23,40,28,70.0,0.805,mao,com possíveis cópias
+24,40,20,50.0,0.575,mao,com possíveis cópias
+25,40,18,45.0,0.3725,mao,com possíveis cópias
+26,40,20,50.0,0.58,mao,com possíveis cópias
+27,40,19,47.5,0.49,mao,com possíveis cópias
+28,40,13,32.5,0.175,mao,com possíveis cópias
+29,40,21,52.5,0.41,mao,com possíveis cópias
+30,40,20,50.0,0.465,mao,com possíveis cópias
+31,40,26,65.0,0.7375,mao,com possíveis cópias
+32,40,17,42.5,0.555,mao,com possíveis cópias
+33,40,21,52.5,0.585,mao,com possíveis cópias
+34,40,23,57.5,0.49,mao,com possíveis cópias
+35,40,15,37.5,0.43,mao,com possíveis cópias
+36,40,18,45.0,0.5375,mao,com possíveis cópias
+37,40,22,55.0,0.595,mao,com possíveis cópias
+38,40,25,62.5,0.615,mao,com possíveis cópias
+39,40,21,52.5,0.52,mao,com possíveis cópias
+40,40,29,72.5,0.7025,mao,com possíveis cópias
+41,40,24,60.0,0.62,mao,com possíveis cópias
+42,40,13,32.5,0.265,mao,com possíveis cópias
+43,40,25,62.5,0.675,mao,com possíveis cópias
+44,40,25,62.5,0.655,mao,com possíveis cópias
+45,40,21,52.5,0.5225,mao,com possíveis cópias
+46,40,20,50.0,0.525,mao,com possíveis cópias
+47,40,20,50.0,0.52,mao,com possíveis cópias
+48,40,17,42.5,0.44,mao,com possíveis cópias
+49,40,18,45.0,0.5175,mao,com possíveis cópias
+50,40,22,55.0,0.5475,mao,com possíveis cópias
