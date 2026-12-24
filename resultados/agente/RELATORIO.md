@@ -175,3 +175,4 @@ Lee2019, WBCIC-SHU, Zhou2020 e Kalunga2016 já foram usadas e não servem mais p
 | 5 | O ganho se confirma em base nova? | [fase5](fase5/resumo.md) |
 | 6 | O sistema consegue ficar parado? | [fase6](fase6/resumo.md), [protocolo](fase6/protocolo.md) |
 | 7 | O controle por SSVEP sabe ficar parado? | [fase7](fase7/resumo.md), [protocolo](fase7/protocolo.md), [proposta](fase7/proposta.md) |
+| 8 | O método funciona em pacientes depois do AVC? | [proposta](fase8/proposta.md), não executada |
