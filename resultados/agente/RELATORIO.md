@@ -147,7 +147,10 @@ No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se dis
 2. **Não usar imagética motora sozinha como comando contínuo.** Com 8 canais e este método, ela só faz sentido quando o sistema já sabe que a pessoa vai comandar.
 3. **Para controlar um aparelho, seguir com SSVEP.** Falta responder mais sem voltar a disparar. A calibração na pessoa é a melhor pista.
 4. **Confirmar em dados novos**, com repouso longo e as luzes piscando à vista. Não achei base pública boa para isso. Gravar com pessoas exige comitê de ética e triagem de epilepsia.
-5. **Antes de construir, responder por que EEG e não um rastreador de olhos**, já que o SSVEP também exige dirigir o olhar.
+5. **Para quem controla bem o olhar, comparar com um rastreador de olhos antes de construir.** O público definido pelo Breno em 24/12/2026 é esse, e a evidência favorece o rastreador **[terceiros, via PubMed]**:
+   - Em 32 pessoas saudáveis, entre as 18 que usaram os três sistemas, o rastreador foi mais rápido e certeiro que o SSVEP (71 s e 98% contra 207 s e 91%). Mas 22% das pessoas não o controlaram; com o híbrido dos dois, foram 9% ([Stawicki et al., 2017](https://doi.org/10.3390/brainsci7040035)).
+   - Em pessoas com deficiência motora grave, o rastreador superou um P300 em velocidade e facilidade de uso, com menos esforço ([Pasqualotto et al., 2015](https://doi.org/10.1177/1545968315575611)).
+   - Papel possível do EEG: **confirmar a intenção**, porque o rastreador não distingue olhar de querer. **[suposição]** de que valha o custo: não foi medido aqui.
 6. **EEGNet só em outra base nova**, com janela longe da pista e registro dos olhos declarados antes.
 
 Lee2019, WBCIC-SHU, Zhou2020 e Kalunga2016 já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.

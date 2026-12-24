@@ -267,3 +267,7 @@
 - Observações feitas depois do resultado, marcadas como tal no resumo: ganho da `treinada` sobre a `concorre` por pessoa e desempenho das 15 pessoas perto do acaso na imagética.
 - Desvios do protocolo: nenhum na rodada. As mudanças em relação à proposta são anteriores aos dados.
 - Lee2019 (SSVEP) e Kalunga2016 deixaram de ser bases intocadas.
+
+## 2026-12-24 02:11 UTC | Depois da Fase 7 | público definido e evidência sobre rastreador de olhos
+- O Breno definiu que o usuário controla bem o olhar. Artigos consultados pelo PubMed, resumidos no passo 5 do `RELATORIO.md`: a evidência favorece o rastreador de olhos; o EEG poderia servir para confirmar a intenção.
+- Nada foi executado.
