@@ -261,3 +261,9 @@
 - `concorre` x `limiar_confirma`: 68,2% x 68,7% de comandos corretos, −0,51 [−2,35; +1,33], p 0,89.
 - **Critério: não atendido.** 1: não. 2, até 1 falso/min: **sim em A (0,07), B (0,62) e C (0,64)**. 3: 68,2% corretos, abaixo de 80%; trocados 0,2%, dentro do limite.
 - Em andamento: conferência por código separado.
+
+## 2026-12-24 01:57 UTC | Fase 7 | conferência e encerramento
+- Código separado, do sinal bruto às medidas: 0 diferenças em 456 linhas (`fase7/conferencia_independente.txt`).
+- Observações feitas depois do resultado, marcadas como tal no resumo: ganho da `treinada` sobre a `concorre` por pessoa e desempenho das 15 pessoas perto do acaso na imagética.
+- Desvios do protocolo: nenhum na rodada. As mudanças em relação à proposta são anteriores aos dados.
+- Lee2019 (SSVEP) e Kalunga2016 deixaram de ser bases intocadas.

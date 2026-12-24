@@ -1,12 +1,13 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026, atualizado em 24/12/2026 com a Fase 6. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md).
+22/12/2026, atualizado em 24/12/2026 com as Fases 6 e 7. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e a Fase 7, acrescentada depois.
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
 - **O que funcionou:** corrigir o alinhamento do sinal aos poucos, durante o uso, sem pedir nada a mais à pessoa. A direção se repetiu nas cinco bases testadas.
 - **O que ficou em aberto:** uma rede neural pequena, a EEGNet, chegou a 70,7%. O teste em uma base nova deu positivo, mas o ganho desapareceu longe da pista visual. **Não recomendo adotá-la ainda.**
-- **O que impede o uso real:** o sistema não sabe ficar parado. Com a pessoa em repouso, ele disparou 21,5 comandos falsos por minuto, e a meta era 1. Os testes anteriores só escolhiam entre esquerda e direita, com o início da tentativa já conhecido.
+- **O que impede usar a imagética como controle contínuo:** ela não sabe ficar parada. Com a pessoa em repouso, o sistema disparou 21,5 comandos falsos por minuto, e a meta era 1. Os testes anteriores só escolhiam entre esquerda e direita, com o início da tentativa já conhecido.
+- **O caminho mais promissor para controlar um aparelho:** SSVEP, com uma luz piscando para cada comando. Ficou em até 0,6 comando falso por minuto, mas só 68% dos comandos saíram corretos, e a meta era 80%.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.
@@ -84,7 +85,27 @@ Tudo **[medido]**, em teste único com código congelado. **A meta não foi atin
 - Nesta base, esquerda x direita também foi mais fraco: 56,9% em outro dia. Não separamos o efeito da base do efeito das mudanças para uso ao vivo.
 - Detalhes em [`fase6/resumo.md`](fase6/resumo.md).
 
-## 4. O que foi descartado
+## 4. E com outro tipo de sinal?
+
+O Breno definiu que o produto é para controlar um aparelho. A Fase 7 testou então o SSVEP: a pessoa olha para uma luz que pisca, e cada luz é um comando. Seis canais na parte de trás da cabeça, sem calibrar a pessoa.
+
+| | Meta | Medido |
+|---|---|---|
+| Falsos por minuto, olhando uma luz neutra (54 pessoas) | até 1 | **0,07** [0,01; 0,13] |
+| Falsos por minuto, no intervalo sem luzes (54 pessoas) | até 1 | **0,62** [0,34; 0,90] |
+| Falsos por minuto, fixando um ponto com as luzes piscando (12 pessoas) | até 1 | **0,64** [−0,10; 1,37] |
+| Comandos corretos, em outro dia (54 pessoas) | ao menos 80% | **68,2%** [62,4; 74,0] |
+| Comandos trocados | até 5% | **0,2%** |
+
+Tudo **[medido]**, com código congelado e uma única rodada. **O critério completo não foi atendido.** A meta de ficar parado, sim.
+
+- **O erro típico é não responder a tempo:** 32% dos comandos se perderam em luzes acesas por 4 s.
+- **Calibrar na pessoa** levou a 79,5% de comandos corretos e 1,04 falso por minuto. Ficou por pouco fora dos dois limites e precisa de dados novos para confirmar.
+- **Quem falha na imagética pode conseguir aqui:** 14 das 15 pessoas perto do acaso na imagética distinguem as luzes em 70% ou mais das vezes (observado depois do resultado).
+- **Limites sérios:** exige dirigir o olhar, luz piscando pode provocar crises em quem tem epilepsia fotossensível, e o repouso com luzes à vista só foi medido por 8 minutos.
+- Detalhes em [`fase7/resumo.md`](fase7/resumo.md).
+
+## 5. O que foi descartado
 
 | Ideia | Diferença para a base | Conclusão **[medido]** |
 |---|---|---|
@@ -97,7 +118,7 @@ Tudo **[medido]**, em teste único com código congelado. **A meta não foi atin
 
 "Descartada" vale para a configuração testada. Duas variantes exploratórias ficaram um pouco acima da base e só merecem teste em dados novos: RPA sem rotação (+1,0) e nove faixas sem seleção (+1,5).
 
-## 5. Quem fica perto do acaso
+## 6. Quem fica perto do acaso
 
 No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se distingue de sorte. Com o alinhamento atualizado, são 15. **Não há uma causa única [medido]:**
 
@@ -113,23 +134,25 @@ No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se dis
 - **"Sem sinal detectado" não é "sem sinal".** Uma gravação com acerto real de 60% só seria reconhecida em 38% dos dias.
 - Os perfis descrevem a gravação e o método, nunca a capacidade da pessoa.
 
-## 6. O que não dá para afirmar
+## 7. O que não dá para afirmar
 
 - Que o sistema funcione ao vivo, com hardware barato ou com pacientes. Nada disso foi testado. Em uso contínuo simulado, com gravações, ele falhou.
 - Que o tempo de resposta seja o medido. A previsão leva cerca de 1 ms neste computador, mas o filtro das Fases 0 a 5 olha alguns segundos à frente e não serve ao vivo. A Fase 6 usou um filtro que serve, e os comandos saíram cerca de 4 s depois da pista.
 - Que a EEGNet decodifique melhor a imagética motora em geral.
 - Que as 40 tentativas levem menos de 7 minutos em qualquer protocolo. No Lee2019, foram **7,3 minutos [medido]**, sem contar a colocação da touca.
 
-## 7. Próximo passo recomendado
+## 8. Próximo passo recomendado
 
 1. **Adotar CSP+LDA com alinhamento atualizado como base.** É simples, treina em menos de 1 segundo, e o ganho apareceu nas cinco bases.
 2. **Não usar imagética motora sozinha como comando contínuo.** Com 8 canais e este método, ela só faz sentido quando o sistema já sabe que a pessoa vai comandar.
-3. **Para controlar um aparelho, testar SSVEP com uma luz por comando**, com a mesma métrica de comandos falsos por minuto. **[suposição]** de que funcione melhor: nada disso foi medido aqui. O protocolo sugerido está em [`fase7/proposta.md`](fase7/proposta.md) e **não foi executado**.
-4. **Só depois voltar à EEGNet**, em outra base nova, com janela longe da pista e registro dos olhos declarados antes.
+3. **Para controlar um aparelho, seguir com SSVEP.** Falta responder mais sem voltar a disparar. A calibração na pessoa é a melhor pista.
+4. **Confirmar em dados novos**, com repouso longo e as luzes piscando à vista. Não achei base pública boa para isso. Gravar com pessoas exige comitê de ética e triagem de epilepsia.
+5. **Antes de construir, responder por que EEG e não um rastreador de olhos**, já que o SSVEP também exige dirigir o olhar.
+6. **EEGNet só em outra base nova**, com janela longe da pista e registro dos olhos declarados antes.
 
-Lee2019, WBCIC-SHU e Zhou2020 já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
+Lee2019, WBCIC-SHU, Zhou2020 e Kalunga2016 já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
 
-## 8. Como os resultados foram protegidos
+## 9. Como os resultados foram protegidos
 
 - Cada protocolo foi enviado antes dos resultados. Todas as variantes foram relatadas, inclusive as que não funcionaram.
 - Os testes de vazamento cobriram pessoa-alvo fora do treino, futuro sem efeito no passado e rótulos embaralhados perto de 50%.
@@ -148,4 +171,4 @@ Lee2019, WBCIC-SHU e Zhou2020 já foram usadas e não servem mais para confirmar
 | 4a, 4b | Várias faixas? Rede neural? | [fase4a](fase4a/resumo.md), [fase4b](fase4b/resumo.md) |
 | 5 | O ganho se confirma em base nova? | [fase5](fase5/resumo.md) |
 | 6 | O sistema consegue ficar parado? | [fase6](fase6/resumo.md), [protocolo](fase6/protocolo.md) |
-| 7 | O controle por SSVEP sabe ficar parado? | [proposta](fase7/proposta.md), não executada |
+| 7 | O controle por SSVEP sabe ficar parado? | [fase7](fase7/resumo.md), [protocolo](fase7/protocolo.md), [proposta](fase7/proposta.md) |

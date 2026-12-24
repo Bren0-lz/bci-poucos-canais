@@ -1,6 +1,6 @@
 # Fase 7: proposta de controle por luzes (SSVEP) que saiba ficar parado
 
-**Proposta para decisão do Breno.** Nada foi executado: nenhum EEG baixado, nenhum acerto calculado. Foram lidos só metadados públicos e artigos. Os limites numéricos são **sugestões**.
+**Aprovada e executada em 24/12/2026: ver o [resumo](resumo.md) e o [protocolo](protocolo.md), que muda o teste principal.** O texto abaixo é o da proposta, escrito antes de qualquer dado.
 
 **Versão 2, de 24/12/2026.** O Breno definiu que o produto é para **controlar um aparelho**, e não para reabilitação. O caminho principal deixou de ser "luz que liga, imagética que escolhe o lado" e passou a ser **uma luz para cada comando, sem imagética**. A versão 1 está no histórico do Git.
 

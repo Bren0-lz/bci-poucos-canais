@@ -1,0 +1,3 @@
+Conferência independente, experimentos/testes/conferencia_fase7.py: limiar_confirma e concorre, 6 canais, do sinal bruto às medidas.
+lee: 432 linhas, sem par: 0; diferenças em {'limiar': 0, 'falsos': 0, 'corretos': 0, 'trocados': 0, 'falsos_int': 0}
+kalunga: 24 linhas, sem par: 0; diferenças em {'limiar': 0, 'falsos': 0, 'corretos': 0, 'trocados': 0}
