@@ -229,3 +229,10 @@
 - Diagnóstico exploratório posterior (`fase6/diagnostico.txt`): com até 1 falso/min e limiar ideal, restam 7,4% dos comandos.
 - Desvios do protocolo: nenhum na rodada. Emendas 1 e 2 são anteriores aos dias 2 a 7.
 - **Todas as fases planejadas estão encerradas.** A Zhou2020 deixou de ser base intocada.
+
+## 2026-12-24 01:40 UTC | Fase 7 | só proposta de protocolo
+- Pedido do Breno: escrever a proposta do "liga e desliga" por SSVEP ou P300. Entrega: `fase7/proposta.md`. Nada foi executado; nenhum EEG baixado.
+- Lidos: metadados de seis bases no espelho NEMAR e artigos pelo PubMed.
+- Sugestão: SSVEP do Lee2019, com as mesmas 54 pessoas da imagética. Limitação principal: a base não tem a pessoa em repouso com as luzes piscando à vista.
+- Achado: na Kalunga2016, o repouso vem em bloco no começo em 23 de 30 gravações, e as sessões ficam a minutos umas das outras, ao contrário do que diz a descrição.
+- Próximo passo: decisão do Breno.
