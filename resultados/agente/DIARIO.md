@@ -255,3 +255,9 @@
 - **Regra de parada: segue.** 4 luzes 92,9%; `concorre` com 66,8% de comandos corretos no dia 1.
 - **Registrado antes do teste:** o dia 1 indica que `concorre` deve ficar abaixo dos 80% e empatar com `limiar_confirma`, e que `treinada` (80,7%) iria melhor. A principal **não** foi trocada; `treinada` continua secundária.
 - Congelados 11 arquivos. Nenhum EEG do dia 2, nem do restante do Kalunga2016, foi baixado.
+
+## 2026-12-24 01:53 UTC | Fase 7 | rodada única pontuada
+- Congelamento `b8a80c9` enviado antes dos dados de teste. 54 dias de teste e 12 pessoas do Kalunga2016 válidos; 11 arquivos sem alteração; `relatar` executado uma vez.
+- `concorre` x `limiar_confirma`: 68,2% x 68,7% de comandos corretos, −0,51 [−2,35; +1,33], p 0,89.
+- **Critério: não atendido.** 1: não. 2, até 1 falso/min: **sim em A (0,07), B (0,62) e C (0,64)**. 3: 68,2% corretos, abaixo de 80%; trocados 0,2%, dentro do limite.
+- Em andamento: conferência por código separado.

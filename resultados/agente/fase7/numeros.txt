@@ -1,0 +1,54 @@
+pessoas: Lee2019 54, Kalunga2016 12
+
+TESTE PRINCIPAL, comandos corretos: concorre - limiar_confirma (Lee2019, dia 2)
+  68.17 [62.35; 73.98] x 68.68 [63.07; 74.29]; diferença -0.51 [-2.35; 1.33]; Wilcoxon p 0.8918; melhoram 29, pioram 22, iguais 3
+  1. mais corretos com p < 0,05: False
+  2. até 1 falso/min: A 0.07 [0.01; 0.13] -> True; B 0.62 [0.34; 0.90] -> True; C 0.64 [-0.10; 1.37] -> True
+  3. ao menos 80% corretos: 68.17 [62.35; 73.98] -> False; até 5% trocados: 0.16 [0.03; 0.29] -> True
+  SUCESSO (os três): False
+  falsos em A, concorre - limiar_confirma (teste da proposta, secundário): -0.50 [-0.84; -0.16]; p 4.665e-05
+  pessoas que cumprem sozinhas os limites no Lee2019: 13 de 54
+
+LEE2019, dia 2, 6 canais (média das pessoas [IC95])
+  direto           falsos/min A 60.00 [60.00; 60.00]; B 34.29 [34.29; 34.29]; corretos 90.95 [87.87; 94.03]; trocados 9.05 [5.97; 12.13]; perdidos 0.0
+  limiar_confirma  falsos/min A 0.57 [0.20; 0.95]; B 0.57 [0.26; 0.88]; corretos 68.68 [63.07; 74.29]; trocados 0.40 [0.14; 0.66]; perdidos 30.9
+  concorre         falsos/min A 0.07 [0.01; 0.13]; B 0.62 [0.34; 0.90]; corretos 68.17 [62.35; 73.98]; trocados 0.16 [0.03; 0.29]; perdidos 31.7
+  treinada         falsos/min A 0.10 [0.04; 0.16]; B 1.04 [0.71; 1.37]; corretos 79.52 [73.58; 85.46]; trocados 0.22 [0.09; 0.35]; perdidos 20.3
+  acaso            falsos/min A 15.39; corretos 17.1; trocados 34.2
+
+LEE2019, 3 canais
+  concorre         falsos/min A 0.11 [0.03; 0.18]; B 0.65 [0.36; 0.94]; corretos 63.44 [57.18; 69.71]; trocados 0.23 [0.08; 0.39]; perdidos 36.3
+
+LEE2019, so_testa (Fp1 e Fp2)
+  concorre         falsos/min A 0.55 [0.34; 0.76]; B 0.12 [0.08; 0.15]; corretos 1.65 [0.95; 2.35]; trocados 1.22 [0.76; 1.68]; perdidos 97.1
+
+KALUNGA2016, 6 canais; C = olhar parado com as luzes piscando
+  direto           falsos/min C 60.00 [60.00; 60.00]; corretos 82.78 [75.72; 89.85]; trocados 17.22 [10.15; 24.28]; perdidos 0.0
+  limiar_confirma  falsos/min C 0.47 [-0.27; 1.21]; corretos 54.14 [38.03; 70.25]; trocados 1.78 [-0.29; 3.86]; perdidos 44.1
+  concorre         falsos/min C 0.64 [-0.10; 1.37]; corretos 46.42 [30.68; 62.16]; trocados 0.53 [-0.31; 1.37]; perdidos 53.0
+
+KALUNGA2016, 3 canais
+  concorre         falsos/min C 0.70 [-0.22; 1.62]; corretos 25.93 [11.78; 40.09]; trocados 1.07 [-0.51; 2.65]; perdidos 73.0
+  concorre, repousos em bloco: 0.62 [-0.19; 1.44] (11 pessoas); misturados: 2.25 [-16.81; 21.31] (2 pessoas)
+  falsos no total em C: 7 em 8.0 min
+
+POR LUZ NEUTRA, concorre, 6 canais
+  5.45 Hz: falsos/min A 0.20; B 0.56; corretos 80.1
+  6.67 Hz: falsos/min A 0.04; B 0.78; corretos 64.4
+  8.57 Hz: falsos/min A 0.02; B 0.48; corretos 61.5
+  12.0 Hz: falsos/min A 0.02; B 0.67; corretos 66.6
+
+TEMPO: comando correto sai 3.02 s após a luz acender (Lee2019, concorre)
+ENTRE AS 4 LUZES, sabendo que a pessoa olha para uma: 6 canais 93.52 [90.54; 96.50]; 3 canais 91.76 [88.41; 95.11]; testa 32.83 [30.60; 35.07]; Kalunga2016, 3 luzes 82.80 [74.27; 91.32]
+  pessoas abaixo de 70%, 6 canais: 3 de 54
+IMAGÉTICA nas mesmas pessoas (2 lados, 40 tentativas, Fase 1): 68.31 [64.42; 72.21]
+HÍBRIDO: uma luz liga em 68.17 [62.35; 73.98]% com 0.02 [0.00; 0.04] falsos/min em A; corretos com a imagética 46.81 [41.59; 52.04]
+
+LIMIAR IDEAL, NÃO UTILIZÁVEL (escolhido no teste): corretos com até 1 falso/min na própria pessoa
+  Lee2019 limiar_confirma  75.37 [69.45; 81.29]
+  Lee2019 concorre         72.81 [66.74; 78.89]
+  Lee2019 treinada         76.43 [69.44; 83.42]
+  Kalunga2016 limiar_confirma  60.52 [46.73; 74.32]
+  Kalunga2016 concorre         51.85 [36.33; 67.37]
+
+LIMIARES: Lee2019 limiar_confirma 3.05 a 3.15; Lee2019 concorre 2.35 a 2.45; Lee2019 treinada 0.67 a 0.69; Kalunga2016 limiar_confirma 1.95 a 2.10; Kalunga2016 concorre 1.75 a 1.85
