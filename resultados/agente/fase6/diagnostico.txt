@@ -1,0 +1,32 @@
+DIAGNÓSTICO EXPLORATÓRIO, posterior ao resultado. NÃO utilizável: o limiar é escolhido olhando o teste. Código: experimentos/testes/diagnostico_fase6.py
+
+limiar_confirma, limiar ideal para até 1 falso(s)/min: corretos 2.43 [1.48; 3.38]%, trocados 1.3%; mediana de corretos 1.9%; melhor pessoa 7.9%
+limiar_confirma, limiar ideal para até 5 falso(s)/min: corretos 9.73 [7.30; 12.15]%, trocados 5.8%; mediana de corretos 8.0%; melhor pessoa 23.1%
+repouso_confirma, limiar ideal para até 1 falso(s)/min: corretos 7.43 [3.09; 11.76]%, trocados 4.8%; mediana de corretos 3.7%; melhor pessoa 35.9%
+repouso_confirma, limiar ideal para até 5 falso(s)/min: corretos 19.85 [13.24; 26.45]%, trocados 14.5%; mediana de corretos 13.1%; melhor pessoa 54.7%
+
+por pessoa, repouso_confirma (média dos dias de teste)
+         falsos_min  corretos  trocados    auc   lado  lim_ate1  lim_ate5  rep_ate1  rep_ate5
+sujeito                                                                                      
+1            25.603    52.426    35.539  0.561  0.601     1.651     9.683     3.162    11.504
+2            21.777    38.721    38.707  0.681  0.506     2.402    11.349     8.144    21.760
+3            22.948    48.153    39.675  0.673  0.552     0.835     5.718     4.328    17.158
+4            28.911    46.647    49.023  0.575  0.493     1.531     8.092     2.367    11.304
+5            21.830    46.356    40.403  0.809  0.536     1.111     6.391     3.333    27.556
+6            18.477    49.203    35.577  0.834  0.573     3.070     8.099     9.934    28.151
+7            21.750    22.778    18.611  0.256  0.569     7.361    19.306     0.278     3.194
+8            22.500    39.861    41.667  0.528  0.483     0.417     4.306     1.528     8.194
+9            20.059    52.620    27.143  0.704  0.643     4.662    17.181     9.718    29.538
+10           26.229    44.802    43.436  0.462  0.511     2.092     9.491     1.250     6.959
+11           25.920    47.168    41.769  0.555  0.546     2.307    11.377     1.111     7.651
+12           13.083    32.105    31.984  0.647  0.485     1.809     6.962     3.611    13.333
+13           25.033    49.306    38.278  0.616  0.583     0.861     6.361     2.833    12.778
+14           20.250    56.806    32.917  0.910  0.621     2.222     7.917    19.861    42.778
+15           14.583    63.639    25.306  0.908  0.712     2.917    15.611    35.889    54.667
+16           18.437    41.944    33.333  0.641  0.540     0.694     4.444     3.750    11.944
+17           27.832    43.750    46.944  0.580  0.468     2.083     5.972     3.750    11.111
+18           14.583    54.722    29.167  0.835  0.653     7.917    23.056    25.417    43.750
+19           28.417    57.500    33.333  0.459  0.638     1.528     6.389     1.806     9.028
+20           12.282    50.341    26.019  0.740  0.659     1.183     6.801     6.439    24.543
+
+Spearman entre AUC e acerto do lado: 0.43

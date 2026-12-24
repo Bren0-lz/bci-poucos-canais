@@ -1,12 +1,12 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md).
+22/12/2026, atualizado em 24/12/2026 com a Fase 6. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md).
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
-- **O que funcionou:** corrigir o alinhamento do sinal aos poucos, durante o uso, sem pedir nada a mais à pessoa. A direção se repetiu nas quatro bases testadas.
+- **O que funcionou:** corrigir o alinhamento do sinal aos poucos, durante o uso, sem pedir nada a mais à pessoa. A direção se repetiu nas cinco bases testadas.
 - **O que ficou em aberto:** uma rede neural pequena, a EEGNet, chegou a 70,7%. O teste em uma base nova deu positivo, mas o ganho desapareceu longe da pista visual. **Não recomendo adotá-la ainda.**
-- **O que falta para uso real:** o sistema ainda não sabe ficar parado. Todos os testes só escolhem entre esquerda e direita, com o início da tentativa já conhecido.
+- **O que impede o uso real:** o sistema não sabe ficar parado. Com a pessoa em repouso, ele disparou 21,5 comandos falsos por minuto, e a meta era 1. Os testes anteriores só escolhiam entre esquerda e direita, com o início da tentativa já conhecido.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.
@@ -36,6 +36,7 @@ O sinal muda de um dia para outro. Antes, o sistema usava no dia 2 a referência
 | BCI IV 2a, 8 canais | 9 | +2,0 | +3,7 | só a direção |
 | BCI IV 2b, 3 canais | 9 | +0,8 | +3,2 | só a direção |
 | WBCIC-SHU, 7 canais, última sessão | 50 e 51 | +3,7 [+2,0; +5,3] | +3,1 [+1,7; +4,5] | descritivo, declarado como secundário |
+| Zhou2020, 8 canais, dias 2 a 7 | 20 | +1,7 [+0,4; +3,0] | não medido | descritivo, declarado como secundário |
 
 Tudo **[medido]**. A técnica já existe na literatura: **não é uma novidade deste projeto**. O que medimos foi o tamanho do ganho com poucos canais e pouca calibração.
 
@@ -65,7 +66,25 @@ Exploratório e posterior ao resultado **[medido]**: código separado, uma rede 
 
 Em uso real não há um vídeo diferente para cada mão antes do comando. Por isso, **os 73% não devem ser citados como desempenho esperado do sistema**.
 
-## 3. O que foi descartado
+## 3. O sistema consegue ficar parado?
+
+Um decodificador que só conhece "esquerda" e "direita" transforma repouso em comando. A Fase 6 testou se dá para evitar isso, em outra base que o projeto nunca tinha usado: 20 pessoas, 7 dias, com repouso instruído. Tudo usou só o passado, como em uso ao vivo.
+
+| Regra de ação | Comandos falsos por minuto | Comandos corretos |
+|---|---|---|
+| Agir sempre | 60,0 | 57,8% |
+| Exigir confiança e 1 s de confirmação | 26,3 | 50,7% |
+| **Detectar repouso primeiro e confirmar** | **21,5** [19,2; 23,9] | **46,9%** [42,7; 51,2] |
+| Meta fixada antes | até 1 | ao menos 50% |
+
+Tudo **[medido]**, em teste único com código congelado. **A meta não foi atingida.**
+
+- O detector de repouso ajuda (−4,8 falsos por minuto, p = 0,002), mas muito pouco, e perde comandos corretos.
+- **Não é questão de ajuste.** Mesmo com o limiar ideal, ficar em até 1 falso por minuto deixaria passar só 7% dos comandos (exploratório).
+- Nesta base, esquerda x direita também foi mais fraco: 56,9% em outro dia. Não separamos o efeito da base do efeito das mudanças para uso ao vivo.
+- Detalhes em [`fase6/resumo.md`](fase6/resumo.md).
+
+## 4. O que foi descartado
 
 | Ideia | Diferença para a base | Conclusão **[medido]** |
 |---|---|---|
@@ -78,7 +97,7 @@ Em uso real não há um vídeo diferente para cada mão antes do comando. Por is
 
 "Descartada" vale para a configuração testada. Duas variantes exploratórias ficaram um pouco acima da base e só merecem teste em dados novos: RPA sem rotação (+1,0) e nove faixas sem seleção (+1,5).
 
-## 4. Quem fica perto do acaso
+## 5. Quem fica perto do acaso
 
 No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se distingue de sorte. Com o alinhamento atualizado, são 15. **Não há uma causa única [medido]:**
 
@@ -94,24 +113,23 @@ No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se dis
 - **"Sem sinal detectado" não é "sem sinal".** Uma gravação com acerto real de 60% só seria reconhecida em 38% dos dias.
 - Os perfis descrevem a gravação e o método, nunca a capacidade da pessoa.
 
-## 5. O que não dá para afirmar
+## 6. O que não dá para afirmar
 
-- Que o sistema funcione em uso contínuo, ao vivo, com hardware barato ou com pacientes. Nada disso foi testado.
-- Que o tempo de resposta seja o medido. A previsão leva cerca de 1 ms neste computador, mas o filtro usado olha alguns segundos à frente e **precisa ser trocado para funcionar ao vivo**. O acerto pode mudar.
+- Que o sistema funcione ao vivo, com hardware barato ou com pacientes. Nada disso foi testado. Em uso contínuo simulado, com gravações, ele falhou.
+- Que o tempo de resposta seja o medido. A previsão leva cerca de 1 ms neste computador, mas o filtro das Fases 0 a 5 olha alguns segundos à frente e não serve ao vivo. A Fase 6 usou um filtro que serve, e os comandos saíram cerca de 4 s depois da pista.
 - Que a EEGNet decodifique melhor a imagética motora em geral.
 - Que as 40 tentativas levem menos de 7 minutos em qualquer protocolo. No Lee2019, foram **7,3 minutos [medido]**, sem contar a colocação da touca.
 
-## 6. Próximo passo recomendado
+## 7. Próximo passo recomendado
 
-1. **Adotar CSP+LDA com alinhamento atualizado como base.** É simples, treina em menos de 1 segundo, e o ganho apareceu nas quatro bases.
-2. **Passar do "esquerda ou direita" para "agir ou ficar parado".** Um decodificador que sempre escolhe um lado dispara comandos com a pessoa em repouso. Outro projeto relata de 75 a 90 comandos falsos por minuto **[terceiros]**.
-   O protocolo está pronto em [`fase6/proposta.md`](fase6/proposta.md) e **não foi executado**: depende da decisão do Breno.
-3. **Trocar o filtro por um que funcione ao vivo** e refazer a base com ele. Já está previsto na proposta.
-4. **Só depois voltar à EEGNet**, em outra base nova, com janela longe da pista e registro dos olhos declarados antes. A WBCIC-SHU não serve mais para confirmar.
+1. **Adotar CSP+LDA com alinhamento atualizado como base.** É simples, treina em menos de 1 segundo, e o ganho apareceu nas cinco bases.
+2. **Não usar imagética motora sozinha como comando contínuo.** Com 8 canais e este método, ela só faz sentido quando o sistema já sabe que a pessoa vai comandar.
+3. **Testar um "liga e desliga" separado**, com outro tipo de sinal, como SSVEP ou P300, e a mesma métrica de comandos falsos por minuto. **[suposição]** de que funcione melhor: nada disso foi medido aqui.
+4. **Só depois voltar à EEGNet**, em outra base nova, com janela longe da pista e registro dos olhos declarados antes.
 
-Buscar mais décimos no Lee2019 tem pouco valor: a base já foi usada em todas as fases, e cada nova tentativa aumenta o risco de um ganho falso.
+Lee2019, WBCIC-SHU e Zhou2020 já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
 
-## 7. Como os resultados foram protegidos
+## 8. Como os resultados foram protegidos
 
 - Cada protocolo foi enviado antes dos resultados. Todas as variantes foram relatadas, inclusive as que não funcionaram.
 - Os testes de vazamento cobriram pessoa-alvo fora do treino, futuro sem efeito no passado e rótulos embaralhados perto de 50%.
@@ -129,4 +147,4 @@ Buscar mais décimos no Lee2019 tem pouco valor: a base já foi usada em todas a
 | 3 | Por que parte das gravações falha? | [fase3](fase3/resumo.md) |
 | 4a, 4b | Várias faixas? Rede neural? | [fase4a](fase4a/resumo.md), [fase4b](fase4b/resumo.md) |
 | 5 | O ganho se confirma em base nova? | [fase5](fase5/resumo.md) |
-| 6 | Como medir comandos falsos? | [proposta](fase6/proposta.md) |
+| 6 | O sistema consegue ficar parado? | [fase6](fase6/resumo.md), [protocolo](fase6/protocolo.md) |

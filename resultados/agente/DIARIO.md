@@ -223,3 +223,9 @@
 - 20 pessoas, 119 dias de teste válidos. `repouso_confirma` x `limiar_confirma`: 21,5 x 26,3 falsos/min, −4,82 [−7,72; −1,91], p 0,002; corretos 46,9% x 50,7%.
 - **Critério: não atendido.** (a) sim; (b) até 1 falso/min: não; (c) ao menos 50% de corretos: não.
 - Em andamento: conferência das decisões por código separado.
+
+## 2026-12-24 01:33 UTC | Fase 6 | conferência e encerramento
+- Código separado, do sinal bruto às decisões: 0 de 57.234 diferem; limiares iguais nas 20 pessoas (`fase6/conferencia_independente.txt`).
+- Diagnóstico exploratório posterior (`fase6/diagnostico.txt`): com até 1 falso/min e limiar ideal, restam 7,4% dos comandos.
+- Desvios do protocolo: nenhum na rodada. Emendas 1 e 2 são anteriores aos dias 2 a 7.
+- **Todas as fases planejadas estão encerradas.** A Zhou2020 deixou de ser base intocada.

@@ -1,0 +1,22 @@
+pessoa 2: 0 de 2856 decisões diferem; limiares iguais: True
+pessoa 1: 0 de 2954 decisões diferem; limiares iguais: True
+pessoa 4: 0 de 2866 decisões diferem; limiares iguais: True
+pessoa 3: 0 de 2860 decisões diferem; limiares iguais: True
+pessoa 5: 0 de 2868 decisões diferem; limiares iguais: True
+pessoa 6: 0 de 2856 decisões diferem; limiares iguais: True
+pessoa 7: 0 de 2880 decisões diferem; limiares iguais: True
+pessoa 8: 0 de 2880 decisões diferem; limiares iguais: True
+pessoa 10: 0 de 2864 decisões diferem; limiares iguais: True
+pessoa 12: 0 de 2874 decisões diferem; limiares iguais: True
+pessoa 9: 0 de 2826 decisões diferem; limiares iguais: True
+pessoa 11: 0 de 2950 decisões diferem; limiares iguais: True
+pessoa 13: 0 de 2720 decisões diferem; limiares iguais: True
+pessoa 15: 0 de 2800 decisões diferem; limiares iguais: True
+pessoa 14: 0 de 2880 decisões diferem; limiares iguais: True
+pessoa 16: 0 de 2876 decisões diferem; limiares iguais: True
+pessoa 17: 0 de 2876 decisões diferem; limiares iguais: True
+pessoa 18: 0 de 2880 decisões diferem; limiares iguais: True
+pessoa 19: 0 de 2880 decisões diferem; limiares iguais: True
+pessoa 20: 0 de 2788 decisões diferem; limiares iguais: True
+total: 0 de 57234 decisões diferem; limiares iguais em 20 de 20 pessoas
+médias simples dos dias, sem exclusões (falsos/min limiar_confirma, repouso_confirma; % corretos idem): [26.342 21.525 50.677 46.942]
