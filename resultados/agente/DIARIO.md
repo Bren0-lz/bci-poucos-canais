@@ -277,3 +277,7 @@
 - O Breno quer manter BCI e EEG. Sugestão aceita para detalhar: reabilitação depois do AVC. Entrega: `fase8/proposta.md`. Nada foi executado; nenhum EEG baixado.
 - Lidos na íntegra os artigos das três bases. Achados: três possíveis cópias no Liu2024 (aviso do espelho); ordem sempre alternada no Liu2024 e no HEFMI-ICH; sessões do HEFMI-ICH no mesmo dia; Liu2025 com ordem sorteada, por isso é a principal.
 - Próximo passo: decisão do Breno.
+
+## 2026-12-24 19:40 UTC | Fase 8 | aprovada; protocolo enviado antes dos dados
+- O Breno aprovou a proposta. Protocolo em `fase8/protocolo.md`. Nenhum EEG das três bases foi baixado.
+- Os detalhes de janela, treino e canais seguem a Fase 6, sem ajuste nos pacientes.
