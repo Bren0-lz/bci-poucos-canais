@@ -271,3 +271,4 @@
 ## 2026-12-24 02:11 UTC | Depois da Fase 7 | público definido e evidência sobre rastreador de olhos
 - O Breno definiu que o usuário controla bem o olhar. Artigos consultados pelo PubMed, resumidos no passo 5 do `RELATORIO.md`: a evidência favorece o rastreador de olhos; o EEG poderia servir para confirmar a intenção.
 - Nada foi executado.
+- Correção de leitura: o SSVEP não mede intenção; a resposta à luz é involuntária. Um eventual híbrido precisa ser comparado com a simples espera.
