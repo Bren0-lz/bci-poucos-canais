@@ -308,3 +308,7 @@
 - No mesmo ajuste, a área motora não supera a parte de trás da cabeça (−1,6 [−5,9; 2,7]).
 - Arquivos sem datas: o intervalo entre as avaliações é desconhecido. Pessoas 23 e 24 fora dos testes.
 - Testes sintéticos: 21 de 21.
+
+## 2026-12-25 00:55 UTC | Fase 9 | integridade e congelamento
+- 183 gravações baixadas, tamanho e SHA-256 conferidos. Nenhuma cópia nova: 23 e 24 são pessoas diferentes nas avaliações novas. Antes da pista, 49,1% (p 0,34); rótulos embaralhados, 49,5%.
+- Emenda 1: a avaliação de acompanhamento da pessoa 26 tem uma só gravação e sai. **Nenhum acerto principal foi calculado.**

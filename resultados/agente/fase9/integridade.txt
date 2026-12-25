@@ -1,0 +1,10 @@
+Só controles. Nenhum acerto principal foi calculado aqui.
+
+cópias, pares acima de 0,9: [(('pre', 23, 0), ('pre', 24, 0), 1.0), (('pre', 23, 1), ('pre', 24, 1), 1.0), (('pre', 23, 2), ('pre', 24, 2), 1.0), (('pre', 23, 3), ('pre', 24, 3), 1.0)]; maior correlação entre os demais 0.088
+pessoas fora por cópia, além de 23 e 24: nenhuma; pessoas nos testes: 21
+post: 23 pessoas; tentativas válidas 1859 de 1860
+follow: 22 pessoas; tentativas válidas 1772 de 1773
+antes da pista: 49.11 [46.95; 51.27], p 0.337
+rótulos embaralhados no treino, 5 sorteios: 49.52 (de 47.98 a 50.36)
+
+integridade: SEGUE

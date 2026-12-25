@@ -83,3 +83,7 @@ Protocolo, código e testes sintéticos → download → integridade → congela
 - Benefício clínico, ou efeito do tempo separado do efeito do tratamento.
 - Que o sinal seja imagética motora, se o T4 não passar.
 - Quantos dias a calibração dura.
+
+## Emenda 1, depois do download e antes de qualquer acerto principal
+
+Uma pessoa tem **uma só gravação no acompanhamento**. Como a primeira gravação do dia nunca é pontuada, não sobra tentativa de teste. Essa avaliação sai, e a pessoa fica com a outra, como na regra das avaliações inválidas. Nada mais muda.

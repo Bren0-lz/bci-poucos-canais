@@ -31,7 +31,7 @@ def abrir(covs, ses):
     for f in sorted(glob.glob(f"{covs}/{ses}_s??.npz")):
         with np.load(f) as z:
             d = {k: z[k] for k in z.files}
-        if d["valida"].mean() >= 0.8:
+        if d["valida"].mean() >= 0.8 and d["gravacao"].max() > 0:       # Emenda 1: com uma só gravação, não há tentativa de teste
             r[int(re.search(r"_s(\d+)\.npz", f)[1])] = d
     return r
 
