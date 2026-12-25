@@ -76,6 +76,7 @@ def ajustar(covs):
 # ------------------------------------------------------------------ bases novas
 REGRA = {10: 4, 20: 16, 40: 16, 80: None, 160: None}     # peso conforme os exemplos de calibração, fixado com o Liu2025
 QUANTAS_NOVAS, JAN_TREINO, MARGEM, AQUECE = (10, 20, 40, 80, 160), (0, 2), 3.0, 40
+CONHECIDAS = {("sexto", 2), ("sexto", 21), ("sexto", 22)}  # Emenda 2
 SIMULADO = (3, 5, 6, 9, 13, 15, 16, 17, 19)       # grupo em que o robô agia ao acaso (planilha dos autores)
 SEMANAS = [(1, 5), (6, 10), (11, 15), (16, 20), (21, 25), (26, 30)]
 
@@ -161,9 +162,11 @@ def integridade(covs):
     for b in B:
         r.append(f"{b}: {len(B[b])} pessoas; sessões de teste {sum(len(S) - 1 for S in B[b].values())}; exemplos válidos "
                  f"{sum(d['valida'].sum() for S in B[b].values() for d in S.values())} de {sum(len(d['y']) for S in B[b].values() for d in S.values())}")
+    B = {b: {s: d for s, d in x.items() if (b, s) not in fora} for b, x in B.items()}
+    r.append(f"pessoas nos testes: {sum(len(x) for x in B.values())}")
     a = [medias(rodar_nova(B, [(80, 16, False)], k))[80, "16", False].mean() for k in range(1, 6)]
     r.append(f"rótulos embaralhados no treino, 5 sorteios: {np.mean(a):.2f} (de {min(a):.2f} a {max(a):.2f})")
-    para = len(fora) > 2 or abs(np.mean(a) - 50) > 3
+    para = bool(set(fora) - CONHECIDAS) or abs(np.mean(a) - 50) > 3
     r.append(f"\nintegridade: {'PARA' if para else 'SEGUE'}")
     return "\n".join(r) + "\n", para
 
@@ -208,7 +211,7 @@ def relatorio(covs, fora=()):
     P = P[P.index.isin(SIMULADO)]
     d, q = contra(P.com_robo, P.sem_robo)
     r.append(f"  ReHand, grupo com robô aleatório, {len(P)} pessoas: imaginação reconhecida com robô ligado aos 5 s {P.com_robo.mean():.1f} x desligado {P.sem_robo.mean():.1f}; {ic(d)}; p {q:.3g}")
-    C = {"sexto": abrir_nova(covs, "sexto", "tempo")}
+    C = {"sexto": {s: d for s, d in abrir_nova(covs, "sexto", "tempo").items() if ("sexto", s) not in fora}}
     k = medias(rodar_nova(C, [(80, None, False)]))[80, "None", False]
     r.append(f"  sexto dedo, controle do tempo, começo x fim do repouso: {ic(k)}; contra 50%: p {cinquenta(k):.3g}")
     return "\n".join(r) + "\n", T

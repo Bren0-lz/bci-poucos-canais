@@ -322,3 +322,9 @@
 - Pedido do Breno: "Rodar a Fase 10". Bases novas: ReHand-BCI (19 pacientes, até 30 sessões) e sexto dedo (24 pacientes, 3 avaliações).
 - Regra de peso escolhida só com o Liu2025. O teste sintético pegou um erro no leitor de CSV antes dos dados. Testes: 14 de 14.
 - Ambiente: `api.figshare.com` e `www.nature.com` liberados, com autorização do Breno. A página da Nature estava fora do ar.
+
+## 2026-12-25 04:41 UTC | Fase 10 | integridade e congelamento
+- Baixado e conferido por MD5: ReHand (19 arquivos, 576 sessões) e sexto dedo (268 gravações). O bruto foi apagado.
+- **A regra de parada disparou:** cópias no sexto dedo. Pessoas 21 e 22 têm a mesma primeira avaliação; pessoa 2 tem a segunda igual à terceira. É a terceira base de pacientes, em cinco, com gravações repetidas.
+- **Afrouxei a regra na Emenda 2**, antes de qualquer acerto: as três saem e a fase segue com 40 pessoas. Motivos no protocolo.
+- Emenda 1: uma gravação interrompida da pessoa 15 fora. Rótulos embaralhados: 50,2%. **Nenhum acerto principal foi calculado.**

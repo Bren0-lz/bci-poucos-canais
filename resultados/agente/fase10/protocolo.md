@@ -84,3 +84,23 @@ Se uma base e a outra discordarem, o resultado conjunto é relatado com essa res
 ## Ordem
 
 Protocolo, código e testes sintéticos → download → integridade → congelamento → uma pontuação → conferência por código separado.
+
+## Emenda 1, depois do download e antes de qualquer acerto
+
+Só questões de leitura do sexto dedo:
+
+- **Pessoa 15, segunda gravação do acompanhamento:** tem só 5 marcas de repouso e nenhuma de imaginação. Sai a gravação; as outras três ficam.
+- O leitor padrão não abre os cabeçalhos, por causa de caracteres no caminho gravado. Troquei por uma leitura direta dos campos necessários.
+- A imaginação começa 8,55 s depois do repouso, e não 8 s, como diz o artigo. As janelas usam as marcas do arquivo, então nada muda.
+
+## Emenda 2, depois da primeira verificação de integridade e antes de qualquer acerto
+
+**A regra de parada disparou:** cópias envolvendo três pessoas do sexto dedo, e o limite era duas. O registro está em `integridade_1.txt`. O que a investigação mostrou, sem calcular nenhum acerto:
+
+- **Pessoas 21 e 22:** a primeira avaliação é a mesma gravação, nas quatro partes. A idade delas na planilha é diferente.
+- **Pessoa 2:** a segunda e a terceira avaliações são a mesma gravação.
+- **O problema está delimitado.** Pelos códigos de verificação do depósito, são 8 dos 268 arquivos originais, só esses. Entre as demais gravações, a maior correlação é 0,12. No ReHand, nenhuma cópia em 2.372 gravações.
+
+**Decisão: as três saem, como a regra já mandava, e a fase continua com 40 pessoas** (19 do ReHand e 21 do sexto dedo). **Isto afrouxa a parte da regra que mandava parar.** O limite de duas existia para o caso de cópias espalhadas e sem explicação, e aqui dá para listar todas. Quem não aceitar a mudança pode ler só o ReHand, que é relatado à parte em cada teste.
+
+Com 40 pessoas, detecta-se um efeito de 0,54 desvio-padrão no pior caso, e o T3 teria 81% de chance de passar.

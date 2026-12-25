@@ -21,6 +21,7 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 
 import numpy as np
+from scipy.io import loadmat
 
 from fase8_dados import MOTOR, covs, filtrar
 
@@ -146,12 +147,13 @@ def rehand(lista, saida, processos=4):
 
 # ------------------------------------------------------------------ "sexto dedo"
 def ler_set(arq):
-    import mne
-    raw = mne.io.read_raw_eeglab(arq, preload=True, verbose="ERROR")
-    assert raw.info["sfreq"] == 250, raw.info["sfreq"]
-    nomes = {c.lower(): c for c in raw.ch_names}
-    x = raw.get_data(picks=[nomes[c.lower()] for c in MOTOR]) * 1e6
-    e = [(round(a["onset"] * 250), int(float(a["description"]))) for a in raw.annotations if re.fullmatch(r"\s*\d+(\.0)?\s*", a["description"])]
+    """Lê só os campos usados: o caminho gravado no arquivo tem caracteres que o leitor padrão não abre. Sinal em µV no .fdt."""
+    d = loadmat(arq, variable_names=["nbchan", "pnts", "srate", "trials", "chanlocs", "event", "EEG"], squeeze_me=True, struct_as_record=False)
+    d = vars(d["EEG"]) if "EEG" in d else d
+    assert float(d["srate"]) == 250 and int(d["trials"]) == 1
+    nomes = [str(c.labels).strip().lower() for c in d["chanlocs"]]
+    x = np.fromfile(arq[:-4] + ".fdt", "<f4").reshape(int(d["pnts"]), int(d["nbchan"])).T[[nomes.index(c.lower()) for c in MOTOR]]
+    e = [(round(float(q.latency)) - 1, int(float(q.type))) for q in np.atleast_1d(d["event"]) if re.fullmatch(r"\s*\d+(\.0)?\s*", str(q.type))]
     t0, tm, ant = [], [], None
     for am, v in sorted(e):
         if v == 1:
@@ -178,12 +180,16 @@ def _sexto(a):
                 for n, l in zip((nome, nome[:-4] + ".fdt"), L):
                     with open(l, "wb") as f:
                         f.write(z.read(n))
-                g.append(ler_set(L[0]))
-                d = (g[-1][2] - g[-1][1]) / 250
-                if len(d) != 20 or not np.allclose(d, 8, atol=0.1):
-                    notas.append(f"{ses}: {len(d)} tentativas, intervalo de {d.min():.2f} a {d.max():.2f} s")
+                q = ler_set(L[0])
                 for l in L:
                     os.remove(l)
+                d = (q[2] - q[1]) / 250
+                if len(d) == 0:                          # Emenda 1: gravação sem nenhum par repouso-imaginação
+                    notas.append(f"{os.path.basename(nome)}: sem tentativas, fora")
+                    continue
+                g.append(q)
+                if len(d) != 20 or not np.allclose(d, 8.6, atol=0.2):
+                    notas.append(f"{os.path.basename(nome)}: {len(d)} tentativas, intervalo de {d.min():.2f} a {d.max():.2f} s")
             if g:
                 for c, v in montar(g, 250, "sexto", esquerda).items():
                     r[f"{k}/{c}"] = v
@@ -200,7 +206,8 @@ def sexto(lista, participantes, saida, processos=4):
     with open(participantes, encoding="utf-8-sig") as f:
         lado = {int(l["subject_id"][-2:]): l["Hemiplegia_side"].strip()[0] == "L" for l in csv.DictReader(f, delimiter="\t")}
     z = f"{saida}/sourcedata.zip"
-    baixar_md5(f"https://ndownloader.figshare.com/files/{x['id']}", z, x["size"], x["computed_md5"])
+    if not os.path.exists(z) or hashlib.file_digest(open(z, "rb"), "md5").hexdigest() != x["computed_md5"]:
+        baixar_md5(f"https://ndownloader.figshare.com/files/{x['id']}", z, x["size"], x["computed_md5"])
     nomes = zipfile.ZipFile(z).namelist()
     with get_context("spawn").Pool(processos) as p:
         p.map(_sexto, [(z, s, [n for n in nomes if f"sub-{s:02d}/" in n], lado[s], saida) for s in sorted(lado)], chunksize=1)
