@@ -10,7 +10,7 @@
 - **O caminho mais promissor para controlar um aparelho:** SSVEP, com uma luz piscando para cada comando. Ficou em até 0,6 comando falso por minuto, mas só 68% dos comandos saíram corretos, e a meta era 80%.
 - **Em pacientes depois do AVC:** o método separa "imaginando" de "descansando" em 66,3% das vezes, mas não dá para afirmar que o sinal seja imagética motora.
 - **Em outro dia, com os mesmos pacientes:** quem calibrou uma vez mantém 66,3% sem recalibrar, com o alinhamento atualizado pelo sinal do dia.
-- **Com 40 pacientes novos:** calibrar quase não mudou o acerto (63,9% sem nada, 64,5% com 160 exemplos). O melhor é misturar sempre com dados de outros pacientes.
+- **Com 40 pacientes novos:** calibrar quase não mudou o acerto (63,9% sem nada; no máximo 65,9% com 160 exemplos). O melhor é misturar sempre com dados de outros pacientes.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.

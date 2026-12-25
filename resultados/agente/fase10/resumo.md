@@ -1,6 +1,6 @@
 # Fase 10: quanto dá para encurtar a calibração em pacientes?
 
-**Muito: nestas duas bases, não achamos vantagem clara em calibrar.** Sem nenhuma calibração, usando só dados de outros pacientes, o acerto foi 63,9%. Com 160 exemplos da própria pessoa, 64,5%.
+**Muito: nestas duas bases, calibrar trouxe pouco.** Sem nenhuma calibração, usando só dados de outros pacientes, o acerto foi 63,9%. Com 160 exemplos da própria pessoa, foi de 64,0% a 65,9%, conforme a mistura.
 
 **Uma recomendação da Fase 9 não se confirmou.** "Treinar só com a própria pessoa" não foi melhor nestes 40 pacientes. O mais seguro é **misturar sempre** com dados de outros.
 
@@ -66,7 +66,7 @@ Na Fase 9, atualizar o alinhamento valeu +7,4 pontos. Aqui, não se repetiu de f
 
 No sexto dedo, as pessoas 21 e 22 têm **a mesma primeira avaliação**, e a pessoa 2 tem a segunda igual à terceira. São 8 dos 268 arquivos originais. É a **terceira** base de pacientes, das cinco que abrimos, com esse problema. Não sei a causa e não atribuo intenção a ninguém.
 
-Por causa disso, **a regra de parada disparou, e eu a afrouxei antes de ver qualquer acerto** (Emenda 2). As três pessoas saíram. A coluna do ReHand, sem cópias, não depende dessa decisão: nela, os três testes apontam para o mesmo lado, com efeitos menores.
+Por causa disso, **a regra de parada disparou, e eu a afrouxei antes de ver qualquer acerto** (Emenda 2). As três pessoas saíram. A coluna do ReHand, sem cópias, não depende dessa decisão: nela, T1 e T3 também ficam a favor, com efeitos menores, e o T2 segue sem diferença clara.
 
 ## Para o projeto
 
