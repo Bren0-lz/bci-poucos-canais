@@ -103,7 +103,7 @@ A diferença entre 1 e 3 é a inflação causada pela forma de avaliar. Que esse
 
 **Licença:** Liu2024 é CC-BY-4.0. Liu2025 é CC-BY-NC-ND-4.0 no espelho: permite analisar e citar, mas não uso comercial nem redistribuir versões modificadas. No HEFMI-ICH há **divergência**: o artigo diz CC-BY e o espelho, CC-BY-NC-ND. Trato como a mais restritiva. Nenhum EEG nem peso treinado será publicado.
 
-**Ética:** são dados públicos e anônimos. Confirme com o orientador se a instituição exige algum registro.
+**Ética:** são dados públicos e anônimos. Confirme com o comitê de ética da instituição se é preciso algum registro.
 
 **Custo:** 9,7 GB de download e CPU, sem serviço pago. Porte parecido com o da Fase 6.
 
