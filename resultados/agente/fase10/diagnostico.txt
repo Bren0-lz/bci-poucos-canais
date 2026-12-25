@@ -1,0 +1,16 @@
+DIAGNÓSTICO EXPLORATÓRIO, posterior ao resultado. Código: experimentos/testes/diagnostico_fase10.py
+
+rehand
+  treino e teste na mesma sessão: 54.26 [53.10; 55.43] ; pessoas com 60% ou mais: 1 de 19
+  sem nenhuma calibração: 52.66 [51.50; 53.83] ; pessoas com 60% ou mais: 0
+  160 exemplos (peso 16) - nenhum: 2.53 [0.65; 4.41]; p 0.0181
+  atualizado - fixo, 80 exemplos próprios: -5.14 [-7.84; -2.45]; p 0.000398
+  atualizado - fixo, nenhuma calibração: -3.31 [-6.29; -0.34]; p 0.0602
+sexto
+  treino e teste na mesma sessão: 76.99 [72.56; 81.42] ; pessoas com 60% ou mais: 20 de 21
+  sem nenhuma calibração: 74.05 [69.49; 78.60] ; pessoas com 60% ou mais: 20
+  160 exemplos (peso 16) - nenhum: 1.49 [-0.78; 3.75]; p 0.478
+  atualizado - fixo, 80 exemplos próprios: 2.01 [-0.23; 4.26]; p 0.192
+  atualizado - fixo, nenhuma calibração: 11.50 [7.15; 15.84]; p 0.00032
+sexto, controle do tempo sem calibração (começo x fim do repouso): 6.31 [3.31; 9.32]; p 0.00028 somado a 50
+  Spearman entre pessoas, controle do tempo x acerto: 0.34

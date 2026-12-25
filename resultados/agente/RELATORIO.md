@@ -1,6 +1,6 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026, atualizado em 25/12/2026 com as Fases 6 a 9. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 9, acrescentadas depois.
+22/12/2026, atualizado em 25/12/2026 com as Fases 6 a 10. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 10, acrescentadas depois.
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
@@ -9,7 +9,8 @@
 - **O que impede usar a imagética como controle contínuo:** ela não sabe ficar parada. Com a pessoa em repouso, o sistema disparou 21,5 comandos falsos por minuto, e a meta era 1. Os testes anteriores só escolhiam entre esquerda e direita, com o início da tentativa já conhecido.
 - **O caminho mais promissor para controlar um aparelho:** SSVEP, com uma luz piscando para cada comando. Ficou em até 0,6 comando falso por minuto, mas só 68% dos comandos saíram corretos, e a meta era 80%.
 - **Em pacientes depois do AVC:** o método separa "imaginando" de "descansando" em 66,3% das vezes, mas não dá para afirmar que o sinal seja imagética motora.
-- **Em outro dia, com os mesmos pacientes:** quem calibrou uma vez mantém 66,3% sem recalibrar, desde que o alinhamento se atualize com o sinal do dia.
+- **Em outro dia, com os mesmos pacientes:** quem calibrou uma vez mantém 66,3% sem recalibrar, com o alinhamento atualizado pelo sinal do dia.
+- **Com 40 pacientes novos:** calibrar quase não mudou o acerto (63,9% sem nada, 64,5% com 160 exemplos). O melhor é misturar sempre com dados de outros pacientes.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.
@@ -138,7 +139,24 @@ A Fase 9 testou 21 desses pacientes em duas avaliações posteriores, nunca aber
 | Recalibrar com 20 tentativas ajuda? | não achamos ganho: −0,2 [−2,3; 1,9] |
 | O sinal vem mais da área motora? | não decidido: +4,9 [0,2; 9,6], p = 0,11 |
 
-Atualizar o alinhamento com o sinal do dia, sem rótulos, valeu 7,4 pontos [2,5; 12,3] (descritivo). É a mesma ideia da Fase 1, agora com o maior efeito medido no projeto. Falta repetir com outros pacientes. Detalhes em [`fase9/resumo.md`](fase9/resumo.md).
+Atualizar o alinhamento com o sinal do dia, sem rótulos, valeu 7,4 pontos [2,5; 12,3] (descritivo). Detalhes em [`fase9/resumo.md`](fase9/resumo.md).
+
+### E com menos calibração, em outros pacientes?
+
+A Fase 10 usou duas bases novas, com 40 pacientes.
+
+| Pergunta | Resultado **[medido]** |
+|---|---|
+| Com 10 exemplos, os dados dos outros ajudam? | **sim:** +5,5 pontos [2,0; 8,9], p < 0,001 |
+| Com 80 exemplos, é melhor treinar só com a própria pessoa? | **não se confirmou:** −1,3 [−3,4; 0,8] |
+| 40 exemplos misturados perdem para 80 só da pessoa? | **não:** +1,8 [0,3; 3,3] |
+
+- **A Fase 9 precisa ser lida com isso em mente.** O ganho de treinar só com a própria pessoa e o de atualizar o alinhamento não valem para qualquer base. Atualizar ajudou no sexto dedo e atrapalhou no ReHand.
+- **Em uma das bases, o método quase não funciona:** 53 a 55% no ReHand.
+- Nas duas, o repouso vem sempre antes da imaginação, então o acerto não prova imagética.
+- **Mais gravações repetidas:** três pessoas do sexto dedo. É a terceira base de pacientes com esse problema.
+
+Detalhes em [`fase10/resumo.md`](fase10/resumo.md).
 
 ## 6. O que foi descartado
 
@@ -190,7 +208,7 @@ No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se dis
 
 7. **Publicar a auditoria das bases.** Não depende de experimento novo e protege outros grupos do mesmo erro. **A pista visual já foi descrita** em redes profundas por [Trocellier et al., 2026](https://doi.org/10.3389/fnrgo.2026.1804143), e a repetição de tentativas, por [Amini et al., 2026](https://arxiv.org/abs/2612.07565), pré-print. O que este projeto acrescenta: pista em vídeo, ordem fixa e pessoas repetidas.
 
-Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as três bases de pacientes já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
+Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as cinco bases de pacientes já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
 
 ## 10. Como os resultados foram protegidos
 
@@ -214,3 +232,4 @@ Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as três bases de pacientes já fora
 | 7 | O controle por SSVEP sabe ficar parado? | [fase7](fase7/resumo.md), [protocolo](fase7/protocolo.md), [proposta](fase7/proposta.md) |
 | 8 | O método funciona em pacientes depois do AVC? | [fase8](fase8/resumo.md), [protocolo](fase8/protocolo.md), [proposta](fase8/proposta.md) |
 | 9 | Funciona em outro dia, com pacientes? | [fase9](fase9/resumo.md), [protocolo](fase9/protocolo.md) |
+| 10 | Quanto dá para encurtar a calibração? | [fase10](fase10/resumo.md), [protocolo](fase10/protocolo.md) |

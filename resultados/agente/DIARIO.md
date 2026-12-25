@@ -328,3 +328,9 @@
 - **A regra de parada disparou:** cópias no sexto dedo. Pessoas 21 e 22 têm a mesma primeira avaliação; pessoa 2 tem a segunda igual à terceira. É a terceira base de pacientes, em cinco, com gravações repetidas.
 - **Afrouxei a regra na Emenda 2**, antes de qualquer acerto: as três saem e a fase segue com 40 pessoas. Motivos no protocolo.
 - Emenda 1: uma gravação interrompida da pessoa 15 fora. Rótulos embaralhados: 50,2%. **Nenhum acerto principal foi calculado.**
+
+## 2026-12-25 04:48 UTC | Fase 10 | rodada única, conferência e correções
+- Congelamento `7fdea8bc` enviado antes. T1 +5,48 (Holm 0,0002) e T3 +1,78 com margem de 3 (< 0,0001) passam; T2 −1,30 (0,21) não passa.
+- Conferência independente: 0 diferenças. Diagnóstico posterior em `fase10/diagnostico.txt`.
+- **Correção de recomendações:** "treinar só com a própria pessoa" (Fase 9) não se repetiu, e atualizar o alinhamento atrapalhou no ReHand. Notas no resumo da Fase 9 e no relatório.
+- ReHand e sexto dedo deixam de ser bases intocadas.

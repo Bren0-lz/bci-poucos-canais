@@ -6,6 +6,8 @@
 
 **Continua em aberto** se o sinal é da área motora.
 
+> **Nota de 25/12/2026, depois da Fase 10.** Em 40 outros pacientes, duas conclusões daqui não se repetiram: treinar só com a própria pessoa não foi melhor do que misturar (−1,3 [−3,4; 0,8]), e atualizar o alinhamento ajudou em uma base e atrapalhou na outra. O T1 desta fase continua valendo para o Liu2025. Ver o [resumo da Fase 10](../fase10/resumo.md).
+
 ## Testes principais (medido aqui)
 
 21 pacientes, média de duas avaliações nunca abertas antes. Código congelado, uma única rodada, correção de Holm para quatro testes.

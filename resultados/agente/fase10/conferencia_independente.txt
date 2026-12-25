@@ -1,0 +1,6 @@
+10 exemplos, peso 4: 40 pessoas; acertos diferem em 0, número de exemplos em 0; média daqui 64.2696, do projeto 64.2696
+10 exemplos, peso None: 40 pessoas; acertos diferem em 0, número de exemplos em 0; média daqui 58.7940, do projeto 58.7940
+40 exemplos, peso 16: 40 pessoas; acertos diferem em 0, número de exemplos em 0; média daqui 64.5069, do projeto 64.5069
+80 exemplos, peso 1: 40 pessoas; acertos diferem em 0, número de exemplos em 0; média daqui 64.0245, do projeto 64.0245
+80 exemplos, peso None: 40 pessoas; acertos diferem em 0, número de exemplos em 0; média daqui 62.7251, do projeto 62.7250
+leitura, ReHand P18, sessões 0, 1, 15 e 28: 640 exemplos; maior diferença relativa nas covariâncias 1.4e-11
