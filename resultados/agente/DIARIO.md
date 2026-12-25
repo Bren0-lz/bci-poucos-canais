@@ -317,3 +317,8 @@
 - Congelamento `98838369` enviado antes. T1 66,34% (Holm 0,0002) e T2 +3,47 (0,040) passam; T3 −0,20 (0,79) e T4 +4,88 (0,11) não passam.
 - Conferência independente: 0 diferenças em 205 linhas. Avisos numéricos: só no controle dos olhos, pessoa 13, acompanhamento.
 - As três avaliações do Liu2025 deixam de ser intocadas. Restam nele só as gravações com estimulação elétrica.
+
+## 2026-12-25 04:32 UTC | Fase 10 | protocolo, regra e código, antes de baixar
+- Pedido do Breno: "Rodar a Fase 10". Bases novas: ReHand-BCI (19 pacientes, até 30 sessões) e sexto dedo (24 pacientes, 3 avaliações).
+- Regra de peso escolhida só com o Liu2025. O teste sintético pegou um erro no leitor de CSV antes dos dados. Testes: 14 de 14.
+- Ambiente: `api.figshare.com` e `www.nature.com` liberados, com autorização do Breno. A página da Nature estava fora do ar.

@@ -1,0 +1,15 @@
+OK    CSV do ReHand: canais, tempos, robô e mão 
+OK    CSV da sessão 0, sem a linha do robô 
+OK    arquivo .set: canais, escala e pares repouso-imaginação 
+OK    efeito forte é achado; sem efeito, acaso {(0, '1', False): np.float64(48.4), (10, '4', False): np.float64(49.6), (10, 'None', False): np.float64(49.1), (80, 'None', False): np.float64(50.7), (80, 'None', True): np.float64(50.2)}
+OK    sem atualizar o alinhamento, o ganho diferente derruba o acerto 
+OK    efeito fraco: mais calibração ajuda, e os outros ajudam quando há pouca {(0, '1'): np.float64(88.1), (10, '4'): np.float64(93.8), (10, 'None'): np.float64(86.2), (80, 'None'): np.float64(50.0)}
+OK    o que vem depois da calibração curta não entra 
+OK    rótulos das sessões de teste só mudam a conta 
+OK    só pontua depois das 20 primeiras tentativas de cada sessão 
+OK    alinhamento: o futuro não muda o passado 
+OK    espelho troca os lados e mantém Cz 
+OK    integridade segue com dados bons integridade: SEGUE
+OK    cópia plantada entre pessoas é achada 
+OK    relatório completo 
+14 de 14 testes passaram
