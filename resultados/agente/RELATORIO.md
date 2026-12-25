@@ -1,6 +1,6 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026, atualizado em 24/12/2026 com as Fases 6, 7 e 8. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 e 8, acrescentadas depois.
+22/12/2026, atualizado em 25/12/2026 com as Fases 6 a 9. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 9, acrescentadas depois.
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
@@ -9,6 +9,7 @@
 - **O que impede usar a imagética como controle contínuo:** ela não sabe ficar parada. Com a pessoa em repouso, o sistema disparou 21,5 comandos falsos por minuto, e a meta era 1. Os testes anteriores só escolhiam entre esquerda e direita, com o início da tentativa já conhecido.
 - **O caminho mais promissor para controlar um aparelho:** SSVEP, com uma luz piscando para cada comando. Ficou em até 0,6 comando falso por minuto, mas só 68% dos comandos saíram corretos, e a meta era 80%.
 - **Em pacientes depois do AVC:** o método separa "imaginando" de "descansando" em 66,3% das vezes, mas não dá para afirmar que o sinal seja imagética motora.
+- **Em outro dia, com os mesmos pacientes:** quem calibrou uma vez mantém 66,3% sem recalibrar, desde que o alinhamento se atualize com o sinal do dia.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.
@@ -126,6 +127,19 @@ O teste que comparava a área motora com o controle visual passou, mas um diagn�
 
 Detalhes em [`fase8/resumo.md`](fase8/resumo.md).
 
+### E em outro dia?
+
+A Fase 9 testou 21 desses pacientes em duas avaliações posteriores, nunca abertas antes.
+
+| Pergunta | Resultado **[medido]** |
+|---|---|
+| Funciona sem recalibrar? | **sim:** 66,3% [60,6; 72,1], p < 0,001 |
+| Treinar só com a própria pessoa é melhor do que misturar? | **sim, com 80 tentativas próprias:** +3,5 pontos [0,7; 6,3], p = 0,040 |
+| Recalibrar com 20 tentativas ajuda? | não achamos ganho: −0,2 [−2,3; 1,9] |
+| O sinal vem mais da área motora? | não decidido: +4,9 [0,2; 9,6], p = 0,11 |
+
+Atualizar o alinhamento com o sinal do dia, sem rótulos, valeu 7,4 pontos [2,5; 12,3] (descritivo). É a mesma ideia da Fase 1, agora com o maior efeito medido no projeto. Falta repetir com outros pacientes. Detalhes em [`fase9/resumo.md`](fase9/resumo.md).
+
 ## 6. O que foi descartado
 
 | Ideia | Diferença para a base | Conclusão **[medido]** |
@@ -199,3 +213,4 @@ Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as três bases de pacientes já fora
 | 6 | O sistema consegue ficar parado? | [fase6](fase6/resumo.md), [protocolo](fase6/protocolo.md) |
 | 7 | O controle por SSVEP sabe ficar parado? | [fase7](fase7/resumo.md), [protocolo](fase7/protocolo.md), [proposta](fase7/proposta.md) |
 | 8 | O método funciona em pacientes depois do AVC? | [fase8](fase8/resumo.md), [protocolo](fase8/protocolo.md), [proposta](fase8/proposta.md) |
+| 9 | Funciona em outro dia, com pacientes? | [fase9](fase9/resumo.md), [protocolo](fase9/protocolo.md) |

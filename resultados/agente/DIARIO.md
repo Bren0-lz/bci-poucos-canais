@@ -312,3 +312,8 @@
 ## 2026-12-25 00:55 UTC | Fase 9 | integridade e congelamento
 - 183 gravações baixadas, tamanho e SHA-256 conferidos. Nenhuma cópia nova: 23 e 24 são pessoas diferentes nas avaliações novas. Antes da pista, 49,1% (p 0,34); rótulos embaralhados, 49,5%.
 - Emenda 1: a avaliação de acompanhamento da pessoa 26 tem uma só gravação e sai. **Nenhum acerto principal foi calculado.**
+
+## 2026-12-25 00:57 UTC | Fase 9 | rodada única e conferência
+- Congelamento `98838369` enviado antes. T1 66,34% (Holm 0,0002) e T2 +3,47 (0,040) passam; T3 −0,20 (0,79) e T4 +4,88 (0,11) não passam.
+- Conferência independente: 0 diferenças em 205 linhas. Avisos numéricos: só no controle dos olhos, pessoa 13, acompanhamento.
+- As três avaliações do Liu2025 deixam de ser intocadas. Restam nele só as gravações com estimulação elétrica.

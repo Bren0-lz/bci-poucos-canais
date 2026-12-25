@@ -1,0 +1,5 @@
+atualiza: 41 linhas; acertos diferem em 0, tentativas em 0; média daqui 66.3410, do projeto 66.3410
+motor_sem_tras: 41 linhas; acertos diferem em 0, tentativas em 0; média daqui 64.6254, do projeto 64.6254
+peso_1: 41 linhas; acertos diferem em 0, tentativas em 0; média daqui 62.8663, do projeto 62.8663
+recalibra: 41 linhas; acertos diferem em 0, tentativas em 0; média daqui 66.1397, do projeto 66.1397
+tras_sem_motor: 41 linhas; acertos diferem em 0, tentativas em 0; média daqui 59.7495, do projeto 59.7495

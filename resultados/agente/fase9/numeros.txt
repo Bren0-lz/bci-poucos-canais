@@ -1,0 +1,37 @@
+TESTES PRINCIPAIS, 21 pessoas, média das duas avaliações novas (Holm, m = 4)
+  T1 outro dia, sem recalibrar, contra 50%: 66.34; diferença 16.34 [10.63; 22.06]; dp 12.6; melhor em 21, pior em 0; p 5.949e-05, Holm 0.000238 -> PASSA
+  T2 só a própria pessoa - peso 1: 66.34 x 62.87; diferença 3.47 [0.68; 6.27]; dp 6.1; melhor em 15, pior em 5; p 0.01325, Holm 0.03976 -> PASSA
+  T3 recalibrar com 20 - não recalibrar: 66.14 x 66.34; diferença -0.20 [-2.28; 1.88]; dp 4.6; melhor em 9, pior em 12; p 0.7932, Holm 0.7932 -> não passa
+  T4 motora sem trás - trás sem motora: 64.63 x 59.75; diferença 4.88 [0.19; 9.56]; dp 10.3; melhor em 17, pior em 4; p 0.05564, Holm 0.1113 -> não passa
+
+SECUNDÁRIOS (descritivos, sem correção)
+  acerto; AUC; pessoas acima do acaso
+    atualiza: 66.34 [60.63; 72.06]; AUC 0.72 [0.65; 0.78]; mediana 64.2; acima do acaso 14 de 21
+    peso_1: 62.87 [57.05; 68.69]; AUC 0.67 [0.59; 0.75]; mediana 65.0; acima do acaso 13 de 21
+    recalibra: 66.14 [60.10; 72.18]; AUC 0.72 [0.65; 0.79]; mediana 61.7; acima do acaso 16 de 21
+    motor_sem_tras: 64.63 [59.19; 70.07]; AUC 0.70 [0.64; 0.76]; mediana 61.7; acima do acaso 13 de 21
+    tras_sem_motor: 59.75 [54.89; 64.61]; AUC 0.65 [0.59; 0.71]; mediana 57.5; acima do acaso 10 de 21
+    nada: 58.98 [54.32; 63.64]; AUC 0.71 [0.64; 0.77]; mediana 56.7; acima do acaso 7 de 21
+    so_hoje: 64.84 [59.11; 70.57]; AUC 0.69 [0.63; 0.76]; mediana 60.8; acima do acaso 13 de 21
+    tras: 62.58 [58.29; 66.86]; AUC 0.68 [0.62; 0.73]; mediana 60.8; acima do acaso 15 de 21
+    treze: 67.44 [62.24; 72.64]; AUC 0.74 [0.67; 0.80]; mediana 65.0; acima do acaso 16 de 21
+    olhos: 52.51 [49.41; 55.61]; AUC 0.54 [0.49; 0.60]; mediana 50.8; acima do acaso 2 de 21
+    teta: 62.80 [58.06; 67.54]; AUC 0.68 [0.62; 0.73]; mediana 60.8; acima do acaso 14 de 21
+    mesmo_dia: 69.74 [64.94; 74.54]; AUC 0.74 [0.69; 0.80]; mediana 65.6; acima do acaso 19 de 21
+  atualiza - nada: 7.36 [2.46; 12.26]; p 0.003
+  mesmo_dia - atualiza: 3.40 [0.98; 5.82]; p 0.018  (mesmo_dia pontua também a primeira gravação)
+  mesmo_dia - recalibra: 3.60 [1.82; 5.38]; p 0.000  (mesmo_dia pontua também a primeira gravação)
+  recalibra - so_hoje: 1.30 [-0.42; 3.02]; p 0.214
+  atualiza - tras: 3.76 [-0.37; 7.90]; p 0.070
+  treze - atualiza: 1.10 [-1.66; 3.86]; p 0.586
+  avaliação post, 21 pessoas
+    T1 outro dia, sem recalibrar, contra 50%: 66.49; 16.49 [9.84; 23.13]; p 0.000
+    T2 só a própria pessoa - peso 1: 66.49; 4.11 [-0.68; 8.90]; p 0.055
+    T3 recalibrar com 20 - não recalibrar: 67.88; 1.39 [-2.48; 5.26]; p 0.363
+    T4 motora sem trás - trás sem motora: 63.97; 3.49 [-1.93; 8.91]; p 0.144
+  avaliação follow, 20 pessoas
+    T1 outro dia, sem recalibrar, contra 50%: 66.84; 16.84 [11.09; 22.58]; p 0.000
+    T2 só a própria pessoa - peso 1: 66.84; 2.73 [-1.06; 6.53]; p 0.191
+    T3 recalibrar com 20 - não recalibrar: 64.54; -2.30 [-5.58; 0.98]; p 0.177
+    T4 motora sem trás - trás sem motora: 65.96; 7.32 [1.34; 13.30]; p 0.014
+  acerto por início da janela, em s, sem recalibrar: 0: 65.5; 0.5: 67.1; 1: 67.2; 1.5: 67.1; 2: 64.9; 2.5: 62.9; 3: 59.8
