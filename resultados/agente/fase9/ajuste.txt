@@ -1,0 +1,17 @@
+Primeira avaliação, já usada na Fase 8. 26 pessoas, uma gravação de fora por vez. Peso em pessoas-fonte; None = só dados da própria pessoa.
+peso                1      2      4      8     16     32   None
+sinal                                                          
+motor           65.30  65.94  66.47  69.26  70.72  72.00  72.03
+tras            62.16  64.03  66.81  68.45  71.80  72.58  73.64
+motor_sem_tras  63.12  64.47  66.28  67.57  68.69  69.49  70.68
+tras_sem_motor  60.96  62.54  65.08  67.29  70.18  70.96  72.01
+
+peso escolhido, maior média no sinal motor: None
+  peso 2 - peso 1: 0.64 [-0.67; 1.96]; p 0.371
+  peso 4 - peso 1: 1.17 [-0.61; 2.96]; p 0.227
+  peso 8 - peso 1: 3.96 [2.00; 5.93]; p 0.001
+  peso 16 - peso 1: 5.42 [2.61; 8.24]; p 0.001
+  peso 32 - peso 1: 6.70 [3.50; 9.90]; p 0.001
+  peso None - peso 1: 6.73 [3.06; 10.40]; p 0.003
+  motor - tras, peso None: -1.62 [-5.89; 2.66]; dp 10.6; p 0.438
+  motor_sem_tras - tras_sem_motor, peso None: -1.33 [-5.78; 3.13]; dp 11.0; p 0.629

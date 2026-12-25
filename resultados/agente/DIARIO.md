@@ -301,3 +301,10 @@
 - **Correção de leitura:** eu tinha chamado a auditoria de "resultado mais original". A parte da pista visual já está em Trocellier et al. (2026), e a de tentativas copiadas, em Amini et al. (2026, pré-print). Relatório ajustado.
 - Rótulos dos pacientes 20 e 43 do Liu2024: a versão usada (1.0.6 do espelho) já traz a correção.
 - Ambiente: `arxiv.org` liberado, com autorização do Breno.
+
+## 2026-12-25 00:52 UTC | Fase 9 | protocolo, ajuste e código, antes de baixar
+- Pedido do Breno: "Rodar a Fase 9". Pergunta: calibrar uma vez e usar em outro dia, com pacientes (Liu2025, avaliações depois do tratamento e no acompanhamento).
+- Ajuste só com a primeira avaliação, já usada: treinar só com a própria pessoa deu 72,0%, contra 65,3% com o peso usado até aqui. Vira o T2.
+- No mesmo ajuste, a área motora não supera a parte de trás da cabeça (−1,6 [−5,9; 2,7]).
+- Arquivos sem datas: o intervalo entre as avaliações é desconhecido. Pessoas 23 e 24 fora dos testes.
+- Testes sintéticos: 21 de 21.

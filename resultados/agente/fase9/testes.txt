@@ -1,0 +1,22 @@
+OK    leitor do arquivo original: canais e escala 
+OK    eventos: 3 é imaginar, 9 é repouso 
+OK    23 e 24 fora dos testes 
+OK    outro dia, com ganho e topografia diferentes: efeito achado; sem efeito, acaso {'motor/motor': 100, 'motor/motor_sem_tras': 74, 'motor/tras_sem_motor': 56, 'tras/motor': 98, 'tras/motor_sem_tras': 53, 'tras/tras_sem_motor': 72, 'nada/motor': 49, 'nada/motor_sem_tras': 50, 'nada/tras_sem_motor': 54}
+OK    T4 acerta de que lado está a fonte 
+OK    fonte atrás: o que sobra na motora passa de 50%, por isso o T4 usa a diferença 53
+OK    ganho diferente: sem atualizar o alinhamento, o acerto cai 57 x 100
+OK    antes da pista: acaso 
+OK    atualiza, peso None: rótulos do teste e futuro não entram 
+OK    atualiza, peso None: rótulos da primeira gravação do dia não entram 
+OK    atualiza, peso 1: rótulos do teste e futuro não entram 
+OK    atualiza, peso 1: rótulos da primeira gravação do dia não entram 
+OK    recalibra, peso None: rótulos do teste e futuro não entram 
+OK    recalibra, peso None: rótulos da primeira gravação do dia entram 
+OK    so_hoje, peso None: rótulos do teste e futuro não entram 
+OK    so_hoje, peso None: rótulos da primeira gravação do dia entram 
+OK    nada, peso None: rótulos do teste e futuro não entram 
+OK    nada, peso None: rótulos da primeira gravação do dia não entram 
+OK    só a cópia plantada é achada 
+OK    integridade segue com dados bons 
+OK    relatório completo 
+21 de 21 testes passaram
