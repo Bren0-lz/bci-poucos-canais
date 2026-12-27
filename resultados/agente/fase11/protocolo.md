@@ -51,7 +51,9 @@ Entra um quinto fator:
 
 | Fator | Ponto de partida | Alternativa |
 |---|---|---|
-| **Corte** | fixo em zero | **recentrado:** cada nota menos a média das notas já dadas no mesmo dia |
+| **Corte** | fixo em zero | **recentrado:** cada nota menos a média das 20 notas anteriores do mesmo dia |
+
+A primeira versão, com a média do dia inteiro, piorou no sinal sintético (de 87% para 73%), porque o começo do dia tem um desvio grande. Por isso, 20 vizinhas.
 
 Não usa rótulos nem o futuro, mas supõe repouso e imaginação em partes iguais. Isso vale nestas bases e em sessões guiadas; **não vale em uso livre.**
 

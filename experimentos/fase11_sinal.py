@@ -29,7 +29,7 @@ CONJUNTOS = {"7": CANAIS[:7], "11": ONZE, "12": DOZE, "16": CANAIS}
 FAIXAS_DE = {"larga": [0], "larga+teta": [0, 1], "banco": [1, 2, 3, 4, 5, 6]}
 PARTIDA = dict(canais="7", faixas="larga", classificador="csp", alinhamento="atualiza", corte="zero")
 ALTERNATIVAS = dict(canais=["11 ou 12", "16"], faixas=["banco", "larga+teta"], classificador=["tangente"], alinhamento=["fixo", "tarefa"], corte=["recentrado"])
-AQUECE, N_CALIB, PESO, N0, TREINO, GANHO = 20, 80, 16, 10, (0, 2), 0.5
+AQUECE, N_CALIB, PESO, N0, TREINO, GANHO, VIZINHOS = 20, 80, 16, 10, (0, 2), 0.5, 20
 
 
 def carregar(covs, bases):
@@ -143,9 +143,13 @@ def bons(S, canais):
 
 
 def recentrar(n, ok):
-    """Nota menos a média das notas dos exemplos válidos anteriores do mesmo dia. Sem rótulos; supõe repouso e imaginação em partes iguais."""
-    soma, q = np.concatenate([[0], np.cumsum(np.where(ok, np.nan_to_num(n), 0))[:-1]]), np.concatenate([[0], np.cumsum(ok)[:-1]])
-    return n - soma / np.maximum(q, 1)
+    """Nota menos a média das notas dos VIZINHOS exemplos válidos anteriores do mesmo dia. Sem rótulos; supõe repouso e imaginação em partes iguais."""
+    v, r = np.flatnonzero(ok), n.astype(float).copy()
+    for i in range(len(n)):
+        a = v[:np.searchsorted(v, i)][-VIZINHOS:]
+        if len(a):
+            r[i] = n[i] - n[a].mean()
+    return r
 
 
 def pessoa(a):

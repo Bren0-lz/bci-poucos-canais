@@ -97,7 +97,7 @@ if __name__ == "__main__":
     n, ok = g.normal(size=50), g.random(50) > 0.1
     n2 = n.copy()
     n2[30:] += 5
-    confere("recentrar: média só dos anteriores válidos; o futuro não entra", np.allclose(a.recentrar(n, ok)[20], n[20] - n[:20][ok[:20]].mean()) and np.array_equal(a.recentrar(n, ok)[:30], a.recentrar(n2, ok)[:30]))
+    confere("recentrar: média só dos anteriores válidos; o futuro não entra", np.allclose(a.recentrar(n, ok)[45], n[45] - n[:45][ok[:45]][-20:].mean()) and np.array_equal(a.recentrar(n, ok)[:30], a.recentrar(n2, ok)[:30]))
     confere("fixo perde quando o ganho muda de dia", m("mu", alinhamento="fixo") < r["mu"] - 5)
     v = [m("nada", **k) for k in (dict(faixas="banco"), dict(canais="16"), dict(classificador="tangente"), dict(faixas="banco", canais="16", classificador="tangente", alinhamento="tarefa", corte="recentrado"))]
     confere("sem efeito, nenhuma variante sai do acaso", max(abs(q - 50) for q in v) < 6, str([round(q, 1) for q in v]))
