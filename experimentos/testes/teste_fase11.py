@@ -98,6 +98,12 @@ if __name__ == "__main__":
     n2 = n.copy()
     n2[30:] += 5
     confere("recentrar: média só dos anteriores válidos; o futuro não entra", np.allclose(a.recentrar(n, ok)[45], n[45] - n[:45][ok[:45]][-20:].mean()) and np.array_equal(a.recentrar(n, ok)[:30], a.recentrar(n2, ok)[:30]))
+    v = {k: m("pausa", **k_) for k, k_ in (("sem", {}), ("com", dict(escala=True)))}
+    confere("escala do dia conserta a mudança de ganho", v["com"] > v["sem"] + 5, f"{v['sem']:.0f} -> {v['com']:.0f}")
+    X, R0 = np.stack([np.cov(g.normal(size=(7, 50))) for _ in range(40)]), np.cov(g.normal(size=(7, 50)))
+    ref = a.correr(X, np.arange(41), R0, True)
+    confere("escala do dia: não depende da amplitude da calibração, nem do futuro", np.allclose(ref[1:], a.correr(X, np.arange(41), R0 * 1e4, True)[1:]) and np.array_equal(
+        ref[:21], a.correr(np.concatenate([X[:20], X[20:] * 9]), np.arange(41), R0, True)[:21]))
     confere("fixo perde quando o ganho muda de dia", m("mu", alinhamento="fixo") < r["mu"] - 5)
     v = [m("nada", **k) for k in (dict(faixas="banco"), dict(canais="16"), dict(classificador="tangente"), dict(faixas="banco", canais="16", classificador="tangente", alinhamento="tarefa", corte="recentrado"))]
     confere("sem efeito, nenhuma variante sai do acaso", max(abs(q - 50) for q in v) < 6, str([round(q, 1) for q in v]))
@@ -144,7 +150,7 @@ if __name__ == "__main__":
     N["hs"][5][2]["amostra"] = N["hs"][2][1]["amostra"].copy()
     confere("cópia plantada entre pessoas é achada", a.copias(N)[1] == [("hs", 2), ("hs", 5)])
     t, T = a.relatorio(f"{pasta}/novas")
-    confere("relatório completo; lado sorteado fica no acaso", T.variante.nunique() == 11 and "esquerda x direita, escolhido" in t and all(abs(float(l.split(": ")[1].split(" ")[0]) - 50) < 10 for l in t.split("\n") if "esquerda x direita" in l))
+    confere("relatório completo; lado sorteado fica no acaso", T.variante.nunique() == 13 and "esquerda x direita, escolhido" in t and all(abs(float(l.split(": ")[1].split(" ")[0]) - 50) < 10 for l in t.split("\n") if "esquerda x direita" in l))
     if "-v" in sys.argv:
         print(t)
     fim = f"{sum(s.startswith('OK') for s in linhas)} de {len(linhas)} testes passaram"

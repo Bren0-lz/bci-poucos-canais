@@ -120,3 +120,12 @@ Nas Fases 5 e 8, essa faixa apareceu ligada à tela e à atenção. Se o ganho v
 ## Ordem
 
 Parte 2 e código → download → integridade → congelamento → uma pontuação → conferência por código separado.
+
+## Emenda 2, depois do download e antes de qualquer acerto
+
+**A amplitude da HS-Stroke varia demais entre sessões.** Em 8–30 Hz, o normal seria perto de 5 µV por canal. Há muitas sessões acima de 100 µV, que sugerem ruído ou mau contato, e algumas entre 0,1 e 0,3 µV, quase sem sinal. Na mesma pessoa, a amplitude chega a mudar mais de 100 vezes.
+
+O alinhamento começa com a matriz do dia da calibração, com a amplitude dela. Se ela for muito maior, pode dominar a sessão inteira nos dois métodos.
+
+- **O teste principal não muda**, para não ajustar o método depois de ver os dados. Nenhuma sessão é excluída por amplitude.
+- **Entra um secundário:** a mesma comparação com a "escala do dia". A matriz da calibração traz só a forma, e a amplitude vem do próprio dia. Vale para os dois métodos.

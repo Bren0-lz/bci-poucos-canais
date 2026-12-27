@@ -58,12 +58,15 @@ def conter_media(X):
     return (X * np.minimum(1, 3 * np.median(t) / np.where(t > 0, t, 1))[:, None, None]).mean(0)
 
 
-def correr(X, antes, R0):
-    """R de cada exemplo: R0 com peso N0 e as matrizes X[:antes]. O teto usa a mediana até ali."""
+def correr(X, antes, R0, escala=False):
+    """R de cada exemplo: R0 com peso N0 e as matrizes X[:antes]. O teto usa a mediana até ali.
+    escala=True: R0 entra com a potência média do dia até ali, e só traz a forma do dia da calibração (Emenda 2)."""
     t = np.trace(X, axis1=1, axis2=2)
     teto = 3 * np.array([np.median(t[:k + 1]) for k in range(len(t))])
     soma = np.concatenate([np.zeros((1, *R0.shape)), np.cumsum(X * np.minimum(1, teto / np.where(t > 0, t, 1))[:, None, None], 0)])
-    return (N0 * R0 + soma[antes]) / (N0 + np.asarray(antes))[..., None, None]
+    antes = np.asarray(antes)
+    k = np.where(antes > 0, np.trace(soma[antes], axis1=-2, axis2=-1) / np.maximum(antes, 1) / np.trace(R0), 1) if escala else np.ones(antes.shape)
+    return (N0 * R0 * k[..., None, None] + soma[antes]) / (N0 + antes)[..., None, None]
 
 
 class Dia:
@@ -83,14 +86,14 @@ class Dia:
         X = self.C[self.ok][:, :, 0] if alin == "tarefa" else self.G
         return np.stack([conter_media(X[:, b]) for b in range(X.shape[1])])
 
-    def referencias(self, alin, R0):
+    def referencias(self, alin, R0, escala=False):
         if alin == "fixo":
             return np.broadcast_to(R0, (len(self.y), *R0.shape))
         if alin == "tarefa":                             # só trechos de exemplos já encerrados
             X, antes = self.C[self.ok][:, :, 0], np.concatenate([[0], np.cumsum(self.ok)[:-1]])
         else:
             X, antes = self.G, self.antes
-        return np.stack([correr(X[:, b], antes, R0[b]) for b in range(len(R0))], 1)
+        return np.stack([correr(X[:, b], antes, R0[b], escala) for b in range(len(R0))], 1)
 
     def alinhado(self, R, janelas):
         """(exemplo, faixa, janela, canais, canais) no espaço comum; R por exemplo ou único."""
@@ -185,7 +188,7 @@ def pessoa(a):
         v = d.ok & (d.tentativa >= AQUECE)
         if not v.any() or len(np.unique(d.y[v])) < 2:
             continue
-        n = m.nota(np.moveaxis(d.alinhado(d.referencias(alin, R0), [0, 1, 2]), 2, 1)).mean(1)
+        n = m.nota(np.moveaxis(d.alinhado(d.referencias(alin, R0, cfg.get("escala", False)), [0, 1, 2]), 2, 1)).mean(1)
         n, y = (recentrar(n, d.ok) if cfg["corte"] == "recentrado" else n)[v], d.y[v]
         r.append(dict(base=base, sujeito=s, sessao=ses, n=len(y), acertos=int(((n > 0) == y).sum()), acc=100 * ((n > 0) == y).mean(), auc=auc(n[y == 1], n[y == 0])))
     return r
@@ -295,6 +298,7 @@ def relatorio(covs, fora=()):
         X[f"partida + {f}"] = {**PARTIDA, f: ESCOLHIDO[f]}
         X[f"escolhido - {f}"] = {**ESCOLHIDO, f: PARTIDA[f]}
     X["escolhido + recentrado"] = {**ESCOLHIDO, "corte": "recentrado"}
+    X["partida + escala do dia"], X["escolhido + escala do dia"] = {**PARTIDA, "escala": True}, {**ESCOLHIDO, "escala": True}      # Emenda 2
     for n, c in X.items():
         T[n] = rodar(B, c)
     T["escolhido, sem calibração"] = rodar(B, ESCOLHIDO, 0)
@@ -311,7 +315,7 @@ def relatorio(covs, fora=()):
         g = t.groupby(["base", "sujeito"])[["n", "acertos"]].sum()
         r.append(f"    {n}: {ic(M[n])}; AUC {t.groupby(['base', 'sujeito']).auc.mean().mean():.3f}; {sum(a >= minimo_acaso(int(k)) for k, a in zip(g.n, g.acertos))} de {len(g)}; " + "; ".join(f"{b} {M[n][b].mean():.1f}" for b in B))
     for x, y in [("partida + " + f, "partida") for f in ("canais", "faixas", "alinhamento")] + [("escolhido", "escolhido - " + f) for f in ("canais", "faixas", "alinhamento")] + [
-            ("escolhido + recentrado", "escolhido"), ("escolhido", "escolhido, sem calibração"), ("escolhido, sem calibração", "partida, sem calibração")]:
+            ("escolhido + recentrado", "escolhido"), ("partida + escala do dia", "partida"), ("escolhido + escala do dia", "escolhido"), ("escolhido + escala do dia", "partida + escala do dia"), ("escolhido", "escolhido, sem calibração"), ("escolhido, sem calibração", "partida, sem calibração")]:
         q, v = contra(M[x], M[y])
         r.append(f"  [{x}] - [{y}]: {ic(q)}; p {v:.3g}; " + "; ".join(f"{b} {ic(q[b])}" for b in B))
     L = so_lado(B)

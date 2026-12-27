@@ -1,0 +1,11 @@
+Só controles. Nenhum acerto principal foi calculado aqui.
+
+hs: 278 sessões, 7680 amostras comparadas; pares acima de 0,9: nenhum; maior correlação entre os demais 0.359
+mao: 40 sessões, 3750 amostras comparadas; pares acima de 0,9: nenhum; maior correlação entre os demais 0.114
+pessoas fora por cópia: nenhuma
+hs: 14 pessoas; sessões 278; exemplos com os 7 canais bons 46764 de 46764
+mao: 20 pessoas; sessões 40; exemplos com os 7 canais bons 4066 de 4066
+  mao 29: canais ruins ['F3']
+rótulos embaralhados no treino, 5 sorteios: 49.67 (de 47.59 a 51.68)
+
+integridade: SEGUE

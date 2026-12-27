@@ -8,6 +8,8 @@ OK    mais eletrodos ajuda no caso feito para ele 51 -> 100
 OK    recentrar o corte ajuda no caso feito para ele 87 -> 95
 OK    alinhar só com a tarefa funciona, com o corte recentrado 
 OK    recentrar: média só dos anteriores válidos; o futuro não entra 
+OK    escala do dia conserta a mudança de ganho 87 -> 94
+OK    escala do dia: não depende da amplitude da calibração, nem do futuro 
 OK    fixo perde quando o ganho muda de dia 
 OK    sem efeito, nenhuma variante sai do acaso [np.float64(49.3), np.float64(48.6), np.float64(49.7), np.float64(48.1)]
 OK    espaço tangente acha o efeito; sem calibração também 
@@ -21,4 +23,4 @@ OK    20 primeiras tentativas fora da conta
 OK    integridade segue; canal parado em uma sessão é listado integridade: SEGUE
 OK    cópia plantada entre pessoas é achada 
 OK    relatório completo; lado sorteado fica no acaso 
-23 de 23 testes passaram
+25 de 25 testes passaram

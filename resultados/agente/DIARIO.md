@@ -340,3 +340,8 @@
 - Escolhido no Liu2025, ReHand e sexto dedo: alinhar só com trechos de tarefa, 4–8 Hz junto com 8–30 Hz, e 11 ou 12 eletrodos. Medida de 65,4 para 71,0.
 - Na ReHand, trocar o alinhamento levou de 54,7% para 63,4%: as pausas eram boa parte do problema da Fase 10.
 - Um envio intermediário (`b045e70`) saiu com 18 de 20 testes; corrigido no seguinte. Agora: 23 de 23 testes passaram.
+
+## 2026-12-27 02:47 UTC | Fase 11 | integridade e congelamento
+- Baixadas HS-Stroke (14 pessoas, 278 sessões) e mão afetada (20 pessoas, 40 sessões), conferidas por MD5. Bruto apagado.
+- **Nenhuma cópia nas duas.** Rótulos embaralhados: 49,7%.
+- Emenda 2: a amplitude da HS-Stroke varia mais de 100 vezes entre sessões da mesma pessoa. O teste principal fica igual; entrou um secundário com a escala do dia. **Nenhum acerto principal foi calculado.**
