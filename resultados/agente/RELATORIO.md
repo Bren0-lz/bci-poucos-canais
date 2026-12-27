@@ -1,6 +1,6 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026, atualizado em 25/12/2026 com as Fases 6 a 10. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 10, acrescentadas depois.
+22/12/2026, atualizado em 27/12/2026 com as Fases 6 a 11. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 11, acrescentadas depois.
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
@@ -11,6 +11,7 @@
 - **Em pacientes depois do AVC:** o método separa "imaginando" de "descansando" em 66,3% das vezes, mas não dá para afirmar que o sinal seja imagética motora.
 - **Em outro dia, com os mesmos pacientes:** quem calibrou uma vez mantém 66,3% sem recalibrar, com o alinhamento atualizado pelo sinal do dia.
 - **Com 40 pacientes novos:** calibrar quase não mudou o acerto (63,9% sem nada; no máximo 65,9% com 160 exemplos). O melhor é misturar sempre com dados de outros pacientes.
+- **Tentativa de ler melhor o sinal:** ganhou 5,5 pontos nas bases da escolha e **não se confirmou** em 34 pacientes novos (−2,0). Há sinal dentro de cada sessão, mas ele quase não passa de um dia para outro.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.
@@ -158,6 +159,20 @@ A Fase 10 usou duas bases novas, com 40 pacientes.
 
 Detalhes em [`fase10/resumo.md`](fase10/resumo.md).
 
+### E lendo melhor o sinal?
+
+A Fase 11 escolheu melhorias em três bases já usadas e as testou em 34 pacientes de duas bases novas.
+
+| | Ponto de partida | Melhorado |
+|---|---|---|
+| Bases da escolha (média de três) | 65,4% | 71,0% |
+| **Bases novas (34 pacientes)** | 55,6% | **53,6%** |
+
+- **Não se confirmou:** −2,0 pontos [−4,2; 0,2]. O conjunto não deve ser adotado.
+- **O sinal existe dentro da sessão** (68% na HS-Stroke e no ReHand), mas cai para 55% em outro dia. O gargalo é a transferência.
+
+Detalhes em [`fase11/resumo.md`](fase11/resumo.md).
+
 ## 6. O que foi descartado
 
 | Ideia | Diferença para a base | Conclusão **[medido]** |
@@ -208,7 +223,7 @@ No ponto de partida, 22 das 54 gravações acertavam até 58%, o que não se dis
 
 7. **Publicar a auditoria das bases.** Não depende de experimento novo e protege outros grupos do mesmo erro. **A pista visual já foi descrita** em redes profundas por [Trocellier et al., 2026](https://doi.org/10.3389/fnrgo.2026.1804143), e a repetição de tentativas, por [Amini et al., 2026](https://arxiv.org/abs/2612.07565), pré-print. O que este projeto acrescenta: pista em vídeo, ordem fixa e pessoas repetidas.
 
-Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as cinco bases de pacientes já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
+Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as sete bases de pacientes já foram usadas e não servem mais para confirmar. Buscar mais décimos nelas aumenta o risco de um ganho falso.
 
 ## 10. Como os resultados foram protegidos
 
@@ -233,3 +248,4 @@ Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as cinco bases de pacientes já fora
 | 8 | O método funciona em pacientes depois do AVC? | [fase8](fase8/resumo.md), [protocolo](fase8/protocolo.md), [proposta](fase8/proposta.md) |
 | 9 | Funciona em outro dia, com pacientes? | [fase9](fase9/resumo.md), [protocolo](fase9/protocolo.md) |
 | 10 | Quanto dá para encurtar a calibração? | [fase10](fase10/resumo.md), [protocolo](fase10/protocolo.md) |
+| 11 | Dá para ler melhor o sinal dos pacientes? | [fase11](fase11/resumo.md), [protocolo](fase11/protocolo.md) |

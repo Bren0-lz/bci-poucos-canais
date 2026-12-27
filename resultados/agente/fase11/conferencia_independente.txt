@@ -1,0 +1,3 @@
+escolhido: 34 pessoas; acertos diferem em 0, número de exemplos em 0; média daqui 53.6437, do projeto 53.6437
+partida: 34 pessoas; acertos diferem em 0, número de exemplos em 0; média daqui 55.6285, do projeto 55.6285
+leitura, mão afetada 3: (exemplos, classes iguais, maior diferença relativa nas janelas de treino, lado) {'first': (128, True, np.float64(3.961657828323416e-08), 'espelhado'), 'last': (122, True, np.float64(2.9894425168997495e-08), 'espelhado')}

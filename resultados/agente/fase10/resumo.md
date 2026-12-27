@@ -6,6 +6,8 @@
 
 **E um alerta:** em uma das bases (ReHand), o nosso método quase não funciona (53 a 55%). Encurtar a calibração ali não custa nada porque há pouco a perder.
 
+> **Nota de 27/12/2026, depois da Fase 11.** Este resumo diz que, no ReHand, nem treinando na mesma sessão havia sinal (54,3%). Isso dependia da forma de alinhar: com a média da sessão inteira, são 67,9%. O sinal existe dentro da sessão; o que falha é passá-lo de um dia para outro. Ver o [resumo da Fase 11](../fase11/resumo.md).
+
 ## Testes principais (medido aqui)
 
 40 pacientes que o projeto nunca tinha usado: 19 do ReHand-BCI, até 30 sessões cada, e 21 do sexto dedo. Código congelado, uma única rodada, correção de Holm para três testes.

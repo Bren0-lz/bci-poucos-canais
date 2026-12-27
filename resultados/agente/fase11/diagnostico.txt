@@ -1,0 +1,12 @@
+DIAGNÓSTICO EXPLORATÓRIO, posterior ao resultado. Código: experimentos/testes/diagnostico_fase11.py
+
+partida, treino e teste na mesma sessão, liu: 70.97 [66.18; 75.76]; pessoas com 60% ou mais 21 de 25
+partida, treino e teste na mesma sessão, rehand: 67.86 [63.22; 72.50]; pessoas com 60% ou mais 14 de 19
+partida, treino e teste na mesma sessão, sexto: 78.35 [74.50; 82.19]; pessoas com 60% ou mais 20 de 21
+partida, treino e teste na mesma sessão, hs: 68.00 [62.99; 73.00]; pessoas com 60% ou mais 12 de 14; Spearman amplitude x acerto entre sessões 0.22; sessões até 15 µV 66.3, acima de 50 µV 71.0
+partida, treino e teste na mesma sessão, mao: 59.00 [55.13; 62.87]; pessoas com 60% ou mais 7 de 20
+escolhido, treino e teste na mesma sessão, liu: 75.40 [71.25; 79.56]; pessoas com 60% ou mais 25 de 25
+escolhido, treino e teste na mesma sessão, rehand: 69.62 [64.66; 74.58]; pessoas com 60% ou mais 15 de 19
+escolhido, treino e teste na mesma sessão, sexto: 82.14 [77.86; 86.42]; pessoas com 60% ou mais 20 de 21
+escolhido, treino e teste na mesma sessão, hs: 70.56 [65.64; 75.49]; pessoas com 60% ou mais 13 de 14; Spearman amplitude x acerto entre sessões 0.19; sessões até 15 µV 69.1, acima de 50 µV 73.5
+escolhido, treino e teste na mesma sessão, mao: 60.30 [56.92; 63.67]; pessoas com 60% ou mais 9 de 20
