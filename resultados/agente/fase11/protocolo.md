@@ -43,6 +43,18 @@ Detalhes fixos: 6 filtros CSP por faixa quando há uma ou duas, 4 no banco; mesm
 
 Os números desta parte servem para escolher e são otimistas. Não provam nada.
 
+## Emenda 1 à Parte 1, antes de qualquer resultado com dados reais
+
+Os testes com sinal **sintético** mostraram um problema que eu não tinha previsto. Quando a amplitude muda de um dia para o outro, o programa continua ordenando bem os exemplos (AUC de 0,98), mas o **ponto de corte** sai do lugar e o acerto cai. A Fase 9 já tinha um sinal parecido.
+
+Entra um quinto fator:
+
+| Fator | Ponto de partida | Alternativa |
+|---|---|---|
+| **Corte** | fixo em zero | **recentrado:** cada nota menos a média das notas já dadas no mesmo dia |
+
+Não usa rótulos nem o futuro, mas supõe repouso e imaginação em partes iguais. Isso vale nestas bases e em sessões guiadas; **não vale em uso livre.**
+
 # Parte 2: confirmação
 
 Será escrita depois da escolha e **antes** de baixar o EEG das bases novas:

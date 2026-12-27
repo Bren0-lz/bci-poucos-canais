@@ -1,0 +1,21 @@
+OK    HS-Stroke: tentativas, canais e rótulos 
+OK    mão afetada: repouso antes do aviso, imaginação antes do robô, casos curtos fora [(6250, 6250, 0, 0), (7750, 7500, 1, 0), (21250, 21250, 0, 3), (22750, 22500, 1, 3)]
+OK    espelho troca os lados 
+OK    covariâncias: o futuro não muda o passado; canal parado é marcado 
+OK    ponto de partida: acha o efeito; sem efeito, acaso {'mu': 100, 'duplo': 52, 'lateral': 51, 'pausa': 87, 'nada': 51}
+OK    banco de faixas ajuda no caso feito para ele 52 -> 100
+OK    mais eletrodos ajuda no caso feito para ele 51 -> 100
+FALHA recentrar o corte ajuda no caso feito para ele 87 -> 73
+FALHA alinhar só com a tarefa funciona, com o corte recentrado 
+OK    recentrar: média só dos anteriores válidos; o futuro não entra 
+OK    fixo perde quando o ganho muda de dia 
+OK    sem efeito, nenhuma variante sai do acaso [np.float64(49.3), np.float64(48.6), np.float64(49.7), np.float64(46.8)]
+OK    espaço tangente acha o efeito; sem calibração também 
+OK    atualiza: rótulos do teste só mudam a conta; o resto da calibração não entra 
+OK    atualiza: o futuro não muda a referência passada 
+OK    tarefa: rótulos do teste só mudam a conta; o resto da calibração não entra 
+OK    tarefa: o futuro não muda a referência passada 
+OK    fixo: rótulos do teste só mudam a conta; o resto da calibração não entra 
+OK    fixo: o futuro não muda a referência passada 
+OK    20 primeiras tentativas fora da conta 
+18 de 20 testes passaram
