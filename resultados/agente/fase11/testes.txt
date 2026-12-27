@@ -18,4 +18,7 @@ OK    tarefa: o futuro não muda a referência passada
 OK    fixo: rótulos do teste só mudam a conta; o resto da calibração não entra 
 OK    fixo: o futuro não muda a referência passada 
 OK    20 primeiras tentativas fora da conta 
-20 de 20 testes passaram
+OK    integridade segue; canal parado em uma sessão é listado integridade: SEGUE
+OK    cópia plantada entre pessoas é achada 
+OK    relatório completo; lado sorteado fica no acaso 
+23 de 23 testes passaram

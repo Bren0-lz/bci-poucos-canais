@@ -1,0 +1,40 @@
+Bases de desenvolvimento: liu 21, rehand 19, sexto 21 pessoas.
+
+Passo 1. Atual: {'canais': '7', 'faixas': 'larga', 'classificador': 'csp', 'alinhamento': 'atualiza', 'corte': 'zero'}, medida 65.40
+  canais = 11 ou 12: 66.48 (+1.07); liu -0.32 [-2.22; 1.57]; rehand 1.88 [0.62; 3.15]; sexto 1.66 [0.54; 2.78]
+  faixas = banco: 68.18 (+2.78); liu 4.32 [1.16; 7.48]; rehand 0.93 [-0.24; 2.10]; sexto 3.08 [0.73; 5.44]
+  faixas = larga+teta: 66.76 (+1.36); liu 0.90 [-2.07; 3.88]; rehand 0.65 [0.25; 1.06]; sexto 2.53 [0.91; 4.14]
+  classificador = tangente: 65.07 (-0.33); liu 0.59 [-1.12; 2.31]; rehand -2.17 [-3.36; -0.98]; sexto 0.57 [-1.65; 2.79]
+  alinhamento = fixo: 65.02 (-0.38); liu -4.70 [-8.01; -1.38]; rehand 5.90 [3.13; 8.67]; sexto -2.36 [-5.33; 0.61]
+  alinhamento = tarefa: 68.56 (+3.16); liu 0.42 [-1.08; 1.92]; rehand 8.72 [5.74; 11.71]; sexto 0.33 [-0.23; 0.88]
+  corte = recentrado: 68.07 (+2.66); liu 0.55 [-0.64; 1.73]; rehand 7.20 [4.78; 9.61]; sexto 0.24 [-1.15; 1.64]
+
+Passo 2. Atual: {'canais': '7', 'faixas': 'larga', 'classificador': 'csp', 'alinhamento': 'tarefa', 'corte': 'zero'}, medida 68.56
+  canais = 11 ou 12: 68.99 (+0.43); liu -1.27 [-3.14; 0.60]; rehand 0.47 [-0.04; 0.97]; sexto 2.09 [0.83; 3.35]
+  faixas = banco: 69.04 (+0.49); liu 3.73 [0.36; 7.11]; rehand -5.86 [-8.51; -3.22]; sexto 3.59 [1.31; 5.87]
+  faixas = larga+teta: 69.34 (+0.78); liu 0.59 [-2.33; 3.52]; rehand -0.92 [-2.50; 0.65]; sexto 2.67 [0.88; 4.47]
+  classificador = tangente: 69.28 (+0.72); liu 0.99 [-1.59; 3.58]; rehand 0.52 [-0.36; 1.39]; sexto 0.64 [-1.34; 2.63]
+  alinhamento = atualiza: 65.40 (-3.16); liu -0.42 [-1.92; 1.08]; rehand -8.72 [-11.71; -5.74]; sexto -0.33 [-0.88; 0.23]
+  alinhamento = fixo: 65.02 (-3.54); liu -5.11 [-8.51; -1.72]; rehand -2.82 [-4.14; -1.50]; sexto -2.68 [-5.69; 0.33]
+  corte = recentrado: 68.40 (-0.16); liu -0.45 [-1.81; 0.92]; rehand 0.21 [-0.12; 0.54]; sexto -0.25 [-1.74; 1.23]
+
+Passo 3. Atual: {'canais': '7', 'faixas': 'larga+teta', 'classificador': 'csp', 'alinhamento': 'tarefa', 'corte': 'zero'}, medida 69.34
+  canais = 11 ou 12: 70.98 (+1.64); liu 2.17 [0.79; 3.54]; rehand 1.00 [0.18; 1.83]; sexto 1.74 [0.89; 2.60]
+  faixas = larga: 68.56 (-0.78); liu -0.59 [-3.52; 2.33]; rehand 0.92 [-0.65; 2.50]; sexto -2.67 [-4.47; -0.88]
+  faixas = banco: 69.04 (-0.30); liu 3.14 [0.59; 5.68]; rehand -4.94 [-6.82; -3.06]; sexto 0.92 [-0.59; 2.42]
+  classificador = tangente: 68.80 (-0.54); liu 2.25 [0.23; 4.26]; rehand -3.92 [-6.13; -1.72]; sexto 0.06 [-1.13; 1.25]
+  alinhamento = atualiza: 66.76 (-2.58); liu -0.11 [-1.01; 0.79]; rehand -7.15 [-9.30; -5.00]; sexto -0.47 [-1.05; 0.10]
+  alinhamento = fixo: 66.47 (-2.87); liu -4.43 [-6.66; -2.20]; rehand -1.05 [-2.71; 0.60]; sexto -3.13 [-5.03; -1.23]
+  corte = recentrado: 70.03 (+0.69); liu 1.30 [-0.15; 2.76]; rehand 1.65 [0.33; 2.96]; sexto -0.89 [-2.18; 0.41]
+
+Passo 4. Atual: {'canais': '11 ou 12', 'faixas': 'larga+teta', 'classificador': 'csp', 'alinhamento': 'tarefa', 'corte': 'zero'}, medida 70.98
+  canais = 7: 69.34 (-1.64); liu -2.17 [-3.54; -0.79]; rehand -1.00 [-1.83; -0.18]; sexto -1.74 [-2.60; -0.89]
+  faixas = larga: 68.99 (-1.99); liu -4.03 [-7.58; -0.47]; rehand 0.39 [-0.74; 1.51]; sexto -2.32 [-3.86; -0.79]
+  faixas = banco: 70.23 (-0.75); liu 2.62 [0.66; 4.57]; rehand -5.12 [-6.89; -3.36]; sexto 0.27 [-0.84; 1.39]
+  classificador = tangente: 69.62 (-1.35); liu 0.17 [-1.58; 1.92]; rehand -3.67 [-5.55; -1.80]; sexto -0.55 [-1.78; 0.68]
+  alinhamento = atualiza: 68.72 (-2.26); liu -0.10 [-1.20; 1.00]; rehand -6.27 [-8.24; -4.30]; sexto -0.40 [-0.97; 0.18]
+  alinhamento = fixo: 67.65 (-3.32); liu -4.74 [-6.78; -2.70]; rehand -2.03 [-3.60; -0.47]; sexto -3.20 [-4.63; -1.77]
+  corte = recentrado: 71.28 (+0.30); liu 0.32 [-1.12; 1.76]; rehand 1.14 [0.20; 2.08]; sexto -0.55 [-1.33; 0.23]
+
+ESCOLHIDO: {'canais': '11 ou 12', 'faixas': 'larga+teta', 'classificador': 'csp', 'alinhamento': 'tarefa', 'corte': 'zero'}, medida 70.98; ponto de partida 65.40
+Só para referência, 16 canais: partida 66.94; escolhido 71.59

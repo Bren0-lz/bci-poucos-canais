@@ -40,7 +40,7 @@ def carregar(covs, bases):
         for f in sorted(glob.glob(f"{covs}/{b}_s??.npz")):
             S = {}
             with np.load(f) as z:
-                nomes = list(z["canais"])
+                nomes = [str(c) for c in z["canais"]]
                 for k in z.files:
                     if "/" in k:
                         ses, c = k.split("/")
@@ -233,10 +233,116 @@ def escolher(covs, avisar=print):
     return "\n".join(r) + "\n", atual
 
 
+# ------------------------------------------------------------------ Parte 2
+ESCOLHIDO = dict(canais="11 ou 12", faixas="larga+teta", classificador="csp", alinhamento="tarefa", corte="zero")
+
+
+def so_lado(B):
+    """HS-Stroke, mão esquerda x direita: só os exemplos de imaginação, com o lado como classe."""
+    R = {}
+    for s, S in B["hs"].items():
+        R[s] = {}
+        for ses, d in S.items():
+            i = d["y"] == 1
+            R[s][ses] = {**d, "C": d["C"][i], "y": d["lado"][i], "bom": d["bom"][i], "tentativa": d["tentativa"][i], "antes": d["antes"][i]}
+    return {"hs": R}
+
+
+def copias(B, corte=0.9):
+    r, fora = [], set()
+    for b in B:
+        N = [(s, ses) for s in B[b] for ses in B[b][s]]
+        t = min(B[b][s][ses]["amostra"].shape[1] for s, ses in N)
+        X = np.stack([B[b][s][ses]["amostra"][:, :t] for s, ses in N])
+        X = X / np.maximum(np.linalg.norm(X, axis=2, keepdims=True), 1e-9)
+        c = np.median(np.stack([X[:, k] @ X[:, k].T for k in range(X.shape[1])]), 0)
+        i, j = np.triu_indices(len(N), 1)
+        p = [(N[x], N[y], round(float(c[x, y]), 4)) for x, y in zip(i, j) if c[x, y] > corte]
+        fora |= {(b, q[0]) for x, y, _ in p for q in (x, y)}
+        r.append(f"{b}: {len(N)} sessões, {t} amostras comparadas; pares acima de 0,9: {p or 'nenhum'}; maior correlação entre os demais {c[i, j][c[i, j] <= corte].max():.3f}")
+    return r, sorted(fora)
+
+
+def abrir_novas(covs, fora=()):
+    B = carregar(covs, NOVAS)
+    return {b: {s: S for s, S in B[b].items() if (b, s) not in fora} for b in B}
+
+
+def integridade(covs):
+    B = abrir_novas(covs)
+    r = ["Só controles. Nenhum acerto principal foi calculado aqui.", ""]
+    L, fora = copias(B)
+    r += L + [f"pessoas fora por cópia: {fora or 'nenhuma'}"]
+    for b in B:
+        r.append(f"{b}: {len(B[b])} pessoas; sessões {sum(len(S) for S in B[b].values())}; exemplos com os 7 canais bons {sum(d['bom'][:, :7].all(1).sum() for S in B[b].values() for d in S.values())} de "
+                 f"{sum(len(d['y']) for S in B[b].values() for d in S.values())}")
+        for s, S in B[b].items():
+            if set(bons(S, B[b][s][0]["nomes"])) != set(S[0]["nomes"]):
+                r.append(f"  {b} {s}: canais ruins {sorted(set(S[0]['nomes']) - set(bons(S, S[0]['nomes'])))}")
+    B = {b: {s: S for s, S in B[b].items() if (b, s) not in fora} for b in B}
+    a = [medias(rodar(B, ESCOLHIDO, sorteio=k)).mean() for k in range(1, 6)]
+    r.append(f"rótulos embaralhados no treino, 5 sorteios: {np.mean(a):.2f} (de {min(a):.2f} a {max(a):.2f})")
+    para = len(fora) > 3 or abs(np.mean(a) - 50) > 3
+    r.append(f"\nintegridade: {'PARA' if para else 'SEGUE'}")
+    return "\n".join(r) + "\n", para
+
+
+def relatorio(covs, fora=()):
+    from fase8_avc import minimo_acaso
+    B, T = abrir_novas(covs, fora), {}
+    X = {"partida": PARTIDA, "escolhido": ESCOLHIDO}
+    for f in ("canais", "faixas", "alinhamento"):
+        X[f"partida + {f}"] = {**PARTIDA, f: ESCOLHIDO[f]}
+        X[f"escolhido - {f}"] = {**ESCOLHIDO, f: PARTIDA[f]}
+    X["escolhido + recentrado"] = {**ESCOLHIDO, "corte": "recentrado"}
+    for n, c in X.items():
+        T[n] = rodar(B, c)
+    T["escolhido, sem calibração"] = rodar(B, ESCOLHIDO, 0)
+    T["partida, sem calibração"] = rodar(B, PARTIDA, 0)
+    M = {n: medias(t) for n, t in T.items()}
+    d, p = contra(M["escolhido"], M["partida"])
+    r = [f"TESTE PRINCIPAL, {len(d)} pessoas (" + ", ".join(f"{b} {d[b].size}" for b in B) + ")",
+         f"  escolhido - ponto de partida: {M['escolhido'].mean():.2f} x {M['partida'].mean():.2f}; diferença {ic(d)}; dp {d.std():.1f}; melhor em {(d > 0).sum()}, pior em {(d < 0).sum()}; "
+         f"p {p:.4g} -> {'PASSA' if d.mean() > 0 and p < 0.05 else 'não passa'}"]
+    for b in B:
+        r.append(f"      {b}: {M['escolhido'][b].mean():.2f} x {M['partida'][b].mean():.2f}; {ic(d[b])}; p {contra(M['escolhido'][b], M['partida'][b])[1]:.3g}")
+    r += ["", "SECUNDÁRIOS (descritivos, sem correção)", "  acerto; AUC; pessoas acima do acaso (contas na soma das sessões)"]
+    for n, t in T.items():
+        g = t.groupby(["base", "sujeito"])[["n", "acertos"]].sum()
+        r.append(f"    {n}: {ic(M[n])}; AUC {t.groupby(['base', 'sujeito']).auc.mean().mean():.3f}; {sum(a >= minimo_acaso(int(k)) for k, a in zip(g.n, g.acertos))} de {len(g)}; " + "; ".join(f"{b} {M[n][b].mean():.1f}" for b in B))
+    for x, y in [("partida + " + f, "partida") for f in ("canais", "faixas", "alinhamento")] + [("escolhido", "escolhido - " + f) for f in ("canais", "faixas", "alinhamento")] + [
+            ("escolhido + recentrado", "escolhido"), ("escolhido", "escolhido, sem calibração"), ("escolhido, sem calibração", "partida, sem calibração")]:
+        q, v = contra(M[x], M[y])
+        r.append(f"  [{x}] - [{y}]: {ic(q)}; p {v:.3g}; " + "; ".join(f"{b} {ic(q[b])}" for b in B))
+    L = so_lado(B)
+    for n in ("partida", "escolhido"):
+        m = medias(rodar(L, X[n]))
+        r.append(f"  HS-Stroke, mão esquerda x direita, {n}: {ic(m)}; contra 50%: p {cinquenta(m):.3g}")
+    return "\n".join(r) + "\n", pd.concat([t.assign(variante=n) for n, t in T.items()])
+
+
 if __name__ == "__main__":
     saida = sys.argv[3]
     if sys.argv[1] == "escolher":
         texto, _ = escolher(sys.argv[2], lambda t: print(t, flush=True))
         with open(f"{saida}/escolha.txt", "w", encoding="utf-8") as f:
             f.write(texto)
+        print(texto)
+    elif sys.argv[1] == "integridade":
+        texto, para = integridade(sys.argv[2])
+        with open(f"{saida}/integridade.txt", "w", encoding="utf-8") as f:
+            f.write(texto)
+        print(texto)
+        sys.exit(int(para))
+    elif sys.argv[1] == "relatar":
+        assert not os.path.exists(f"{saida}/numeros.txt"), "já pontuado: a rodada é única"
+        with open(f"{saida}/integridade.txt", encoding="utf-8") as f:
+            q = f.read()
+        assert "integridade: SEGUE" in q
+        fora = [(b, int(s)) for b, s in re.findall(r"\('(\w+)', (\d+)\)", re.search(r"pessoas fora por cópia: (.*)", q)[1])]
+        texto, T = relatorio(sys.argv[2], fora)
+        with open(f"{saida}/numeros.txt", "w", encoding="utf-8") as f:
+            f.write(texto)
+        T.groupby(["variante", "base", "sujeito"]).agg(sessoes=("sessao", "size"), n=("n", "sum"), acertos=("acertos", "sum"), acc=("acc", "mean"), auc=("auc", "mean")).round(4).reset_index().to_csv(
+            f"{saida}/por_pessoa.csv", index=False)
         print(texto)

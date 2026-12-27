@@ -334,3 +334,9 @@
 - Conferência independente: 0 diferenças. Diagnóstico posterior em `fase10/diagnostico.txt`.
 - **Correção de recomendações:** "treinar só com a própria pessoa" (Fase 9) não se repetiu, e atualizar o alinhamento atrapalhou no ReHand. Notas no resumo da Fase 9 e no relatório.
 - ReHand e sexto dedo deixam de ser bases intocadas.
+
+## 2026-12-27 02:42 UTC | Fase 11 | escolha e protocolo da confirmação, antes de baixar as bases novas
+- Pedido do Breno: "Rodar a Fase 11". Regra de escolha enviada antes dos resultados (`25bbd2d`); Emenda 1, do corte recentrado, também (`78ab2ee`).
+- Escolhido no Liu2025, ReHand e sexto dedo: alinhar só com trechos de tarefa, 4–8 Hz junto com 8–30 Hz, e 11 ou 12 eletrodos. Medida de 65,4 para 71,0.
+- Na ReHand, trocar o alinhamento levou de 54,7% para 63,4%: as pausas eram boa parte do problema da Fase 10.
+- Um envio intermediário (`b045e70`) saiu com 18 de 20 testes; corrigido no seguinte. Agora: 23 de 23 testes passaram.

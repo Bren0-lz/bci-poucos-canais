@@ -123,7 +123,31 @@ if __name__ == "__main__":
         Q = D.referencias(alin, R0)
         confere(f"{alin}: o futuro não muda a referência passada", np.array_equal(R[:61], Q[:61]) and (alin == "fixo" or not np.allclose(R[70:], Q[70:])))
     confere("20 primeiras tentativas fora da conta", all(q["n"] == 80 for q in ref))
+    # ------------------------------------------------------------ Parte 2, com bases sintéticas de 11 e 12 canais
+    os.makedirs(f"{pasta}/novas")
+    for b, canais in (("hs", d.ONZE), ("mao", d.DOZE)):
+        for s in range(1, 7):
+            S = {k: {c: v for c, v in q.items() if c != "nomes"} for k, q in B["duplo"]["liu"][s].items()}
+            i = [d.CANAIS.index(c) for c in canais]
+            for k, q in S.items():
+                w = np.random.default_rng([s, k, len(b)])
+                q["C"], q["G"], q["bom"] = q["C"][..., i, :][..., i] * w.uniform(0.9, 1.1), q["G"][..., i, :][..., i], q["bom"][:, i].copy()
+                q["amostra"] = w.normal(size=q["amostra"].shape).astype(np.float32)
+                if b == "hs":
+                    q["lado"] = np.repeat(w.integers(0, 2, len(q["y"]) // 2), 2)
+                elif s == 3 and k == 1:
+                    q["bom"][:, canais.index("F4")] = False
+            d.gravar(f"{pasta}/novas/{b}_s{s:02d}.npz", S, canais)
+    t, para = a.integridade(f"{pasta}/novas")
+    confere("integridade segue; canal parado em uma sessão é listado", not para and "mao 3: canais ruins ['F4']" in t, t.strip().split("\n")[-1])
+    N = a.abrir_novas(f"{pasta}/novas")
+    N["hs"][5][2]["amostra"] = N["hs"][2][1]["amostra"].copy()
+    confere("cópia plantada entre pessoas é achada", a.copias(N)[1] == [("hs", 2), ("hs", 5)])
+    t, T = a.relatorio(f"{pasta}/novas")
+    confere("relatório completo; lado sorteado fica no acaso", T.variante.nunique() == 11 and "esquerda x direita, escolhido" in t and all(abs(float(l.split(": ")[1].split(" ")[0]) - 50) < 10 for l in t.split("\n") if "esquerda x direita" in l))
+    if "-v" in sys.argv:
+        print(t)
     fim = f"{sum(s.startswith('OK') for s in linhas)} de {len(linhas)} testes passaram"
     print(fim)
-    if len(sys.argv) > 2:
+    if len(sys.argv) > 2 and sys.argv[2] != "-v":
         open(sys.argv[2], "w", encoding="utf-8").write("\n".join(linhas) + f"\n{fim}\n")

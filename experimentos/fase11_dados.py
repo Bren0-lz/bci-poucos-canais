@@ -228,13 +228,15 @@ def _hs(a):
             if q := re.search(rf"sub-{s:02d}_ses-(\d+)_.*run-(\d+)_eeg\.mat$", n):
                 N.setdefault(int(q[1]), {})[int(q[2])] = n
         for k, ses in enumerate(sorted(N)):              # sessões na ordem do número; a primeira é a calibração
-            g = []
+            g, mao_ = [], []
             for run in sorted(N[ses]):
                 x, lado = ler_hs(z.read(N[ses][run]))
                 assert len(lado) == len(x) and set(lado) <= {1, 2}
                 for t in x:                              # cada tentativa é um recorte de 17 s: repouso no começo, imaginação de 9 a 13 s
                     g.append((t, [(256, 0, 0, len(g)), (10 * 256, 9 * 256, 1, len(g))]))
+                mao_ += list(lado)
             S[k] = montar(g, 256, ONZE)
+            S[k]["lado"] = np.repeat(np.array(mao_) - 1, 2)          # 0 esquerda, 1 direita; igual nos dois exemplos da tentativa
     gravar(dest, S, ONZE)
 
 

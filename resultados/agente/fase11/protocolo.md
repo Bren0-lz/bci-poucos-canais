@@ -59,9 +59,64 @@ Não usa rótulos nem o futuro, mas supõe repouso e imaginação em partes igua
 
 # Parte 2: confirmação
 
-Será escrita depois da escolha e **antes** de baixar o EEG das bases novas:
+Escrita depois da escolha e **antes** de baixar qualquer EEG das bases novas. Até aqui, delas só foram lidos artigo, descrições, listas de arquivos e registros de eventos.
 
-- **HS-Stroke:** 14 pacientes, cerca de 20 sessões, 11 eletrodos ([artigo](https://doi.org/10.1038/s41597-026-07742-x)).
-- **Mão afetada com robô:** 20 pacientes, primeira e última sessões, 12 dos 16 eletrodos ([Figshare 34516350](https://doi.org/10.6084/m9.figshare.34516350)).
+## O que foi escolhido (`escolha.txt`)
 
-Um único teste principal: o conjunto de mudanças escolhido contra o ponto de partida, nas 34 pessoas.
+| Passo | Mudança que entrou | Medida |
+|---|---|---|
+| Partida | 7 eletrodos, 8–30 Hz, CSP + LDA, alinhamento com todo o sinal, corte em zero | 65,4 |
+| 1 | **alinhar só com os trechos de tarefa e repouso** | 68,6 |
+| 2 | **juntar 4–8 Hz a 8–30 Hz** | 69,3 |
+| 3 | **todos os eletrodos motores disponíveis** (11 ou 12) | 71,0 |
+| 4 | nenhuma outra somou 0,5 ponto | fim |
+
+Ganho no desenvolvimento: +5,5 pontos [3,9; 7,0], otimista por construção. O banco de faixas, o espaço tangente, o alinhamento fixo e o recentramento não entraram.
+
+## Bases novas
+
+| | **HS-Stroke** (Figshare 30747806, versão 6) | **Mão afetada com robô** (Figshare 34516350, versão 1) |
+|---|---|---|
+| Pessoas | 14 pacientes, cerca de 20 sessões | 20 pacientes, primeira e última sessões |
+| Tarefa | imaginar a mão esquerda ou a direita | imaginar fechar a mão afetada |
+| Eletrodos | 11 | 12 dos 30 |
+| Repouso | de 1,0 a 3,5 s da preparação | de 5,0 a 2,5 s antes da imaginação, antes do aviso |
+| Imaginação | de 1,0 a 3,5 s | de 1,0 a 3,5 s, **antes de o robô agir** |
+| Calibração | primeira sessão | primeira sessão |
+
+- Na HS-Stroke, cada tentativa é um recorte de 17 s, filtrado à parte. A preparação inclui toques com pincel até 7,5 s; não se sabe se há toque no trecho usado.
+- Na outra, sai a tentativa sem repouso suficiente (menos de 0,5 s entre o marcador anterior e a janela), com robô ou falha antes de 3,5 s, ou perto do fim do registro.
+- Espelho de lados só na segunda, em que a mão imaginada é a afetada.
+- **Repouso sempre antes, nas duas.** Vale o limite da Fase 10: o acerto não prova imagética.
+
+## Teste principal, único
+
+**Conjunto escolhido − ponto de partida**, em acerto por exemplo, média das sessões de teste de cada pessoa, até 34 pessoas. Wilcoxon bilateral. **Passa se** a diferença média for positiva e p < 0,05. Sem correção, porque é um só teste.
+
+**Poder:** detecta-se um efeito de 0,50 desvio-padrão, cerca de 3 pontos com a variação do desenvolvimento.
+
+Cenário igual ao da Parte 1: 80 exemplos de calibração, peso 16, 20 primeiras tentativas de cada dia fora da conta. Quem tiver só até 20 tentativas na sessão de teste sai.
+
+**Canal parado:** se um eletrodo falhar em mais de 20% dos exemplos de alguma sessão da pessoa, ele sai do conjunto dela, e as fontes usam os mesmos eletrodos.
+
+## Integridade, antes de pontuar
+
+1. **Cópias** entre todas as sessões de cada base, em 8–30 Hz, limite 0,9. As pessoas envolvidas saem. **Mais de três: paro.**
+2. **Rótulos embaralhados** no treino, 5 sorteios, com o conjunto escolhido. Mais de 3 pontos longe de 50%: paro.
+
+## Secundários: descritivos, sem correção, lista fechada
+
+1. Cada base.
+2. Cada mudança sozinha sobre o ponto de partida, e o conjunto sem cada uma.
+3. O conjunto com o corte recentrado.
+4. Sem nenhuma calibração, com o ponto de partida e com o conjunto.
+5. AUC e pessoas acima do acaso.
+6. **HS-Stroke, mão esquerda x direita:** só exemplos de imaginação, com os dois métodos. Aqui a ordem do repouso não ajuda, mas os toques com pincel e a tela podem.
+
+## Cuidado com 4–8 Hz
+
+Nas Fases 5 e 8, essa faixa apareceu ligada à tela e à atenção. Se o ganho vier dela, não direi que o sistema lê melhor a imagética, só que separa melhor tarefa de repouso.
+
+## Ordem
+
+Parte 2 e código → download → integridade → congelamento → uma pontuação → conferência por código separado.
