@@ -350,4 +350,4 @@
 - Congelamento `875c318` enviado antes. Teste principal: 53,64 x 55,63, −1,98 [−4,18; 0,21], p 0,0496 na direção contrária. **Não passa.**
 - Conferência independente: 0 diferenças. Diagnóstico posterior: na mesma sessão, 68,0% na HS-Stroke e 67,9% no ReHand.
 - Nota no resumo da Fase 10, que dizia não haver sinal no ReHand nem na mesma sessão.
-- As sete bases de pacientes que o projeto achou com imaginação estão usadas. Não conheço outra intocada de imaginar x repouso.
+- Sete bases de pacientes já usadas. Restam intocadas Jia2019, UET175 e PardoGarcia2026, todas sem uma condição de repouso rotulada. Não conheço outra de imaginar x repouso.

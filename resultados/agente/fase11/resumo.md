@@ -60,7 +60,7 @@ Treinando e testando **na mesma sessão**, com o ponto de partida:
 
 - **Que o sinal seja imagética motora.** O repouso vem sempre antes nas duas bases novas.
 - Que mais eletrodos ou outras faixas nunca ajudem. Testamos um conjunto, com 11 ou 12 eletrodos e este classificador.
-- Que redes profundas não ajudariam. Os autores da HS-Stroke relatam 82,7% dentro da mesma sessão e de 52 a 53% em outra, que é a mesma queda.
+- Que redes profundas não ajudariam. Os autores da HS-Stroke relatam, para mão esquerda x direita, até 82,7% separando tentativas ao acaso e de 52 a 53% em outra sessão. É a mesma queda. O primeiro número é anterior à retirada de tentativas repetidas da base.
 
 ## Verificações
 
