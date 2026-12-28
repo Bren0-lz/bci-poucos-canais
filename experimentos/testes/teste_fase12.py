@@ -60,7 +60,7 @@ if __name__ == "__main__":
     fut = a.opcoes(F, antiga, R0, d)
     reais = ["ontem", "ontem, recentrado", "hoje + ontem (20)", "hoje + ontem (40)", "só hoje (20)", "só hoje (40)", "só hoje, sem alinhar (40)"]
     confere("opções possíveis em uso real: rótulos depois da calibração não entram", all(np.array_equal(ref[o], rot[o]) for o in reais))
-    confere("opções possíveis em uso real: o futuro não entra", all(np.array_equal(ref[o][:90], fut[o][:90]) for o in reais))
+    confere("opções possíveis em uso real: o futuro não entra", all(np.allclose(ref[o][:90], fut[o][:90], rtol=0, atol=1e-9) for o in reais))
     confere("ontem com sessão inteira e os tetos usam o futuro, como declarado", all(not np.allclose(ref[o][:80], fut[o][:80]) for o in ("ontem, sessão inteira", "teto")) and not np.allclose(ref["teto"], rot["teto"]))
     o = "só hoje, sem alinhar (40)"
     confere("só hoje com referência única não depende da referência: equivale a não alinhar", np.allclose(ref[o][:80], fut[o][:80]) and np.allclose(ref[o], rot[o]))

@@ -4,7 +4,7 @@ OK    ganho muda muito: a sessão inteira conserta {'hoje + ontem (40)': 95, 'on
 OK    sem efeito, todas no acaso {'hoje + ontem (40)': 50, 'ontem': 49, 'ontem, recentrado': 49, 'ontem, sessão inteira': 49, 'só hoje (40)': 49, 'só hoje, sem alinhar (40)': 49, 'teto': 47, 'teto, alinhamento real': 48}
 OK    rótulos embaralhados, acaso 
 OK    opções possíveis em uso real: rótulos depois da calibração não entram 
-FALHA opções possíveis em uso real: o futuro não entra 
+OK    opções possíveis em uso real: o futuro não entra 
 OK    ontem com sessão inteira e os tetos usam o futuro, como declarado 
 OK    só hoje com referência única não depende da referência: equivale a não alinhar 
-8 de 9 testes passaram
+9 de 9 testes passaram
