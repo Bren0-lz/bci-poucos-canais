@@ -72,6 +72,8 @@ Por causa disso, **a regra de parada disparou, e eu a afrouxei antes de ver qual
 
 ## Para o projeto
 
+> **Nota de 28/12/2026, depois da Fase 12.** "Misturar sempre" vale para calibração feita em **outro dia**. Com 40 exemplos ou mais do próprio dia, usar só eles foi igual ou melhor (exploratório). Ver o [resumo da Fase 12](../fase12/resumo.md).
+
 1. **Misturar sempre** com dados de outros pacientes. Peso 4 até 20 exemplos; 16 a partir de 40.
 2. **Testar o uso sem calibração primeiro.** Pode poupar o tempo do paciente.
 3. **Não ligar o ajuste automático às cegas.** Falta descobrir quando ele ajuda.

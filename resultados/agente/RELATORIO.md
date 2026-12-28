@@ -1,6 +1,6 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026, atualizado em 27/12/2026 com as Fases 6 a 11. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 11, acrescentadas depois.
+22/12/2026, atualizado em 28/12/2026 com as Fases 6 a 12. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 12, acrescentadas depois.
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
@@ -12,6 +12,7 @@
 - **Em outro dia, com os mesmos pacientes:** quem calibrou uma vez mantém 66,3% sem recalibrar, com o alinhamento atualizado pelo sinal do dia.
 - **Com 40 pacientes novos:** calibrar quase não mudou o acerto (63,9% sem nada; no máximo 65,9% com 160 exemplos). O melhor é misturar sempre com dados de outros pacientes.
 - **Tentativa de ler melhor o sinal:** ganhou 5,5 pontos nas bases da escolha e **não se confirmou** em 34 pacientes novos (−2,0). Há sinal dentro de cada sessão, mas ele quase não passa de um dia para outro.
+- **Calibrar no próprio dia recupera parte disso:** 66,1% com 6 a 9 minutos do dia, contra 62,2% com a calibração de outro dia, em 95 pacientes. Resultado exploratório, ainda sem confirmação.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.
@@ -173,6 +174,19 @@ A Fase 11 escolheu melhorias em três bases já usadas e as testou em 34 pacient
 
 Detalhes em [`fase11/resumo.md`](fase11/resumo.md).
 
+### E calibrando no começo de cada dia?
+
+A Fase 12 comparou as opções nas cinco bases de imaginar x repouso, com 95 pacientes. **É exploratória:** todas já tinham sido usadas.
+
+| Calibração | Acerto |
+|---|---|
+| Só a de outro dia, com outros pacientes | 62,2% [59,7; 64,6] |
+| Somando 40 exemplos do dia | 65,0% [62,6; 67,5] |
+| **Só 40 exemplos do dia, sem alinhar** | **66,1%** [63,7; 68,4] |
+| Teto, com a sessão inteira | 69,0% [66,6; 71,4] |
+
+Somar os exemplos do dia rende 2,9 pontos [1,5; 4,3], quase todos no ReHand e na HS-Stroke. Com 80 exemplos do dia, a receita mais simples chega a 70,2% nas três bases com sessões longas. Falta confirmar em uma base nova. Detalhes em [`fase12/resumo.md`](fase12/resumo.md).
+
 ## 6. O que foi descartado
 
 | Ideia | Diferença para a base | Conclusão **[medido]** |
@@ -249,3 +263,4 @@ Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as sete bases de pacientes já foram
 | 9 | Funciona em outro dia, com pacientes? | [fase9](fase9/resumo.md), [protocolo](fase9/protocolo.md) |
 | 10 | Quanto dá para encurtar a calibração? | [fase10](fase10/resumo.md), [protocolo](fase10/protocolo.md) |
 | 11 | Dá para ler melhor o sinal dos pacientes? | [fase11](fase11/resumo.md), [protocolo](fase11/protocolo.md) |
+| 12 | Vale a pena calibrar no começo de cada dia? | [fase12](fase12/resumo.md), [plano](fase12/protocolo.md) |

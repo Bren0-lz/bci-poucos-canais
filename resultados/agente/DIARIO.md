@@ -351,3 +351,9 @@
 - Conferência independente: 0 diferenças. Diagnóstico posterior: na mesma sessão, 68,0% na HS-Stroke e 67,9% no ReHand.
 - Nota no resumo da Fase 10, que dizia não haver sinal no ReHand nem na mesma sessão.
 - Sete bases de pacientes já usadas. Restam intocadas Jia2019, UET175 e PardoGarcia2026, todas sem uma condição de repouso rotulada. Não conheço outra de imaginar x repouso.
+
+## 2026-12-28 23:17 UTC | Fase 12 | exploratória, plano e resultado
+- Pedido do Breno: "Rodar a Fase 12". Plano `b1aba7c` enviado antes dos resultados; Emenda 1 também.
+- Somar 40 exemplos do dia: +2,89 [1,51; 4,28] (Holm < 0,0001). Alinhar com a sessão inteira: +1,60 (0,005). Melhor opção possível: só 40 do dia, sem alinhar, 66,1%; com 80, 70,2%.
+- Conferência independente: 0 diferenças em 32 pessoas.
+- **Candidata para confirmar:** Stieger2021 (62 pessoas saudáveis, 7 a 11 sessões, 377 GB), nunca aberta. Imaginar as duas mãos x repouso em ordem misturada. A Fase 6 a descartou porque o "repouso" lá é um comando com retorno na tela; para esta pergunta, isso pesa menos.

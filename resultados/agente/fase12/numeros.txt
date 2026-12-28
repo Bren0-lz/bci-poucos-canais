@@ -1,0 +1,52 @@
+EXPLORATÓRIO. 95 pessoas: Liu2025 21, ReHand 19, sexto dedo 21, HS-Stroke 14, mão afetada 20. Teste do exemplo 41 em diante.
+
+COMPARAÇÕES PRINCIPAIS (Holm, m = 2)
+  hoje + ontem (40) - ontem: 2.89 [1.51; 4.28]; dp 6.8; melhor em 65, pior em 22; p 1.43e-05, Holm 2.87e-05
+      Liu2025 1.15 [-1.13; 3.44]; ReHand 6.22 [4.45; 7.98]; sexto dedo 1.50 [0.28; 2.72]; HS-Stroke 6.45 [2.79; 10.10]; mão afetada 0.54 [-4.67; 5.76]
+  ontem, sessão inteira - ontem: 1.60 [0.62; 2.58]; dp 4.8; melhor em 52, pior em 28; p 0.00531, Holm 0.00531
+      Liu2025 0.05 [-0.96; 1.06]; ReHand 8.41 [5.51; 11.30]; sexto dedo 0.65 [-0.00; 1.30]; HS-Stroke 0.28 [-0.96; 1.53]; mão afetada -1.31 [-2.72; 0.10]
+
+TODAS AS OPÇÕES, teste do exemplo 41 em diante (Liu2025, ReHand, sexto dedo, HS-Stroke, mão afetada): acerto [IC95]; AUC; acerto por base
+  ontem                              62.15 [59.66; 64.64]; AUC 0.676; Liu2025 67.1; ReHand 54.7; sexto dedo 74.5; HS-Stroke 55.4; mão afetada 55.8
+  ontem, sessão inteira              63.75 [61.28; 66.21]; AUC 0.682; Liu2025 67.2; ReHand 63.1; sexto dedo 75.1; HS-Stroke 55.7; mão afetada 54.4
+  ontem, recentrado                  64.07 [61.59; 66.56]; AUC 0.676; Liu2025 67.5; ReHand 61.9; sexto dedo 74.7; HS-Stroke 56.9; mão afetada 56.4
+  hoje + ontem (20)                  64.21 [61.74; 66.68]; AUC 0.699; Liu2025 68.3; ReHand 58.8; sexto dedo 75.8; HS-Stroke 60.0; mão afetada 55.8
+  só hoje (20)                       61.68 [59.14; 64.23]; AUC 0.678; Liu2025 67.7; ReHand 53.0; sexto dedo 72.3; HS-Stroke 60.1; mão afetada 53.5
+  só hoje, sem alinhar (20)          63.22 [60.75; 65.69]; AUC 0.687; Liu2025 66.6; ReHand 63.9; sexto dedo 72.1; HS-Stroke 59.2; mão afetada 52.4
+  hoje + ontem (40)                  65.04 [62.58; 67.51]; AUC 0.706; Liu2025 68.3; ReHand 60.9; sexto dedo 76.0; HS-Stroke 61.9; mão afetada 56.3
+  só hoje (40)                       64.80 [62.35; 67.24]; AUC 0.707; Liu2025 68.8; ReHand 57.1; sexto dedo 75.3; HS-Stroke 63.1; mão afetada 58.1
+  só hoje, sem alinhar (40)          66.06 [63.72; 68.40]; AUC 0.716; Liu2025 68.5; ReHand 64.6; sexto dedo 74.6; HS-Stroke 62.2; mão afetada 58.6
+  teto, alinhamento real             68.19 [65.76; 70.63]; AUC 0.724; Liu2025 70.6; ReHand 63.3; sexto dedo 77.4; HS-Stroke 68.8; mão afetada 60.2
+  teto                               69.00 [66.59; 71.40]; AUC 0.735; Liu2025 70.5; ReHand 67.8; sexto dedo 77.4; HS-Stroke 68.8; mão afetada 59.8
+
+TODAS AS OPÇÕES, teste do exemplo 81 em diante (ReHand, sexto dedo, HS-Stroke): acerto [IC95]; AUC; acerto por base
+  ontem                              63.13 [59.70; 66.56]; AUC 0.702; ReHand 55.1; sexto dedo 75.4; HS-Stroke 55.6
+  ontem, sessão inteira              66.10 [62.84; 69.36]; AUC 0.711; ReHand 63.0; sexto dedo 75.8; HS-Stroke 55.8
+  ontem, recentrado                  65.92 [62.63; 69.21]; AUC 0.700; ReHand 61.8; sexto dedo 75.7; HS-Stroke 56.8
+  hoje + ontem (20)                  65.57 [62.38; 68.76]; AUC 0.721; ReHand 58.2; sexto dedo 76.2; HS-Stroke 59.5
+  só hoje (20)                       62.09 [58.85; 65.32]; AUC 0.706; ReHand 52.2; sexto dedo 72.5; HS-Stroke 60.0
+  só hoje, sem alinhar (20)          65.60 [62.70; 68.49]; AUC 0.716; ReHand 63.7; sexto dedo 71.7; HS-Stroke 59.0
+  hoje + ontem (40)                  67.01 [63.89; 70.14]; AUC 0.733; ReHand 60.5; sexto dedo 76.5; HS-Stroke 61.6
+  só hoje (40)                       64.95 [61.66; 68.24]; AUC 0.734; ReHand 54.7; sexto dedo 75.8; HS-Stroke 62.6
+  só hoje, sem alinhar (40)          67.87 [65.00; 70.74]; AUC 0.742; ReHand 64.4; sexto dedo 75.1; HS-Stroke 61.8
+  hoje + ontem (80)                  68.35 [65.37; 71.33]; AUC 0.742; ReHand 62.8; sexto dedo 76.9; HS-Stroke 63.0
+  só hoje (80)                       69.34 [66.56; 72.11]; AUC 0.760; ReHand 63.2; sexto dedo 76.7; HS-Stroke 66.7
+  só hoje, sem alinhar (80)          70.18 [67.39; 72.96]; AUC 0.765; ReHand 66.1; sexto dedo 76.3; HS-Stroke 66.4
+  teto, alinhamento real             70.01 [67.01; 73.00]; AUC 0.755; ReHand 62.9; sexto dedo 77.4; HS-Stroke 68.5
+  teto                               71.74 [68.95; 74.54]; AUC 0.772; ReHand 67.6; sexto dedo 77.6; HS-Stroke 68.6
+
+OUTRAS DIFERENÇAS (descritivas)
+  [hoje + ontem (20)] - [ontem], do 41 em diante: 2.06 [0.82; 3.30]; p 9.31e-05; HS-Stroke +4.6; Liu2025 +1.2; mão afetada +0.0; ReHand +4.1; sexto dedo +1.3
+  [só hoje (40)] - [ontem], do 41 em diante: 2.65 [0.95; 4.35]; p 0.000202; HS-Stroke +7.7; Liu2025 +1.7; mão afetada +2.4; ReHand +2.3; sexto dedo +0.8
+  [hoje + ontem (40)] - [só hoje (40)], do 41 em diante: 0.25 [-1.09; 1.58]; p 0.598; HS-Stroke -1.3; Liu2025 -0.5; mão afetada -1.8; ReHand +3.9; sexto dedo +0.7
+  [ontem, recentrado] - [ontem], do 41 em diante: 1.93 [0.95; 2.90]; p 0.000147; HS-Stroke +1.5; Liu2025 +0.4; mão afetada +0.6; ReHand +7.2; sexto dedo +0.2
+  [só hoje, sem alinhar (40)] - [só hoje (40)], do 41 em diante: 1.26 [0.25; 2.28]; p 0.256; HS-Stroke -0.9; Liu2025 -0.3; mão afetada +0.5; ReHand +7.5; sexto dedo -0.7
+  [só hoje, sem alinhar (40)] - [ontem], do 41 em diante: 3.91 [2.14; 5.69]; p 3.04e-05; HS-Stroke +6.8; Liu2025 +1.4; mão afetada +2.9; ReHand +9.9; sexto dedo +0.1
+  [teto, alinhamento real] - [só hoje (40)], do 41 em diante: 3.40 [2.21; 4.59]; p 1.83e-08; HS-Stroke +5.6; Liu2025 +1.8; mão afetada +2.1; ReHand +6.3; sexto dedo +2.1
+  [teto] - [teto, alinhamento real], do 41 em diante: 0.80 [0.08; 1.53]; p 0.0127; HS-Stroke +0.1; Liu2025 -0.0; mão afetada -0.4; ReHand +4.5; sexto dedo -0.1
+  [teto] - [ontem], do 41 em diante: 6.85 [5.07; 8.63]; p 1.94e-10; HS-Stroke +13.4; Liu2025 +3.4; mão afetada +4.1; ReHand +13.1; sexto dedo +2.9
+  [hoje + ontem (80)] - [ontem], do 81 em diante: 5.22 [3.71; 6.73]; p 6.73e-09; HS-Stroke +7.5; ReHand +7.6; sexto dedo +1.6
+  [hoje + ontem (80)] - [hoje + ontem (40)], do 81 em diante: 1.34 [0.67; 2.01]; p 0.000112; HS-Stroke +1.4; ReHand +2.3; sexto dedo +0.4
+  [só hoje (80)] - [ontem], do 81 em diante: 6.21 [4.26; 8.16]; p 1.69e-07; HS-Stroke +11.1; ReHand +8.1; sexto dedo +1.3
+
+RÓTULOS EMBARALHADOS no treino, 2 sorteios, por opção: hoje + ontem (20) 49.1; hoje + ontem (40) 49.2; ontem 49.9; ontem, recentrado 49.1; ontem, sessão inteira 49.7; só hoje (20) 50.0; só hoje (40) 50.1; só hoje, sem alinhar (20) 50.2; só hoje, sem alinhar (40) 50.1; teto 49.6; teto, alinhamento real 49.6

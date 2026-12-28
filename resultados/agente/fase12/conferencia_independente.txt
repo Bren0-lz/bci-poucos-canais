@@ -1,0 +1,3 @@
+hoje + ontem (40): 32 pessoas; acerto difere em 0, sessões em 0; média daqui 65.2489, do projeto 65.2489
+ontem: 32 pessoas; acerto difere em 0, sessões em 0; média daqui 62.2026, do projeto 62.2026
+ontem, sessão inteira: 32 pessoas; acerto difere em 0, sessões em 0; média daqui 63.3855, do projeto 63.3855
