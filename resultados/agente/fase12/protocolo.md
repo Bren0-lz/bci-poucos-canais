@@ -50,3 +50,9 @@ O resto é descritivo: demais opções, por base, com AUC. A AUC mostra se o pro
 ## Verificações
 
 Testes sintéticos antes de rodar; rótulos embaralhados; conferência das duas comparações principais por código separado.
+
+## Emenda 1, antes de qualquer resultado com dados reais
+
+Os testes sintéticos mostraram que **"só hoje, sessão inteira" não usa o futuro.** Com uma referência única para o treino e o teste, o CSP + LDA dá as mesmas notas, seja qual for a referência. A opção equivale a **não alinhar**, e é possível em uso real. Passa a se chamar **"só hoje, sem alinhar"**. A conta é a mesma.
+
+As comparações principais não mudam.

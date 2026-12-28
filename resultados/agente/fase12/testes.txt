@@ -1,0 +1,10 @@
+OK    mesma topografia: a calibração antiga já basta {'hoje + ontem (40)': 95, 'ontem': 95, 'ontem, recentrado': 95, 'ontem, sessão inteira': 95, 'só hoje (40)': 94, 'só hoje, sem alinhar (40)': 95, 'teto': 95, 'teto, alinhamento real': 95}
+OK    topografia nova a cada dia: ontem cai, hoje recupera {'hoje + ontem (40)': 92, 'ontem': 75, 'ontem, recentrado': 82, 'ontem, sessão inteira': 80, 'só hoje (40)': 94, 'só hoje, sem alinhar (40)': 95, 'teto': 95, 'teto, alinhamento real': 94}
+OK    ganho muda muito: a sessão inteira conserta {'hoje + ontem (40)': 95, 'ontem': 80, 'ontem, recentrado': 95, 'ontem, sessão inteira': 95, 'só hoje (40)': 90, 'só hoje, sem alinhar (40)': 95, 'teto': 95, 'teto, alinhamento real': 95}
+OK    sem efeito, todas no acaso {'hoje + ontem (40)': 50, 'ontem': 49, 'ontem, recentrado': 49, 'ontem, sessão inteira': 49, 'só hoje (40)': 49, 'só hoje, sem alinhar (40)': 49, 'teto': 47, 'teto, alinhamento real': 48}
+OK    rótulos embaralhados, acaso 
+OK    opções possíveis em uso real: rótulos depois da calibração não entram 
+FALHA opções possíveis em uso real: o futuro não entra 
+OK    ontem com sessão inteira e os tetos usam o futuro, como declarado 
+OK    só hoje com referência única não depende da referência: equivale a não alinhar 
+8 de 9 testes passaram
