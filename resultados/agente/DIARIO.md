@@ -357,3 +357,7 @@
 - Somar 40 exemplos do dia: +2,89 [1,51; 4,28] (Holm < 0,0001). Alinhar com a sessão inteira: +1,60 (0,005). Melhor opção possível: só 40 do dia, sem alinhar, 66,1%; com 80, 70,2%.
 - Conferência independente: 0 diferenças em 32 pessoas.
 - **Candidata para confirmar:** Stieger2021 (62 pessoas saudáveis, 7 a 11 sessões, 377 GB), nunca aberta. Imaginar as duas mãos x repouso em ordem misturada. A Fase 6 a descartou porque o "repouso" lá é um comando com retorno na tela; para esta pergunta, isso pesa menos.
+
+## 2026-12-29 00:50 UTC | Fase 13 | protocolo e código, antes de baixar
+- Pedido do Breno: "Rodar a Fase 13". Confirma, na Stieger2021 (62 pessoas saudáveis), a receita escolhida na Fase 12. Sessões 2, 4 e 7; tarefa cima (duas mãos) x baixo (repouso), ordem misturada.
+- Testes sintéticos: 10 de 10. O critério dos rótulos embaralhados foi ajustado antes do envio, porque dava alarme falso em dados sintéticos bons.

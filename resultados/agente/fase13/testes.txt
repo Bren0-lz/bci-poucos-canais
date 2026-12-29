@@ -1,0 +1,11 @@
+OK    leitor: só cima/baixo, sem as curtas, classe e corte certos 
+OK    janelas: nada depois de 3,5 s do alvo entra; 'antes' só usa os 2 s anteriores 
+OK    controle antes do alvo não enxerga o alvo 
+OK    integridade segue com dados bons; antes do alvo no acaso antes do alvo: 48.75 [46.01; 51.49], p 0.859
+OK    topografia nova por dia: só hoje acha o efeito 80 -> 100
+OK    sem efeito, tudo no acaso 
+OK    controles: olhos só na testa, motor só nos motores 
+OK    a conta simples dá o mesmo que a da Fase 12 
+OK    intervalo em dias sem mostrar datas 
+OK    relatório completo 
+10 de 10 testes passaram
