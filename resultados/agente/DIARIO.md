@@ -388,3 +388,8 @@
 - Pedido do Breno: seguir e, ao terminar, registrar no Obsidian. Pergunta: o programa de cima/baixo lê a tarefa ou a posição do alvo?
 - Treina em cima x baixo e testa na tarefa de quatro alvos da Stieger2021, nunca aberta. Pela sequência, sem EEG: quartetos com um alvo de cada; só o primeiro é imprevisível, e só ele será pontuado.
 - Testes sintéticos: 13 de 13. Sinal da tarefa dá índice 0,54; sinal da posição, 0,00.
+
+## 2026-12-29 04:55 UTC | Fase 15 | integridade e congelamento
+- 186 arquivos baixados, conferidos por MD5 e apagados depois de lidos. Quartetos completos em 99,9%; a sessão 7 da pessoa 20 sai pela regra dos 95%.
+- Antes do alvo: T1 −0,031 [−0,060; −0,001], Holm 0,14; T2 −0,036, Holm 0,15. **O controle passou pela regra fixada.** Ressalva escrita antes de pontuar: há uma leve tendência negativa em T1, contra a hipótese da tarefa. Conferido por código separado.
+- **Nenhum resultado principal foi calculado.**

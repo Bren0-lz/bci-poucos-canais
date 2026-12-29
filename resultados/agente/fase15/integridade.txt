@@ -1,0 +1,11 @@
+Só controles. Nenhum resultado principal foi calculado aqui.
+
+62 pessoas; tentativas por sessão [(150, 150)]
+quartetos completos: média 99.9%; sessões fora: [(20, 7)]
+tentativas com eletrodo parado: motor 0; testa 0; tras 0
+primeira do quarteto: 7068 tentativas; direita, esquerda, alto, baixo [24.7, 26.1, 23.9, 25.3]%
+antes do alvo, T1 índice de tarefa, motores: 62 pessoas, -0.031 [-0.060; -0.001], p 0.070, Holm 0.140
+antes do alvo, T2 índice dos motores - índice da testa: 62 pessoas, -0.036 [-0.080; 0.007], p 0.146, Holm 0.146
+rótulos de treino embaralhados, 5 sorteios, índice: motores 0.004, testa 0.012
+
+integridade: SEGUE
