@@ -1,0 +1,14 @@
+OK    leitor: tarefas 2 e 3, alvos certos, a mais curta possível 
+OK    nada depois do começo do cursor entra, salvo nas janelas longas 
+OK    controle antes do alvo não enxerga o alvo 
+OK    lados iguais ao alto: índice perto de +0,5 
+OK    lados no meio: índice zero; lados iguais ao baixo: negativo 
+OK    primeira do quarteto recomeça a cada bloco de 75; quartetos completos 
+OK    sinal da tarefa: índice motor alto e acima do da testa 0.54, testa 0.00
+OK    sinal da posição: índice motor perto de zero, com alto x baixo claro -0.00
+OK    sem efeito: tudo no acaso 
+OK    resto da anterior: a primeira do quarteto fica no acaso 0.01; com todas 0.11
+OK    integridade segue sem efeito nenhum antes do alvo, T1 índice de tarefa, motores: 8 pessoas, -0.038 [-0.085; 0.008], p 0.148, Holm 0.297
+OK    se o alvo vazasse antes, o controle acusaria 
+OK    leitura final: tarefa em um cenário, não no outro 
+13 de 13 testes passaram

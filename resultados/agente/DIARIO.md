@@ -383,3 +383,8 @@
 - Congelamento `6183878` enviado antes. T1 +1,54 [−0,03; 3,10], Holm 0,048; T2 +1,47 [0,62; 2,31], Holm 0,008. Passam, mas não chegam aos 2 pontos. Teto 67,2%.
 - Conferência independente: 0 diferenças nas 62 pessoas.
 - Origem do sinal em aberto: motores 65,0%, parte de trás 62,9%, testa 60,3%.
+
+## 2026-12-29 04:29 UTC | Fase 15 | protocolo e código, antes de baixar
+- Pedido do Breno: seguir e, ao terminar, registrar no Obsidian. Pergunta: o programa de cima/baixo lê a tarefa ou a posição do alvo?
+- Treina em cima x baixo e testa na tarefa de quatro alvos da Stieger2021, nunca aberta. Pela sequência, sem EEG: quartetos com um alvo de cada; só o primeiro é imprevisível, e só ele será pontuado.
+- Testes sintéticos: 13 de 13. Sinal da tarefa dá índice 0,54; sinal da posição, 0,00.
