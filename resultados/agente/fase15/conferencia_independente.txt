@@ -1,0 +1,12 @@
+antes do alvo, refeito:
+  T1: 62 pessoas, média -0.0308, Wilcoxon p 0.06993
+  T2: 62 pessoas, média -0.0363, Wilcoxon p 0.1457
+motor, alto_baixo: 62 pessoas; difere em 0; média daqui 0.6956, do projeto 0.6956
+motor, lados_baixo: 62 pessoas; difere em 0; média daqui 0.6503, do projeto 0.6503
+motor, alto_lados: 62 pessoas; difere em 0; média daqui 0.5741, do projeto 0.5741
+testa, alto_baixo: 62 pessoas; difere em 0; média daqui 0.6512, do projeto 0.6512
+testa, lados_baixo: 62 pessoas; difere em 0; média daqui 0.6278, do projeto 0.6278
+testa, alto_lados: 62 pessoas; difere em 0; média daqui 0.5214, do projeto 0.5214
+  T1: 62 pessoas, média 0.0761, Wilcoxon p 0.0001997
+  T2: 62 pessoas, média -0.0302, Wilcoxon p 0.311
+leitura, pessoa 31, sessão 4: 300 tentativas; alvos iguais True; maior diferença relativa 2.2e-08

@@ -1,6 +1,6 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026, atualizado em 29/12/2026 com as Fases 6 a 14. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 14, acrescentadas depois.
+22/12/2026, atualizado em 29/12/2026 com as Fases 6 a 15. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 15, acrescentadas depois.
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
@@ -13,6 +13,7 @@
 - **Com 40 pacientes novos:** calibrar quase não mudou o acerto (63,9% sem nada; no máximo 65,9% com 160 exemplos). O melhor é misturar sempre com dados de outros pacientes.
 - **Tentativa de ler melhor o sinal:** ganhou 5,5 pontos nas bases da escolha e **não se confirmou** em 34 pacientes novos (−2,0). Há sinal dentro de cada sessão, mas ele quase não passa de um dia para outro.
 - **Calibrar no próprio dia recupera parte disso:** 66,1% com 6 a 9 minutos do dia, contra 62,2% com a calibração de outro dia, em 95 pacientes. Em 62 pessoas saudáveis, com um teste limpo, o ganho se confirmou, mas foi pequeno: 1,5 ponto.
+- **É a imaginação ou é a tela?** Ainda não se sabe. O programa não lê só a altura do alvo, mas os eletrodos dos olhos mostram o mesmo padrão dos motores.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.
@@ -201,6 +202,18 @@ A Fase 14 refez a pergunta em sessões novas, pontuando só as tentativas imprev
 
 **Confirma o sentido, mas não chega aos 2 pontos fixados como úteis.** Detalhes em [`fase14/resumo.md`](fase14/resumo.md).
 
+### É a tarefa ou é a tela?
+
+Na Fase 15, o programa aprendeu com imaginar (alvo no alto) x descansar (embaixo) e recebeu alvos dos lados, em que a pessoa imagina uma mão. Índice zero indica que ele lê só a altura; positivo, que os lados parecem com o alto.
+
+| Eletrodos | Índice **[medido]** |
+|---|---|
+| Motores | +0,076 [0,040; 0,112], p < 0,001 |
+| Testa (olhos) | +0,106 [0,059; 0,153] |
+| Motores − testa | −0,030 [−0,090; 0,030], p = 0,31 |
+
+**Inconclusivo:** não é só a altura, mas um sinal dos olhos daria o mesmo. Nesta base, descansar é sempre olhar para baixo, e as duas coisas não se separam. Detalhes em [`fase15/resumo.md`](fase15/resumo.md).
+
 ## 6. O que foi descartado
 
 | Ideia | Diferença para a base | Conclusão **[medido]** |
@@ -280,3 +293,4 @@ Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as sete bases de pacientes já foram
 | 12 | Vale a pena calibrar no começo de cada dia? | [fase12](fase12/resumo.md), [plano](fase12/protocolo.md) |
 | 13 | Isso se confirma em pessoas novas? Parou no controle | [fase13](fase13/resumo.md), [protocolo](fase13/protocolo.md) |
 | 14 | E com um desenho sem esses problemas? | [fase14](fase14/resumo.md), [protocolo](fase14/protocolo.md) |
+| 15 | O programa lê a tarefa ou a tela? | [fase15](fase15/resumo.md), [protocolo](fase15/protocolo.md) |

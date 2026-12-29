@@ -393,3 +393,8 @@
 - 186 arquivos baixados, conferidos por MD5 e apagados depois de lidos. Quartetos completos em 99,9%; a sessão 7 da pessoa 20 sai pela regra dos 95%.
 - Antes do alvo: T1 −0,031 [−0,060; −0,001], Holm 0,14; T2 −0,036, Holm 0,15. **O controle passou pela regra fixada.** Ressalva escrita antes de pontuar: há uma leve tendência negativa em T1, contra a hipótese da tarefa. Conferido por código separado.
 - **Nenhum resultado principal foi calculado.**
+
+## 2026-12-29 04:57 UTC | Fase 15 | rodada única e conferência
+- Congelamento `591bcf0` enviado antes. T1 +0,076 [0,040; 0,112], Holm 0,0004; T2 −0,030 [−0,090; 0,030], Holm 0,31. **Leitura fixada: inconclusivo.**
+- Conferência independente: 0 diferenças. Leitura do arquivo bruto refeita em uma sessão da Fase 14 e uma da 15, com diferença relativa de até 3e-8. Na Fase 14, essa checagem não tinha sido feita na época.
+- A base junta descansar e olhar para baixo; não serve para separar os dois.

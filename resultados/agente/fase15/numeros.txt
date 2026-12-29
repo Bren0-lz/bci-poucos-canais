@@ -1,0 +1,24 @@
+TESTES PRINCIPAIS, 62 pessoas, sessões 2, 4, 7, primeira de cada quarteto (Holm, m = 2)
+  T1 índice de tarefa, motores: 0.076 [0.040; 0.112]; dp 0.142; positivo em 43, negativo em 19; p 0.0001997, Holm 0.0003994
+  T2 índice dos motores - índice da testa: -0.030 [-0.090; 0.030]; dp 0.236; positivo em 28, negativo em 34; p 0.311, Holm 0.311
+  condição, alto x baixo nos motores: 0.696 [0.659; 0.732] -> há sinal
+  leitura fixada no protocolo: INCONCLUSIVO: só T1 positivo
+
+SECUNDÁRIOS (descritivos, sem correção)
+  AUCs, primeira de cada quarteto:
+    motores          alto x baixo 0.696 [0.659; 0.732]; lados x baixo 0.650 [0.615; 0.686]; alto x lados 0.574 [0.552; 0.596]; índice 0.076 [0.040; 0.112], p 0.0002
+    testa, 0,5-8 Hz  alto x baixo 0.651 [0.620; 0.682]; lados x baixo 0.628 [0.595; 0.660]; alto x lados 0.521 [0.495; 0.548]; índice 0.106 [0.059; 0.153], p 8.5e-05
+    parte de trás    alto x baixo 0.657 [0.626; 0.687]; lados x baixo 0.622 [0.591; 0.654]; alto x lados 0.546 [0.525; 0.566]; índice 0.077 [0.035; 0.118], p 0.000857
+  índice por lado: motores, esquerda 0.075 [0.027; 0.123], direita 0.072 [0.029; 0.114]; testa, 0,5-8 Hz, esquerda 0.115 [0.059; 0.171], direita 0.099 [0.045; 0.152]; parte de trás, esquerda 0.077 [0.030; 0.124], direita 0.082 [0.033; 0.131]
+  classificadas como 'imaginando', %:
+    motores          alto 66.88 [62.69; 71.06]; esquerda 59.16 [54.31; 64.00]; direita 60.44 [55.91; 64.97]; baixo 36.50 [33.15; 39.85]
+    testa, 0,5-8 Hz  alto 57.92 [54.12; 61.72]; esquerda 56.77 [52.46; 61.07]; direita 55.47 [51.57; 59.38]; baixo 35.64 [32.04; 39.24]
+    parte de trás    alto 63.75 [60.33; 67.16]; esquerda 58.72 [54.44; 63.00]; direita 59.04 [54.70; 63.38]; baixo 40.16 [37.11; 43.21]
+  todas as tentativas:
+    motores          alto x baixo 0.702 [0.670; 0.733]; lados x baixo 0.658 [0.627; 0.688]; alto x lados 0.565 [0.547; 0.583]; índice 0.092 [0.061; 0.124], p 1.29e-06
+    testa, 0,5-8 Hz  alto x baixo 0.673 [0.646; 0.700]; lados x baixo 0.641 [0.610; 0.673]; alto x lados 0.528 [0.506; 0.550]; índice 0.114 [0.068; 0.159], p 2.89e-05
+    parte de trás    alto x baixo 0.682 [0.657; 0.708]; lados x baixo 0.637 [0.611; 0.663]; alto x lados 0.552 [0.535; 0.569]; índice 0.085 [0.050; 0.119], p 1.81e-05
+  janelas de 2 s, com cursor:
+    motores          alto x baixo 0.751 [0.713; 0.789]; lados x baixo 0.695 [0.657; 0.734]; alto x lados 0.595 [0.571; 0.620]; índice 0.100 [0.061; 0.139], p 6.87e-06
+    testa, 0,5-8 Hz  alto x baixo 0.675 [0.640; 0.711]; lados x baixo 0.657 [0.620; 0.694]; alto x lados 0.527 [0.498; 0.555]; índice 0.131 [0.077; 0.184], p 4.43e-05
+    parte de trás    alto x baixo 0.704 [0.671; 0.738]; lados x baixo 0.666 [0.631; 0.700]; alto x lados 0.549 [0.525; 0.572]; índice 0.117 [0.072; 0.162], p 7.1e-06
