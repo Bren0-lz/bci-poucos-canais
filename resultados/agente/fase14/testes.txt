@@ -1,0 +1,15 @@
+OK    leitor: todas as de cima/baixo, inclusive a mais curta possível 
+OK    nada depois do começo do cursor entra, salvo nas janelas longas 
+OK    controle antes do alvo não enxerga o alvo 
+OK    pares e primeira do par 
+OK    a contagem de pares recomeça no segundo bloco 
+OK    resto das duas anteriores: primeira do par no acaso, antes e depois do alvo; a segunda é enganada [50, 52, 87]
+OK    topografia nova por dia: só hoje supera ontem [84, 100, 100]
+OK    classe só no cursor: invisível nas janelas principais, visível nas longas [50, 99]
+OK    sem efeito, tudo no acaso 
+OK    integridade segue sem efeito nenhum antes do alvo: 8 pessoas, 46.57 [42.08; 51.05], p 0.109
+OK    com efeito motor, antes do alvo continua no acaso 
+OK    se a classe vazasse antes do alvo, o controle acusaria 
+OK    relatório completo, sem datas 
+OK    média das duas classes 
+14 de 14 testes passaram

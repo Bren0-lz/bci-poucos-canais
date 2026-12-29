@@ -367,3 +367,9 @@
 - Controle refeito: 51,6% (p 0,003). **Encerrada.** Nenhum acerto principal foi calculado. Conferido por código separado.
 - Hipótese para o resto: tentativas curtas excluídas em proporção diferente por classe (33% e 18%).
 - A Stieger2021 continua sem o resultado principal visto; os controles, sim.
+
+## 2026-12-29 03:35 UTC | Fase 14 | protocolo e código, antes de baixar
+- Pedido do Breno: "Rodar a Fase 14". Mesma pergunta da Fase 13, outro desenho, sessões 3, 5 e 6 da Stieger2021, nunca abertas.
+- Pela sequência, sem EEG: blocos de 75 em pares, todos com uma tentativa de cada classe. Só a primeira do par é imprevisível (50,1% de trocas), e só ela será pontuada.
+- Nenhuma tentativa excluída; janelas terminam antes de o cursor se mover. Se o controle antes do alvo falhar, a fase termina sem emenda.
+- Testes sintéticos: 14 de 14.
