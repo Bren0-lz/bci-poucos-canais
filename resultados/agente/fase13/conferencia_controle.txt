@@ -1,0 +1,2 @@
+antes do alvo, conta comum: 62 pessoas, 55.14; Wilcoxon contra 50%: p 8.995e-08
+antes do alvo, conta equilibrada: 62 pessoas, 51.60; Wilcoxon contra 50%: p 0.003197

@@ -1,6 +1,6 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026, atualizado em 28/12/2026 com as Fases 6 a 12. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 12, acrescentadas depois.
+22/12/2026, atualizado em 29/12/2026 com as Fases 6 a 13. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 13, acrescentadas depois.
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
@@ -125,7 +125,7 @@ O teste que comparava a área motora com o controle visual passou, mas um diagn�
 **O achado mais forte é sobre as próprias bases.** Junto com a Fase 5, a pesquisa encontrou três armadilhas que podem fazer um decodificador parecer melhor do que é:
 
 1. **A pista visual**, quando a tela é diferente para cada classe (WBCIC-SHU; possível também no Liu2025).
-2. **A ordem fixa**, quando os lados sempre alternam. O efeito é claro no Liu2024; no HEFMI-ICH, que tem a mesma ordem, não ficou demonstrado.
+2. **A ordem fixa**, quando os lados sempre alternam. O efeito é claro no Liu2024; no HEFMI-ICH, que tem a mesma ordem, não ficou demonstrado. Uma forma mais sutil, o sorteio em pares, apareceu depois na Stieger2021 (Fase 13).
 3. **Pessoas repetidas** com números diferentes. No Liu2025, os pacientes 23 e 24 são a mesma gravação; no Liu2024, há três pares.
 
 Detalhes em [`fase8/resumo.md`](fase8/resumo.md).
@@ -186,6 +186,10 @@ A Fase 12 comparou as opções nas cinco bases de imaginar x repouso, com 95 pac
 | Teto, com a sessão inteira | 69,0% [66,6; 71,4] |
 
 Somar os exemplos do dia rende 2,9 pontos [1,5; 4,3], quase todos no ReHand e na HS-Stroke. Com 80 exemplos do dia, a receita mais simples chega a 70,2% nas três bases com sessões longas. Falta confirmar em uma base nova. Detalhes em [`fase12/resumo.md`](fase12/resumo.md).
+
+### A confirmação
+
+A Fase 13 tentou confirmar isso em 62 pessoas saudáveis (Stieger2021) e **parou antes de pontuar**. O controle com o sinal anterior ao alvo, que deveria dar 50%, deu 55,1%. A ordem das tentativas é sorteada em pares: as classes trocam em 75,1% das vezes, e a anterior dá pista da próxima. Com a conta corrigida, sobrou 51,6% (p = 0,003), e a regra mandava encerrar. **A receita segue sem confirmação.** Detalhes em [`fase13/resumo.md`](fase13/resumo.md).
 
 ## 6. O que foi descartado
 
@@ -264,3 +268,4 @@ Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as sete bases de pacientes já foram
 | 10 | Quanto dá para encurtar a calibração? | [fase10](fase10/resumo.md), [protocolo](fase10/protocolo.md) |
 | 11 | Dá para ler melhor o sinal dos pacientes? | [fase11](fase11/resumo.md), [protocolo](fase11/protocolo.md) |
 | 12 | Vale a pena calibrar no começo de cada dia? | [fase12](fase12/resumo.md), [plano](fase12/protocolo.md) |
+| 13 | Isso se confirma em pessoas novas? Parou no controle | [fase13](fase13/resumo.md), [protocolo](fase13/protocolo.md) |

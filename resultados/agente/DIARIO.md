@@ -361,3 +361,9 @@
 ## 2026-12-29 00:50 UTC | Fase 13 | protocolo e código, antes de baixar
 - Pedido do Breno: "Rodar a Fase 13". Confirma, na Stieger2021 (62 pessoas saudáveis), a receita escolhida na Fase 12. Sessões 2, 4 e 7; tarefa cima (duas mãos) x baixo (repouso), ordem misturada.
 - Testes sintéticos: 10 de 10. O critério dos rótulos embaralhados foi ajustado antes do envio, porque dava alarme falso em dados sintéticos bons.
+
+## 2026-12-29 01:59 UTC | Fase 13 | encerrada pela regra de parada, sem pontuação
+- Controle antes do alvo: 55,1% (p < 0,001). Causa principal: sorteio em pares, com 75,1% de trocas. Emenda 1 (`5da47d1`): conta equilibrada pela tentativa anterior, com o mesmo limite e sem segunda correção.
+- Controle refeito: 51,6% (p 0,003). **Encerrada.** Nenhum acerto principal foi calculado. Conferido por código separado.
+- Hipótese para o resto: tentativas curtas excluídas em proporção diferente por classe (33% e 18%).
+- A Stieger2021 continua sem o resultado principal visto; os controles, sim.
