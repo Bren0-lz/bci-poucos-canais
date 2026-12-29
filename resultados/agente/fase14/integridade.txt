@@ -1,0 +1,11 @@
+Só controles. Nenhum acerto principal foi calculado aqui.
+
+stieger: 186 sessões, 5000 amostras comparadas; pares acima de 0,9: nenhum; maior correlação entre os demais 0.075
+pessoas fora por cópia: nenhuma
+62 pessoas; tentativas por sessão [150]; pares com as duas classes: média 100.0%, menor 100.0%
+primeira do par, troca em relação à anterior: 49.3% de 13764
+tentativas com canal motor parado: 0
+antes do alvo: 62 pessoas, 50.10 [49.11; 51.10], p 0.636
+rótulos embaralhados, 5 sorteios: hoje + ontem (20) 49.5; hoje + ontem (40) 50.3; ontem 50.4; ontem, recentrado 50.5; ontem, sessão inteira 50.4; só hoje (20) 49.3; só hoje (40) 50.0; só hoje, sem alinhar (20) 49.4; só hoje, sem alinhar (40) 50.1; teto 50.1; teto, alinhamento real 50.1
+
+integridade: SEGUE

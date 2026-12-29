@@ -77,7 +77,7 @@ def _pessoa(a):
             for espera in (0, 60, 180, 420, 900):        # o Figshare limita os pedidos por minuto
                 time.sleep(espera)
                 try:
-                    baixar_md5(f"https://ndownloader.figshare.com/files/{x['id']}", tmp, x["size"], x["computed_md5"], tentativas=1)
+                    baixar_md5(f"https://ndownloader.figshare.com/files/{x['id']}", tmp, x["size"], x["computed_md5"] or x["supplied_md5"], tentativas=1)
                     break
                 except RuntimeError:
                     if espera == 900:

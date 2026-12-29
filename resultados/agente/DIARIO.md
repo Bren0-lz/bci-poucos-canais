@@ -373,3 +373,8 @@
 - Pela sequência, sem EEG: blocos de 75 em pares, todos com uma tentativa de cada classe. Só a primeira do par é imprevisível (50,1% de trocas), e só ela será pontuada.
 - Nenhuma tentativa excluída; janelas terminam antes de o cursor se mover. Se o controle antes do alvo falhar, a fase termina sem emenda.
 - Testes sintéticos: 14 de 14.
+
+## 2026-12-29 04:21 UTC | Fase 14 | integridade e congelamento
+- 186 arquivos baixados e apagados depois de lidos. MD5 conferido; no `S57_Session_6.mat`, contra o código informado pelos autores, porque o Figshare não calculou o dele.
+- **Antes do alvo: 50,1% (p 0,64). O controle passou.** Todos os pares completos, nenhuma cópia, rótulos embaralhados em 50,1%. Controle conferido por código separado.
+- **Nenhum acerto principal foi calculado.**
