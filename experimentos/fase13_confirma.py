@@ -17,7 +17,8 @@ import pandas as pd
 from fase6_neutro import auc
 from fase8_avc import cinquenta, ic
 from fase9_dias import _D, holm, paralelo
-from fase11_sinal import Modelo, carregar as carregar11, copias
+from fase11_sinal import CANAIS, N_CALIB, Dia, Modelo, bons, carregar as carregar11, copias, empilhar
+from fase13_dados import anteriores
 
 BASE, K, MIN_TESTE = "stieger", 40, f12.MIN_TESTE
 f12.LONGAS = (*f12.LONGAS, BASE)
@@ -26,8 +27,57 @@ SO_HOJE = "só hoje, sem alinhar (40)"
 
 
 def carregar(covs, fora=()):
-    B = carregar11(covs, (BASE,))
-    return {BASE: {s: S for s, S in B[BASE].items() if s not in fora}}
+    B = carregar11(covs, (BASE,))[BASE]
+    for s, S in B.items():
+        with np.load(f"{covs}/ordem_s{s:02d}.npz") as z:
+            for k, d in S.items():
+                d["anterior"], y = anteriores(z[str(k)])
+                assert np.array_equal(y, d["y"])
+    return {BASE: {s: S for s, S in B.items() if s not in fora}}
+
+
+def equilibrada(n, y, ant, v, minimo=3):
+    """Emenda 1: (acerto, AUC) com o mesmo peso para as quatro combinações de tentativa anterior e atual. None se faltar exemplo em alguma."""
+    v = v & np.isfinite(n) & (ant >= 0)
+    c = [v & (ant == a) & (y == b) for a in (0, 1) for b in (0, 1)]
+    if min(q.sum() for q in c) < minimo:
+        return None
+    return 100 * np.mean([((n[q] > 0) == y[q]).mean() for q in c]), np.mean([auc(n[c[2 * a + 1]], n[c[2 * a]]) for a in (0, 1)])
+
+
+def _avaliar(a):
+    """Todas as opções da Fase 12, com a conta equilibrada."""
+    s, sorteio = a
+    P, r = _D["a"][0][BASE], []
+    canais = bons(P[s], CANAIS[:7])
+    g = None if sorteio is None else np.random.default_rng([sorteio, s])
+    emb = (lambda y: y) if g is None else g.permutation
+    F = []
+    for o in P:
+        if o != s and set(bons({0: P[o][0]}, canais)) == set(canais):
+            q = Dia(P[o][0], canais, f12.FX)
+            F.append(empilhar(q.alinhado(q.base("atualiza"), f12.TREINO), emb(q.y), q.ok))
+    c = Dia(P[s][0], canais, f12.FX, N_CALIB)
+    R0 = c.base("atualiza")
+    antiga = empilhar(c.alinhado(R0, f12.TREINO), emb(c.y), c.ok)
+    for ses, b in P[s].items():
+        if ses == 0:
+            continue
+        d = Dia(b, canais, f12.FX)
+        notas = f12.opcoes(F, antiga, R0, d, emb)
+        for corte in (40, 80):
+            v = d.ok & (np.arange(len(d.y)) >= corte)
+            if v.sum() < MIN_TESTE:
+                continue
+            for nome, n in notas.items():
+                q = equilibrada(n, d.y, b["anterior"], v)
+                if q and not ("(80)" in nome and corte == 40):
+                    r.append(dict(sujeito=s, sessao=ses, teste_de=corte, opcao=nome, n=int((v & (b["anterior"] >= 0)).sum()), acc=q[0], auc=q[1]))
+    return r
+
+
+def rodar(B, sorteio=None):
+    return pd.DataFrame(sum(paralelo(_avaliar, [(s, sorteio) for s in B[BASE]], B), []))
 
 
 def simples(C, y, k=K):
@@ -48,8 +98,9 @@ def _controle(a):
         y = d["y"] if sorteio is None else np.random.default_rng([sorteio, s, ses]).permutation(d["y"])
         n = simples(d[chave], y)
         v = np.isfinite(n) & (np.arange(len(n)) >= K)
-        if v.sum() >= MIN_TESTE and len(np.unique(d["y"][v])) == 2:
-            r.append(dict(sujeito=s, sessao=ses, acc=100 * ((n[v] > 0) == d["y"][v]).mean(), auc=auc(n[v & (d["y"] == 1)], n[v & (d["y"] == 0)])))
+        q = equilibrada(n, d["y"], d["anterior"], v) if v.sum() >= MIN_TESTE else None
+        if q:
+            r.append(dict(sujeito=s, sessao=ses, acc=q[0], auc=q[1]))
     return r
 
 
@@ -69,12 +120,15 @@ def integridade(covs):
              f"; tentativas curtas fora: {sum(int(d['fora']) for S in P.values() for d in S.values())} de {sum(int(d['fora']) + len(d['y']) for S in P.values() for d in S.values())}")
     r.append(f"proporção de 'duas mãos': {np.mean([d['y'].mean() for S in P.values() for d in S.values()]):.3f}; trocas de classe entre tentativas seguidas: "
              f"{100 * np.mean(np.concatenate([np.diff(d['y']) != 0 for S in P.values() for d in S.values()])):.1f}%")
+    U = [(d["anterior"], d["y"]) for S in P.values() for d in S.values()]
+    t = np.concatenate([(a != y)[a >= 0] for a, y in U])
+    r.append(f"entre os exemplos com tentativa anterior no mesmo bloco, contando as curtas, {100 * t.mean():.1f}% trocam de classe")
     r.append(f"exemplos com canal motor parado: {sum((~d['bom'].all(1)).sum() for S in P.values() for d in S.values())}")
     B = {BASE: {s: S for s, S in P.items() if s not in fora}}
     a = controle(B, "C_antes").acc
     p = cinquenta(a)
-    r.append(f"antes do alvo: {ic(a)}, p {p:.3f}")
-    q = [f12.rodar(B, k).query("teste_de == 40").groupby(["opcao", "sujeito"]).acc.mean().groupby("opcao").mean() for k in range(1, 6)]
+    r.append(f"antes do alvo, conta equilibrada pela tentativa anterior: {len(a)} pessoas, {ic(a)}, p {p:.3f}")
+    q = [rodar(B, k).query("teste_de == 40").groupby(["opcao", "sujeito"]).acc.mean().groupby("opcao").mean() for k in range(1, 6)]
     m = sum(q) / len(q)
     r.append("rótulos embaralhados, 5 sorteios: " + "; ".join(f"{o} {m[o]:.1f}" for o in m.index))
     para = p < 0.05 or len(fora) > 3 or abs(m[SO_HOJE] - 50) > 3
@@ -84,13 +138,13 @@ def integridade(covs):
 
 def relatorio(covs, fora=()):
     B = carregar(covs, fora)
-    T = f12.rodar(B)
+    T = rodar(B)
     M = T.groupby(["teste_de", "opcao", "sujeito"])[["acc", "auc"]].mean()
     a = lambda o, c=40: M.loc[c, o].acc
     testes = [("T1 só hoje (40), sem alinhar - ontem", SO_HOJE), ("T2 hoje (40) + ontem - ontem", "hoje + ontem (40)")]
     D = [a(o) - a("ontem") for _, o in testes]
     ps = [est.wil(d.round(9)) for d in D]
-    r = [f"TESTES PRINCIPAIS, {len(D[0])} pessoas, sessões 4 e 7, do exemplo 41 em diante (Holm, m = 2)"]
+    r = [f"TESTES PRINCIPAIS, {len(D[0])} pessoas, sessões 4 e 7, do exemplo 41 em diante, conta equilibrada (Holm, m = 2)"]
     for (n, o), d, p, h in zip(testes, D, ps, holm(ps)):
         r.append(f"  {n}: {a(o).mean():.2f} x {a('ontem').mean():.2f}; diferença {ic(d)}; dp {d.std():.1f}; melhor em {(d > 0).sum()}, pior em {(d < 0).sum()}; p {p:.4g}, Holm {h:.4g} -> "
                  f"{'CONFIRMA' if d.mean() > 0 and h < 0.05 else 'não confirma'}; {'chega' if d.mean() >= 2 else 'não chega'} a 2 pontos")
@@ -143,6 +197,6 @@ if __name__ == "__main__":
     texto, T = relatorio(covs, [int(s) for s in re.findall(r"\d+", re.search(r"pessoas fora por cópia: (.*)", q)[1])])
     with open(f"{saida}/numeros.txt", "w", encoding="utf-8") as f:
         f.write(texto)
-    T.groupby(["teste_de", "opcao", "base", "sujeito"]).agg(sessoes=("sessao", "size"), n=("n", "sum"), acertos=("acertos", "sum"), acc=("acc", "mean"), auc=("auc", "mean")).round(4).reset_index().to_csv(
+    T.groupby(["teste_de", "opcao", "sujeito"]).agg(sessoes=("sessao", "size"), n=("n", "sum"), acc=("acc", "mean"), auc=("auc", "mean")).round(4).reset_index().to_csv(
         f"{saida}/por_pessoa.csv", index=False)
     print(texto)

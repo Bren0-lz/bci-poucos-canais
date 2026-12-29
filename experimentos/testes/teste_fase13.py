@@ -25,14 +25,18 @@ def ruido(g, c, n):
 
 
 def sessao(g, onde, n=110):
-    """onde: 'motor' (11 Hz cai ao imaginar, com topografia nova a cada dia), 'olhos' (desvio lento na testa) ou 'nada'."""
-    topo, T = g.uniform(0, 1.6, 7), []
-    for y in g.permutation(np.tile([0, 1], n // 2)):
+    """onde: 'motor' (11 Hz cai ao imaginar, com topografia nova a cada dia), 'olhos' (desvio lento na testa), 'nada',
+    ou 'resto': nada na tarefa, mas a tentativa inteira guarda um resto da anterior. Ordem em pares, como na base."""
+    topo, T, ant = g.uniform(0, 1.6, 7), [], 0
+    for y in np.concatenate([g.permutation(2) for _ in range(n // 2)]):
         m = 6500
         t, x = np.arange(m) / 1000, ruido(g, len(NOMES), m)
         amp = np.ones(m)
         if onde == "motor":
             amp[2300:] -= 0.25 * y
+        if onde == "resto":
+            amp -= 0.5 * ant
+        ant = y
         x[:7] += 11 * np.outer(topo, amp * np.sin(2 * np.pi * 11 * t + g.uniform(0, 6)))
         if onde == "olhos":
             x[7:14, 2300:] += 40 * y * np.sin(2 * np.pi * 1.5 * t[2300:])
@@ -43,8 +47,12 @@ def sessao(g, onde, n=110):
 def gerar(q):
     onde, s = q
     g, r = np.random.default_rng([s, len(onde)]), {}
+    ordem = {}
     for k in range(3):
-        r.update({f"{k}/{c}": v for c, v in {**d.preparar(sessao(g, onde), NOMES), "fora": np.array(1)}.items()})
+        T = sessao(g, onde)
+        r.update({f"{k}/{c}": v for c, v in {**d.preparar(T, NOMES), "fora": np.array(1)}.items()})
+        ordem[str(k)] = np.stack([np.full(len(T), 2), np.arange(len(T)) // 25, [4 - y for _, y in T], np.full(len(T), 6000)]).astype(float)
+    np.savez(f"{pasta}/{onde}/ordem_s{s:02d}.npz", **ordem)
     np.savez(f"{pasta}/{onde}/stieger_s{s:02d}.npz", canais=np.array(d.SETE), datas=np.array(["20170102", "20170109", "20170120"]), **r)
 
 
@@ -68,10 +76,21 @@ if __name__ == "__main__":
     q = [(np.concatenate([v[:, :2000], v[:, 2000:] * 3], 1), y) for v, y in x]
     confere("controle antes do alvo não enxerga o alvo", np.array_equal(A["C_antes"], d.preparar(q, NOMES)["C_antes"]))
     # ------------------------------------------------------------ cenários
-    for c in ("motor", "olhos", "nada"):
+    for c in ("motor", "olhos", "nada", "resto"):
         os.makedirs(f"{pasta}/{c}")
     with get_context("fork").Pool(4) as p:
-        p.map(gerar, [(c, s) for c in ("motor", "olhos", "nada") for s in range(1, 9)], chunksize=1)
+        p.map(gerar, [(c, s) for c in ("motor", "olhos", "nada", "resto") for s in range(1, 9)], chunksize=1)
+    B = a.carregar(f"{pasta}/resto")
+    v = []
+    for S in B[a.BASE].values():
+        for k in (1, 2):
+            n = a.simples(S[k]["C_antes"], S[k]["y"])
+            v.append(100 * ((n[40:] > 0) == S[k]["y"][40:]).mean())
+    m = a.controle(B, "C_antes").acc.mean()
+    confere("resto da tentativa anterior, ordem em pares: a conta comum é enganada; a equilibrada, não", np.mean(v) > 58 and abs(m - 50) < 4, f"{np.mean(v):.0f} -> {m:.0f}")
+    y, ant = g.integers(0, 2, 400), g.integers(0, 2, 400)
+    q = a.equilibrada(np.where(ant == 1, -1.0, 1.0), np.where(g.random(400) < 0.8, 1 - ant, ant), ant, np.ones(400, bool))
+    confere("adivinhar só pela anterior dá exatamente 50%", abs(q[0] - 50) < 1e-9 and abs(q[1] - 0.5) < 1e-9)
     t, para = a.integridade(f"{pasta}/motor")
     confere("integridade segue com dados bons; antes do alvo no acaso", not para, [l for l in t.split("\n") if "antes do alvo" in l][0])
     r = {c: a.relatorio(f"{pasta}/{c}") for c in ("motor", "olhos", "nada")}
@@ -82,6 +101,9 @@ if __name__ == "__main__":
     confere("controles: olhos só na testa, motor só nos motores", a.controle(B["olhos"], "C_testa").acc.mean() > 85 and abs(m("olhos", a.SO_HOJE) - 50) < 6 and abs(a.controle(B["motor"], "C_testa").acc.mean() - 50) < 6)
     v = pd = a.controle({a.BASE: {s: {k: {**q, "C_m": q["C"][:, 0]} for k, q in S.items()} for s, S in B["motor"][a.BASE].items()}}, "C_m").acc
     confere("a conta simples dá o mesmo que a da Fase 12", np.allclose(v, r["motor"][1].query("teste_de == 40 and opcao == @a.SO_HOJE").groupby("sujeito").acc.mean(), atol=1e-9))
+    B = a.carregar(f"{pasta}/motor")
+    n = {a.BASE: {s: {k: {**q, "anterior": np.zeros(len(q["y"]), int)} for k, q in S.items()} for s, S in B[a.BASE].items()}}
+    confere("sessão sem as quatro combinações sai", len(a._D.__setitem__("a", (n,)) or a._controle((1, "C_antes", None))) == 0)
     confere("intervalo em dias sem mostrar datas", "mediana 7 (7 a 7)" in r["motor"][0] and "2017" not in r["motor"][0])
     confere("relatório completo", "T1" in r["motor"][0] and "parte de trás" in r["motor"][0] and "teto" in r["motor"][0])
     if "-v" in sys.argv:

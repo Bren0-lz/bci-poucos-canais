@@ -37,6 +37,20 @@ def treinar(L):
     return lambda C: m.decision_function(f(C)).mean() > 0
 
 
+def anterior(q):
+    """Percorre a sessão tentativa por tentativa; devolve, para cada exemplo usado, a classe da anterior no mesmo bloco (-1 se não houver)."""
+    r, bloco, ultima = [], None, -1
+    for tarefa, corrida, alvo, fim in q.T:
+        if tarefa != 2:
+            continue
+        if corrida != bloco:
+            bloco, ultima = corrida, -1
+        if fim == fim and fim >= 5500:
+            r.append(ultima)
+        ultima = int(alvo == 3)
+    return np.array(r)
+
+
 def linhas(d, es, A):
     return [(A @ d["C"][e, j] @ A, d["y"][e]) for e in es for j in (0, 2)]
 
@@ -64,11 +78,14 @@ def pessoa(s):
         hoje = linhas(d, range(40), branco(ref(d["antes"][40])))
         modelos = {"ontem": f, "hoje + ontem (40)": treinar(fonte + hoje * k(hoje)), "só hoje, sem alinhar (40)": treinar(linhas(d, range(40), np.eye(7)))}
         for nome, m in modelos.items():
-            ok = 0
+            celas = {}                                  # acertos por (classe da tentativa anterior, classe atual)
             for e in range(40, n):
+                if d["ant"][e] < 0:
+                    continue
                 A = np.eye(7) if "sem" in nome else branco(ref(d["antes"][e]))
-                ok += m([A @ x @ A for x in d["C"][e]]) == bool(d["y"][e])
-            r[nome].append(100 * ok / (n - 40))
+                celas.setdefault((d["ant"][e], d["y"][e]), []).append(m([A @ x @ A for x in d["C"][e]]) == bool(d["y"][e]))
+            if len(celas) == 4 and min(map(len, celas.values())) >= 3:
+                r[nome].append(100 * np.mean([np.mean(v) for v in celas.values()]))
     return [dict(sujeito=s, opcao=o, acc2=np.mean(v)) for o, v in r.items() if v]
 
 
@@ -100,6 +117,10 @@ if __name__ == "__main__":
         with np.load(f"{sys.argv[2]}/stieger_s{s:02d}.npz") as z:
             assert all(z[f"{k}/bom"].all() for k in range(3)), f"canal parado na pessoa {s}: esta conferência não trata"
             P[s] = {k: dict(C=z[f"{k}/C"][:, 0].astype(float), G=z[f"{k}/G"][:, 0].astype(float), y=z[f"{k}/y"], antes=z[f"{k}/antes"]) for k in range(3)}
+        with np.load(f"{sys.argv[2]}/ordem_s{s:02d}.npz") as z:
+            for k in range(3):
+                P[s][k]["ant"] = anterior(z[str(k)])
+                assert len(P[s][k]["ant"]) == len(P[s][k]["y"])
     with get_context("fork").Pool(4) as p:
         R = pd.DataFrame(sum(p.map(pessoa, list(P)[::int(sys.argv[4]) if len(sys.argv) > 4 else 1], chunksize=1), []))
     M = R.merge(T, on=["sujeito", "opcao"], how="left")
