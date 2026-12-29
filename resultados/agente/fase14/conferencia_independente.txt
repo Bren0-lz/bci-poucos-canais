@@ -1,0 +1,4 @@
+antes do alvo: 62 pessoas, 50.10; Wilcoxon contra 50%: p 0.636
+hoje + ontem (40): 62 pessoas; acerto difere em 0; média daqui 64.8868, do projeto 64.8868
+ontem: 62 pessoas; acerto difere em 0; média daqui 63.4203, do projeto 63.4203
+só hoje, sem alinhar (40): 62 pessoas; acerto difere em 0; média daqui 64.9577, do projeto 64.9577

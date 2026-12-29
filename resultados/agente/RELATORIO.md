@@ -1,6 +1,6 @@
 # Relatório final: o que os experimentos mostraram
 
-22/12/2026, atualizado em 29/12/2026 com as Fases 6 a 13. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 13, acrescentadas depois.
+22/12/2026, atualizado em 29/12/2026 com as Fases 6 a 14. Escrito para quem não acompanhou a execução. Cobre as Fases 0 a 6 do [guia](../../docs/guia_agente_experimentos.md) e as Fases 7 a 14, acrescentadas depois.
 
 **A meta era 70% de acerto em outro dia, com 8 eletrodos e até 40 tentativas de calibração. Partimos de 65,9% e chegamos a 68,3% com um método simples: 2,4 dos 4,1 pontos que faltavam.**
 
@@ -12,7 +12,7 @@
 - **Em outro dia, com os mesmos pacientes:** quem calibrou uma vez mantém 66,3% sem recalibrar, com o alinhamento atualizado pelo sinal do dia.
 - **Com 40 pacientes novos:** calibrar quase não mudou o acerto (63,9% sem nada; no máximo 65,9% com 160 exemplos). O melhor é misturar sempre com dados de outros pacientes.
 - **Tentativa de ler melhor o sinal:** ganhou 5,5 pontos nas bases da escolha e **não se confirmou** em 34 pacientes novos (−2,0). Há sinal dentro de cada sessão, mas ele quase não passa de um dia para outro.
-- **Calibrar no próprio dia recupera parte disso:** 66,1% com 6 a 9 minutos do dia, contra 62,2% com a calibração de outro dia, em 95 pacientes. Resultado exploratório, ainda sem confirmação.
+- **Calibrar no próprio dia recupera parte disso:** 66,1% com 6 a 9 minutos do dia, contra 62,2% com a calibração de outro dia, em 95 pacientes. Em 62 pessoas saudáveis, com um teste limpo, o ganho se confirmou, mas foi pequeno: 1,5 ponto.
 
 Como ler: **[medido]** foi calculado neste projeto; **[terceiros]** é relato de outros autores; **[suposição]** não foi testado.
 Salvo indicação, os números são do Lee2019: 54 pessoas, 8 canais, 40 tentativas no dia 1, teste no dia 2. Entre colchetes está o intervalo de confiança de 95%.
@@ -189,7 +189,17 @@ Somar os exemplos do dia rende 2,9 pontos [1,5; 4,3], quase todos no ReHand e na
 
 ### A confirmação
 
-A Fase 13 tentou confirmar isso em 62 pessoas saudáveis (Stieger2021) e **parou antes de pontuar**. O controle com o sinal anterior ao alvo, que deveria dar 50%, deu 55,1%. A ordem das tentativas é sorteada em pares: as classes trocam em 75,1% das vezes, e a anterior dá pista da próxima. Com a conta corrigida, sobrou 51,6% (p = 0,003), e a regra mandava encerrar. **A receita segue sem confirmação.** Detalhes em [`fase13/resumo.md`](fase13/resumo.md).
+A Fase 13 tentou confirmar isso em 62 pessoas saudáveis (Stieger2021) e **parou antes de pontuar**. O controle com o sinal anterior ao alvo, que deveria dar 50%, deu 55,1%. A ordem das tentativas é sorteada em pares: as classes trocam em 75,1% das vezes, e a anterior dá pista da próxima. Com a conta corrigida, sobrou 51,6% (p = 0,003), e a regra mandava encerrar. Detalhes em [`fase13/resumo.md`](fase13/resumo.md).
+
+A Fase 14 refez a pergunta em sessões novas, pontuando só as tentativas imprevisíveis e sem excluir nenhuma. O controle passou (50,1%).
+
+| Calibração | Acerto | Ganho |
+|---|---|---|
+| De outro dia | 63,4% | |
+| Só 40 tentativas do dia | 65,0% | +1,5 [0,0; 3,1], p = 0,048 |
+| As duas juntas | 64,9% | +1,5 [0,6; 2,3], p = 0,008 |
+
+**Confirma o sentido, mas não chega aos 2 pontos fixados como úteis.** Detalhes em [`fase14/resumo.md`](fase14/resumo.md).
 
 ## 6. O que foi descartado
 
@@ -269,3 +279,4 @@ Lee2019, WBCIC-SHU, Zhou2020, Kalunga2016 e as sete bases de pacientes já foram
 | 11 | Dá para ler melhor o sinal dos pacientes? | [fase11](fase11/resumo.md), [protocolo](fase11/protocolo.md) |
 | 12 | Vale a pena calibrar no começo de cada dia? | [fase12](fase12/resumo.md), [plano](fase12/protocolo.md) |
 | 13 | Isso se confirma em pessoas novas? Parou no controle | [fase13](fase13/resumo.md), [protocolo](fase13/protocolo.md) |
+| 14 | E com um desenho sem esses problemas? | [fase14](fase14/resumo.md), [protocolo](fase14/protocolo.md) |

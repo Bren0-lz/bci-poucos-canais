@@ -378,3 +378,8 @@
 - 186 arquivos baixados e apagados depois de lidos. MD5 conferido; no `S57_Session_6.mat`, contra o código informado pelos autores, porque o Figshare não calculou o dele.
 - **Antes do alvo: 50,1% (p 0,64). O controle passou.** Todos os pares completos, nenhuma cópia, rótulos embaralhados em 50,1%. Controle conferido por código separado.
 - **Nenhum acerto principal foi calculado.**
+
+## 2026-12-29 04:23 UTC | Fase 14 | rodada única e conferência
+- Congelamento `6183878` enviado antes. T1 +1,54 [−0,03; 3,10], Holm 0,048; T2 +1,47 [0,62; 2,31], Holm 0,008. Passam, mas não chegam aos 2 pontos. Teto 67,2%.
+- Conferência independente: 0 diferenças nas 62 pessoas.
+- Origem do sinal em aberto: motores 65,0%, parte de trás 62,9%, testa 60,3%.

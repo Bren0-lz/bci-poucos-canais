@@ -8,7 +8,7 @@
 | **40 exemplos do dia** (6 a 9 minutos) | **66,1%** |
 | Teto: a sessão inteira, com trechos futuros | 69,0% |
 
-> **Nota de 29/12/2026.** A Fase 13 tentou confirmar isto em 62 pessoas saudáveis e parou em um controle, sem pontuar. A receita segue sem confirmação. Ver o [resumo da Fase 13](../fase13/resumo.md).
+> **Nota de 29/12/2026.** A Fase 13 tentou confirmar isto em 62 pessoas saudáveis e parou em um controle, sem pontuar. A Fase 14, com um desenho melhor, confirmou o sentido do ganho, mas ele foi de só 1,5 ponto. Ver os resumos da [Fase 13](../fase13/resumo.md) e da [Fase 14](../fase14/resumo.md).
 
 **É exploratório.** As bases já tinham sido usadas, e a melhor opção foi escolhida olhando estes mesmos resultados. Falta confirmar.
 
