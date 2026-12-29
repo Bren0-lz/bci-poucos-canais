@@ -56,3 +56,19 @@ Unidade: pessoa, média das sessões 4 e 7. Wilcoxon bilateral, uma só rodada, 
 
 - **Que funcione em pacientes.** São pessoas saudáveis.
 - Que o sinal seja imagética motora, se a testa ou a parte de trás acertarem parecido.
+
+## Emenda 1, depois da primeira verificação de integridade e antes de qualquer acerto principal
+
+**A regra de parada disparou.** Com o sinal anterior ao alvo, o acerto foi 55,1% [53,6; 56,7], p < 0,001 (`integridade_1.txt`). O protocolo dizia que, sendo a ordem misturada, isso não poderia acontecer.
+
+**Causa provável:** a ordem não é um sorteio livre. As classes trocam em 66,5% das tentativas seguidas que ficaram na análise. Um sorteio em pares, com um "cima" e um "baixo" em cada par, daria 75% entre todas as tentativas. Assim, a tentativa anterior dá pista da próxima, e o cérebro ainda pode carregar um resto dela ou antecipar a seguinte.
+
+**O que muda, uma única vez:**
+
+1. Releio de cada arquivo só a sequência completa das tentativas, inclusive as curtas, para saber qual foi a imediatamente anterior no mesmo bloco.
+2. **O acerto passa a ser equilibrado pela tentativa anterior.** As quatro combinações (anterior cima ou baixo, atual cima ou baixo) valem o mesmo na conta. Um programa que só adivinhe a partir da anterior fica com exatamente 50%. Vale para todas as opções e controles.
+3. A primeira tentativa de cada bloco, sem anterior, sai da conta. Sessão com menos de 3 exemplos de teste em alguma combinação sai.
+
+O treino, os modelos, as opções e os dois testes principais não mudam.
+
+**A regra de parada continua a mesma, com o mesmo limite.** O controle antes do alvo é refeito com a conta nova. Se p < 0,05 de novo, **a fase termina sem pontuação**. Não haverá segunda correção.
