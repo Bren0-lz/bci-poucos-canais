@@ -70,12 +70,34 @@ Diferenças de acurácia em pontos percentuais [IC95%]. Transf.: transferência;
   acaso (limiar de 58% pelo teste binomial, α = 0,05).
 
   > **Nota (22/12/2026):** essa faixa conta só quem ficou abaixo de 58%. Exatamente 58% também não supera o
-  > acaso; com esses casos, são 19 a 24 dos 54. Detalhes em [`docs/notas_pos_publicacao.md`](docs/notas_pos_publicacao.md).
+  > acaso; com esses casos, são 19 a 24 dos 54. Além disso, os ~6,7 min de 40 tentativas supõem 10 s por tentativa; no
+  > sinal bruto do Lee2019, são 7,3 min. Detalhes em [`docs/notas_pos_publicacao.md`](docs/notas_pos_publicacao.md).
 
 ![Curvas de aprendizado no Lee2019](resultados/figuras/cron_lee_curvas_aprendizado.png)
 
 A saída completa de cada base está em [`resultados/`](resultados): `cron_<base>_estatistica.txt`
 (famílias de testes F1–F5), `cron_<base>_numeros_para_o_resumo.txt` e os CSVs por participante.
+
+## Continuação: experimentos de dezembro de 2026
+
+Depois do resumo do CONINF, o projeto seguiu em 16 fases (0 a 15), executadas por um agente de IA a pedido do autor. Tudo
+usa gravações públicas: **nada foi testado ao vivo, com aparelho próprio ou com pessoas recrutadas**. Estes resultados não
+passaram por revisão por pares.
+
+| Pergunta | Resultado |
+|---|---|
+| Atualizar o alinhamento durante o uso ajuda? | **Sim:** de 65,9% para 68,3% no Lee2019 (8 canais, 40 tentativas, teste em outro dia); +2,4 [+1,2; +3,7]. A meta era 70% |
+| Riemann ou FBCSP superam o CSP+LDA? | Não |
+| E uma rede neural pequena (EEGNet)? | 70,7% no Lee2019. Em uma base nova o ganho apareceu, mas sumiu longe da pista visual: sem confirmação limpa |
+| A imagética serve sozinha como comando contínuo? | **Não:** 21,5 comandos falsos por minuto em repouso (meta: até 1) |
+| E o SSVEP (olhar para luzes piscando)? | Até 0,6 falso por minuto, dentro da meta, mas 68% de comandos corretos (meta: 80%) |
+| Funciona em pacientes depois do AVC? | Separa "imaginar" de "descansar" em 66%, mas **não está demonstrado** que o sinal seja imagética motora |
+| Calibrar no próprio dia ajuda? | Pouco: +1,5 ponto em 62 pessoas saudáveis |
+| O programa lê a imaginação ou a tela? | Inconclusivo |
+
+- **Relatório completo:** [`resultados/agente/RELATORIO.md`](resultados/agente/RELATORIO.md), com o que não dá para afirmar e o próximo passo.
+- **Registro da execução:** [`resultados/agente/DIARIO.md`](resultados/agente/DIARIO.md); cada fase tem `protocolo.md` e `resumo.md` em `resultados/agente/faseN/`.
+- **Regras seguidas:** [`docs/guia_agente_experimentos.md`](docs/guia_agente_experimentos.md).
 
 ## Como reproduzir
 
@@ -99,6 +121,9 @@ python analise_estatistica.py cron_2a cron_2b cron_lee
 O Lee2019 é grande (54 sujeitos × 2 sessões); no Google Colab, use uma pasta do Google Drive como
 cache, que é o padrão do script (`/content/drive/MyDrive/eamc_lee2019`).
 
+O código das fases está em `experimentos/`; os comandos estão no resumo ou no diário de cada fase, e as versões usadas, em
+`resultados/agente/ambiente.txt` e `ambiente_torch.txt` (a EEGNet precisa do PyTorch, que não está no `requirements.txt`).
+
 ## Arquivos
 
 | Arquivo | O que faz |
@@ -106,7 +131,9 @@ cache, que é o padrão do script (`/content/drive/MyDrive/eamc_lee2019`).
 | `experimento_eamc_v3.py` | carrega os dados, roda as trajetórias de calibração e os critérios de parada, gera CSVs e figuras |
 | `analise_estatistica.py` | testes estatísticos (F1 a F5: transferência, equivalência, critérios de parada, poucos canais, limite de sinal/ruído) |
 | `resultados/` | saídas usadas nos resumos (ordem real de gravação) |
-| `docs/` | resumo aceito no 10º CONINF |
+| `experimentos/` | código das Fases 0 a 15; testes, conferências e diagnósticos em `experimentos/testes/` |
+| `resultados/agente/` | relatório, diário, protocolos e resultados das Fases 0 a 15 |
+| `docs/` | resumo aceito no 10º CONINF, notas pós-publicação e guia do agente de experimentos |
 
 ## Referências
 
